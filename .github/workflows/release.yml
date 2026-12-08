@@ -4,22 +4,31 @@ on:
   push:
     tags:
       - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing version tag to publish, for example v0.25.1
+        required: true
+        type: string
 
 permissions:
   contents: write
 
 concurrency:
-  group: release-${{ github.ref }}
+  group: release-${{ inputs.tag || github.ref_name }}
   cancel-in-progress: false
 
 jobs:
   release:
     runs-on: ubuntu-latest
+    env:
+      RELEASE_TAG: ${{ inputs.tag || github.ref_name }}
     steps:
       - name: Check out release source
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           persist-credentials: false
+          ref: ${{ inputs.tag || github.ref }}
       - name: Build and verify the Free package
         shell: bash
         run: |
@@ -32,7 +41,7 @@ jobs:
           import zipfile
           root = ET.parse('src/pkg_jsprocket/pkg_jsprocket.xml').getroot()
           version = root.findtext('version')
-          assert os.environ['GITHUB_REF_NAME'] == 'v' + version, 'Tag must match the package version'
+          assert os.environ['RELEASE_TAG'] == 'v' + version, 'Tag must match the package version'
           versioned = pathlib.Path('dist/pkg_jsprocket-' + version + '.zip')
           assert versioned.read_bytes() == pathlib.Path('dist/pkg_jsprocket.zip').read_bytes()
           with zipfile.ZipFile(versioned) as archive:
@@ -49,7 +58,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          version="${GITHUB_REF_NAME#v}"
-          gh release create "$GITHUB_REF_NAME" \
+          version="${RELEASE_TAG#v}"
+          gh release create "$RELEASE_TAG" \
             "dist/pkg_jsprocket-$version.zip" "dist/pkg_jsprocket.zip" \
             --verify-tag --latest --title "JSprocket $version" --notes-file RELEASE_NOTES.md
