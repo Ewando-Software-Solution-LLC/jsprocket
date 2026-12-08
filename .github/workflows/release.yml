@@ -42,7 +42,7 @@ jobs:
           root = ET.parse('src/pkg_jsprocket/pkg_jsprocket.xml').getroot()
           version = root.findtext('version')
           assert os.environ['RELEASE_TAG'] == 'v' + version, 'Tag must match the package version'
-          versioned = pathlib.Path('dist/pkg_jsprocket-' + version + '.zip')
+          versioned = pathlib.Path('dist/backup/pkg_jsprocket-' + version + '.zip')
           assert versioned.read_bytes() == pathlib.Path('dist/pkg_jsprocket.zip').read_bytes()
           with zipfile.ZipFile(versioned) as archive:
               manifest = ET.fromstring(archive.read('pkg_jsprocket.xml'))
@@ -60,5 +60,5 @@ jobs:
           set -euo pipefail
           version="${RELEASE_TAG#v}"
           gh release create "$RELEASE_TAG" \
-            "dist/pkg_jsprocket-$version.zip" "dist/pkg_jsprocket.zip" \
+            "dist/backup/pkg_jsprocket-$version.zip" "dist/pkg_jsprocket.zip" \
             --verify-tag --latest --title "JSprocket $version" --notes-file RELEASE_NOTES.md

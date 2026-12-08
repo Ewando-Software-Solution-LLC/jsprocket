@@ -38,9 +38,9 @@ Start with [Getting started](docs/getting-started.md). The [documentation](docs/
 ./build.sh
 ```
 
-This creates `dist/pkg_jsprocket-<version>.zip` and a byte-identical `dist/pkg_jsprocket.zip`, containing the component, module and content plugin. Building needs `bash` and `zip`.
+This creates `dist/pkg_jsprocket.zip`, containing the component, module and content plugin. A versioned copy is stored as `dist/backup/pkg_jsprocket-<version>.zip`. Before replacing the current package, the previous ZIP is archived with its own version number. Existing archives are preserved; a different rebuild of the same version receives an additional build identifier. Building needs `bash`, `zip` and Python 3.
 
-When publishing a GitHub release, upload both ZIPs. Always attach `pkg_jsprocket.zip` to the latest release so the stable download link above keeps working as versions change. The package manifest inside the ZIP still contains the actual version number.
+When publishing a GitHub release, upload the current ZIP from `dist/` and its versioned copy from `dist/backup/`. Always attach `pkg_jsprocket.zip` to the latest release so the stable download link above keeps working as versions change. The package manifest inside the ZIP still contains the actual version number.
 
 This repository includes a release workflow: pushing a version tag such as `v0.25.1` builds the Free package and publishes both ZIP filenames through GitHub Actions. Update `RELEASE_NOTES.md` and the package version before tagging a new release. The tag must match the package version. Check the finished release and update the public Joomla XML with the SHA-512 of the ZIP actually published by the workflow.
 
