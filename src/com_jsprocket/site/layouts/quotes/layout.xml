@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    JSprocket layout "quotes": testimonials.
+    Entry fields: text = quote, title = name, subtitle = role/company, image = photo, extra "rating" (0–5).
+-->
+<layout>
+    <title>COM_JSPROCKET_LAYOUT_QUOTES</title>
+    <description>COM_JSPROCKET_LAYOUT_QUOTES_DESC</description>
+
+    <themes>
+        <theme name="carousel">COM_JSPROCKET_THEME_CAROUSEL</theme>
+        <theme name="grid">COM_JSPROCKET_THEME_GRID</theme>
+        <theme name="cards">COM_JSPROCKET_QUOTES_THEME_CARDS</theme>
+        <theme name="bubble">COM_JSPROCKET_QUOTES_THEME_BUBBLE</theme>
+        <theme name="editorial">COM_JSPROCKET_QUOTES_THEME_EDITORIAL</theme>
+        <theme name="spotlight">COM_JSPROCKET_QUOTES_THEME_SPOTLIGHT</theme>
+    </themes>
+
+    <assets>
+        <style>com_jsprocket.quotes</style>
+        <script>com_jsprocket.carousel</script>
+    </assets>
+
+    <params>
+        <field name="quotes_view" type="list" label="COM_JSPROCKET_QUOTES_VIEW_LABEL" description="COM_JSPROCKET_QUOTES_VIEW_DESC" default="carousel" validate="options">
+            <option value="carousel">COM_JSPROCKET_THEME_CAROUSEL</option>
+            <option value="grid">COM_JSPROCKET_THEME_GRID</option>
+        </field>
+        <field name="quotes_per_view" type="list" label="COM_JSPROCKET_QUOTES_PER_VIEW_LABEL" description="COM_JSPROCKET_QUOTES_PER_VIEW_DESC" default="1" filter="integer">
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+        </field>
+        <field name="quotes_autoplay" type="radio" label="COM_JSPROCKET_AUTOPLAY_LABEL" layout="joomla.form.field.radio.switcher" default="1" filter="integer">
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
+        </field>
+        <field name="quotes_interval" type="number" label="COM_JSPROCKET_INTERVAL_LABEL" default="7" min="2" max="60" filter="integer" showon="quotes_autoplay:1" />
+        <field name="quotes_arrows" type="radio" label="COM_JSPROCKET_ARROWS_LABEL" layout="joomla.form.field.radio.switcher" default="1" filter="integer">
+            <option value="0">JHIDE</option>
+            <option value="1">JSHOW</option>
+        </field>
+        <field name="quotes_indicators" type="radio" label="COM_JSPROCKET_INDICATORS_LABEL" layout="joomla.form.field.radio.switcher" default="1" filter="integer">
+            <option value="0">JHIDE</option>
+            <option value="1">JSHOW</option>
+        </field>
+        <field name="quotes_show_rating" type="radio" label="COM_JSPROCKET_QUOTES_SHOW_RATING_LABEL" layout="joomla.form.field.radio.switcher" default="1" filter="integer">
+            <option value="0">JHIDE</option>
+            <option value="1">JSHOW</option>
+        </field>
+        <field name="quotes_align" type="list" label="COM_JSPROCKET_TABLES_ALIGN_LABEL" default="auto" validate="options">
+            <option value="auto">COM_JSPROCKET_QUOTES_ALIGN_AUTO</option>
+            <option value="start">COM_JSPROCKET_POSITION_LEFT</option>
+            <option value="center">COM_JSPROCKET_POSITION_CENTER</option>
+        </field>
+        <field name="quotes_density" type="list" label="COM_JSPROCKET_TABS_DENSITY_LABEL" default="normal" validate="options">
+            <option value="normal">COM_JSPROCKET_TABS_DENSITY_NORMAL</option>
+            <option value="compact">COM_JSPROCKET_TABS_DENSITY_COMPACT</option>
+            <option value="spacious">COM_JSPROCKET_TABS_DENSITY_SPACIOUS</option>
+        </field>
+        <field name="quotes_avatar_shape" type="list" label="COM_JSPROCKET_QUOTES_AVATAR_SHAPE_LABEL" default="circle" validate="options">
+            <option value="circle">COM_JSPROCKET_QUOTES_AVATAR_CIRCLE</option>
+            <option value="rounded">COM_JSPROCKET_QUOTES_AVATAR_ROUNDED</option>
+            <option value="square">COM_JSPROCKET_QUOTES_AVATAR_SQUARE</option>
+        </field>
+        <field name="quotes_avatar_size" type="list" label="COM_JSPROCKET_QUOTES_AVATAR_SIZE_LABEL" default="normal" validate="options">
+            <option value="normal">COM_JSPROCKET_TABS_DENSITY_NORMAL</option>
+            <option value="small">COM_JSPROCKET_SIZE_SMALL</option>
+            <option value="large">COM_JSPROCKET_SIZE_LARGE</option>
+        </field>
+        <field name="quotes_mark" type="radio" label="COM_JSPROCKET_QUOTES_MARK_LABEL" layout="joomla.form.field.radio.switcher" default="1" filter="integer">
+            <option value="0">JHIDE</option>
+            <option value="1">JSHOW</option>
+        </field>
+    </params>
+
+    <itemfields>
+        <field name="rating" type="list" label="COM_JSPROCKET_ITEM_RATING_LABEL" default="0" filter="integer">
+            <option value="0">JNONE</option>
+            <option value="1">★</option>
+            <option value="2">★★</option>
+            <option value="3">★★★</option>
+            <option value="4">★★★★</option>
+            <option value="5">★★★★★</option>
+        </field>
+    </itemfields>
+</layout>

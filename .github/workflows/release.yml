@@ -1,0 +1,55 @@
+name: Publish Free release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out release source
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Build and verify the Free package
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash build.sh
+          python3 - <<'PY'
+          import os
+          import pathlib
+          import xml.etree.ElementTree as ET
+          import zipfile
+          root = ET.parse('src/pkg_jsprocket/pkg_jsprocket.xml').getroot()
+          version = root.findtext('version')
+          assert os.environ['GITHUB_REF_NAME'] == 'v' + version, 'Tag must match the package version'
+          versioned = pathlib.Path('dist/pkg_jsprocket-' + version + '.zip')
+          assert versioned.read_bytes() == pathlib.Path('dist/pkg_jsprocket.zip').read_bytes()
+          with zipfile.ZipFile(versioned) as archive:
+              manifest = ET.fromstring(archive.read('pkg_jsprocket.xml'))
+              assert manifest.findtext('author') == 'Ewando LLC'
+              assert manifest.findtext('authorUrl') == 'https://jsprocket.com'
+              assert sorted(f.text for f in manifest.find('files')) == ['com_jsprocket.zip', 'mod_jsprocket.zip', 'plg_content_jsprocket.zip']
+              assert not any('_pro' in name or 'plg_jsprocket_' in name for name in archive.namelist())
+          PY
+      - name: Publish release and both ZIP filenames
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          version="${GITHUB_REF_NAME#v}"
+          gh release create "$GITHUB_REF_NAME" \
+            "dist/pkg_jsprocket-$version.zip" "dist/pkg_jsprocket.zip" \
+            --verify-tag --latest --title "JSprocket $version" --notes-file RELEASE_NOTES.md
