@@ -2,6 +2,11 @@
 <config addfieldprefix="JoomlaPlates\Component\JSprocket\Administrator\Field">
     <fieldset name="general" label="COM_JSPROCKET_CONFIG_GENERAL">
         <field
+            name="about"
+            type="sprocketinfo"
+            hiddenLabel="true"
+        />
+        <field
             name="default_module_position"
             type="text"
             label="COM_JSPROCKET_CONFIG_DEFAULT_POSITION_LABEL"
