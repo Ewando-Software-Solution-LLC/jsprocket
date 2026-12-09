@@ -10,7 +10,7 @@
 
 .jps-ev {
   position: relative;
-  border: 1px solid var(--jps-ev-border);
+  border: 0;
   border-radius: var(--jps-radius);
   background: var(--bs-body-bg, #fff);
   color: var(--bs-body-color, #212529);
@@ -251,7 +251,7 @@
   display: grid;
   grid-template-columns: repeat(7, minmax(0, 1fr));
   overflow: hidden;
-  border: 1px solid var(--jps-ev-border);
+  border: 0;
   border-radius: var(--jps-radius);
   background: var(--bs-body-bg, #fff);
   color: var(--bs-body-color, #212529);

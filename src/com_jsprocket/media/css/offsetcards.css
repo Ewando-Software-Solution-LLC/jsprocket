@@ -1,6 +1,6 @@
 /* JSprocket Offset Cards: shared carousel, independent neutral designs. */
 .jsprocket.jps-layout-offsetcards { --oc-bg:var(--jps-user-surface,#fff); --oc-ink:var(--jps-user-text,#1d1d1f); --oc-muted:var(--jps-user-muted,#6e6e73); --oc-line:var(--jps-user-border,#e5e5e7); }
-.jsprocket.jps-layout-offsetcards .jps-overlap-card { background:var(--oc-bg); color:var(--oc-ink); border:1px solid var(--oc-line); border-radius:16px; box-shadow:0 12px 30px #0000000a; padding:clamp(1.5rem,3cqi,2.5rem); }
+.jsprocket.jps-layout-offsetcards .jps-overlap-card { background:var(--oc-bg); color:var(--oc-ink); border: 0; border-radius:16px; box-shadow:0 12px 30px #0000000a; padding:clamp(1.5rem,3cqi,2.5rem); }
 .jsprocket.jps-layout-offsetcards .jps-overlap-title { color:var(--jps-user-title,var(--oc-ink)); line-height:1.15; font-size:clamp(1.5rem,2.6cqi,2.5rem); letter-spacing:-.03em; }
 .jsprocket.jps-layout-offsetcards :is(.jps-overlap-text,.jps-kicker) { color:var(--oc-muted); }
 .jsprocket.jps-layout-offsetcards .jps-overlap-text { line-height:1.65; }

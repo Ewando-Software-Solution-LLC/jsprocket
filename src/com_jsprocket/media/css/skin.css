@@ -141,7 +141,7 @@
   gap: .8rem;
 }
 .jsprocket .jps-accordion:is(.jps-list-cards, .jps-list-accent) .accordion-item {
-  border: 1px solid var(--jps-hairline, var(--bs-border-color, #dee2e6));
+  border: 0;
   border-radius: var(--jps-radius);
   background: var(--jps-card, var(--bs-body-bg, #fff));
   /* Keep the outer rounded shape during Bootstrap's collapsing transition. */
@@ -329,7 +329,7 @@
 }
 .jsprocket.jps-layout-tabs.jps-styled .jps-tabs.jps-tabs-panel-card .jps-tabs-content {
   background: var(--jps-card);
-  border: 1px solid var(--jps-hairline);
+  border: 0;
 }
 .jsprocket.jps-layout-tabs.jps-styled .jps-tabs.jps-tabs-panel-tinted .jps-tabs-content {
   background: var(--jps-user-surface, var(--jps-surface));
@@ -375,7 +375,7 @@
   gap: 1rem;
   color: var(--jps-plan-text);
   background: var(--jps-plan-fill);
-  border: 1px solid var(--jps-hairline);
+  border: 0;
   border-radius: var(--jps-plan-radius);
   box-shadow: var(--jps-shadow, none);
   overflow-wrap: anywhere;
@@ -562,7 +562,7 @@
   gap: 1.25rem;
   color: var(--jps-ink);
   background: var(--jps-card);
-  border: 1px solid var(--jps-hairline);
+  border: 0;
   border-radius: var(--jps-radius);
   overflow-wrap: anywhere;
 }
@@ -744,7 +744,7 @@
   --jps-counter-title: var(--jps-title);
   --jps-counter-text: var(--jps-ink);
   padding: var(--jps-counter-pad);
-  border: 1px solid var(--jps-hairline);
+  border: 0;
   border-radius: var(--jps-radius);
   background: var(--jps-card);
   color: var(--jps-counter-text);
@@ -1058,7 +1058,7 @@
 .jsprocket.jps-layout-strips.jps-styled .jps-card {
   background: var(--jps-card);
   color: var(--jps-ink);
-  border: 1px solid var(--jps-hairline);
+  border: 0;
   border-radius: var(--jps-radius);
   overflow: hidden;
   overflow-wrap: anywhere;

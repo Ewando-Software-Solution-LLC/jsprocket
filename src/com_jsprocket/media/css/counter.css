@@ -28,7 +28,7 @@
 
 .jps-counter-cards .jps-counter-item {
   padding: 1.75rem 1.25rem;
-  border: 1px solid var(--bs-border-color, #dee2e6);
+  border: 0;
   border-radius: var(--jps-radius);
   background: var(--bs-body-bg, #fff);
 }

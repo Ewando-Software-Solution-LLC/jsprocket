@@ -183,7 +183,7 @@
   height: 100%;
   overflow: hidden;
   background: var(--bs-body-bg, #fff);
-  border: 1px solid var(--bs-border-color-translucent, rgb(0 0 0 / .1));
+  border: 0;
   border-radius: var(--jps-radius);
 }
 

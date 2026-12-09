@@ -8,7 +8,7 @@
   align-items: stretch;
   min-height: var(--jps-ticker-height);
   overflow: hidden;
-  border: var(--bs-border-width, 1px) solid var(--bs-border-color, #dee2e6);
+  border: 0;
   border-radius: var(--jps-radius);
   background: var(--bs-body-bg, #fff);
 }
@@ -177,7 +177,7 @@
 .jsprocket.jps-layout-headlines.jps-theme-outline { --hl-bg:transparent; --hl-ink:var(--bs-body-color,#1d1d1f); --hl-muted:var(--bs-secondary-color,#6e6e73); --hl-border:#d2d2d7; --hl-label:transparent; --hl-label-ink:var(--bs-body-color,#1d1d1f); --hl-hover:var(--bs-secondary-bg,#eeeeef); }
 .jsprocket.jps-layout-headlines.jps-theme-gradient { --hl-bg:#000; --hl-ink:#fff; --hl-muted:#b5b5ba; --hl-border:#000; --hl-label:#fff; --hl-label-ink:#000; --hl-hover:#262626; }
 .jsprocket.jps-layout-headlines:is(.jps-theme-light,.jps-theme-dark,.jps-theme-outline,.jps-theme-gradient) .jps-headlines {
-  --jps-ticker-height:3.5rem; height:var(--jps-ticker-height); gap:.25rem; padding:.35rem; border:1px solid var(--hl-border); border-radius:12px; background:var(--hl-bg); color:var(--hl-ink);
+  --jps-ticker-height:3.5rem; height:var(--jps-ticker-height); gap:.25rem; padding:.35rem; border: 0; border-radius:12px; background:var(--hl-bg); color:var(--hl-ink);
 }
 .jsprocket.jps-layout-headlines:is(.jps-theme-light,.jps-theme-dark,.jps-theme-outline,.jps-theme-gradient) .jps-headlines-label {
   clip-path:none; padding-inline:1.1rem; border-radius:7px; background:var(--hl-label); color:var(--hl-label-ink); letter-spacing:.04em; font-weight:600;
