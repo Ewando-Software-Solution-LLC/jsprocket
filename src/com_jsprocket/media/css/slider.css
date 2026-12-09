@@ -5,7 +5,7 @@
 .jsprocket .jps-slider-track { display:flex; gap:var(--slider-gap); overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; overscroll-behavior-x:contain; padding:10px 2px 1rem; touch-action:pan-x pan-y; cursor:grab; }
 .jsprocket .jps-slider-track::-webkit-scrollbar { display:none; }
 .jsprocket .jps-slider-track.is-dragging { scroll-snap-type:none; cursor:grabbing; user-select:none; }
-.jsprocket .jps-slider-card { flex:0 0 calc((100% - (var(--slider-visible) - 1) * var(--slider-gap)) / var(--slider-visible)); min-width:0; scroll-snap-align:start; display:flex; flex-direction:column; position:relative; border:1px solid var(--sl-line); border-radius:16px; overflow:hidden; background:var(--sl-bg); color:var(--sl-ink); }
+.jsprocket .jps-slider-card { flex:0 0 calc((100% - (var(--slider-visible) - 1) * var(--slider-gap)) / var(--slider-visible)); min-width:0; scroll-snap-align:start; display:flex; flex-direction:column; position:relative; border:0; border-radius:16px; overflow:hidden; background:var(--sl-bg); color:var(--sl-ink); }
 .jsprocket .jps-slider-card[hidden] { display:none!important; }
 .jsprocket .jps-slider-media { flex:none; aspect-ratio:var(--slider-ratio); overflow:hidden; }
 .jsprocket .jps-slider-media a { display:block; height:100%; }
