@@ -1,20 +1,20 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="320" height="200" viewBox="0 0 320 200">
 <rect width="320" height="200" fill="#1d1d1f"/>
-<defs><linearGradient id="g" x2="1" y2="1"><stop stop-color="#1d1d1f"/><stop offset="1" stop-color="#1d1d1f"/></linearGradient></defs>
-<rect x="17" y="24" width="90" height="158" rx="0" fill="#1d1d1f" stroke="#1d1d1f" stroke-width="1"/>
+<defs><linearGradient id="g" x2="1" y2="1"><stop stop-color="#ffffff"/><stop offset="1" stop-color="#e8e8ed"/></linearGradient></defs>
+<rect x="17" y="24" width="90" height="158" rx="0" fill="#ffffff" stroke="#d2d2d7" stroke-width="1"/>
 <rect x="34" y="43" width="56" height="6" rx="2" fill="#1d1d1f"/><rect x="39" y="79" width="46" height="13" rx="3" fill="#1d1d1f"/>
 <path d="M29 108 l3 3 5 -5" fill="none" stroke="#1d1d1f" stroke-width="2"/><rect x="42" y="105" width="50" height="4" rx="2" fill="#1d1d1f"/>
 <path d="M29 121 l3 3 5 -5" fill="none" stroke="#1d1d1f" stroke-width="2"/><rect x="42" y="118" width="50" height="4" rx="2" fill="#1d1d1f"/>
 <path d="M29 134 l3 3 5 -5" fill="none" stroke="#1d1d1f" stroke-width="2"/><rect x="42" y="131" width="50" height="4" rx="2" fill="#1d1d1f"/>
 <rect x="29" y="152" width="66" height="17" rx="8" fill="#1d1d1f"/>
-<rect x="115" y="24" width="90" height="158" rx="0" fill="#1d1d1f" stroke="#1d1d1f" stroke-width="1"/>
-<rect x="131" y="17" width="58" height="14" rx="7" fill="#1d1d1f"/>
+<rect x="115" y="24" width="90" height="158" rx="0" fill="#ffffff" stroke="#d2d2d7" stroke-width="1"/>
+<rect x="131" y="17" width="58" height="14" rx="7" fill="#0d6efd"/>
 <rect x="132" y="43" width="56" height="6" rx="2" fill="#1d1d1f"/><rect x="137" y="79" width="46" height="13" rx="3" fill="#1d1d1f"/>
 <path d="M127 108 l3 3 5 -5" fill="none" stroke="#1d1d1f" stroke-width="2"/><rect x="140" y="105" width="50" height="4" rx="2" fill="#1d1d1f"/>
 <path d="M127 121 l3 3 5 -5" fill="none" stroke="#1d1d1f" stroke-width="2"/><rect x="140" y="118" width="50" height="4" rx="2" fill="#1d1d1f"/>
 <path d="M127 134 l3 3 5 -5" fill="none" stroke="#1d1d1f" stroke-width="2"/><rect x="140" y="131" width="50" height="4" rx="2" fill="#1d1d1f"/>
 <rect x="127" y="152" width="66" height="17" rx="8" fill="#1d1d1f"/>
-<rect x="213" y="24" width="90" height="158" rx="0" fill="#1d1d1f" stroke="#1d1d1f" stroke-width="1"/>
+<rect x="213" y="24" width="90" height="158" rx="0" fill="#ffffff" stroke="#d2d2d7" stroke-width="1"/>
 <rect x="230" y="43" width="56" height="6" rx="2" fill="#1d1d1f"/><rect x="235" y="79" width="46" height="13" rx="3" fill="#1d1d1f"/>
 <path d="M225 108 l3 3 5 -5" fill="none" stroke="#1d1d1f" stroke-width="2"/><rect x="238" y="105" width="50" height="4" rx="2" fill="#1d1d1f"/>
 <path d="M225 121 l3 3 5 -5" fill="none" stroke="#1d1d1f" stroke-width="2"/><rect x="238" y="118" width="50" height="4" rx="2" fill="#1d1d1f"/>
