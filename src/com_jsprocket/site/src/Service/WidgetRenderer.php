@@ -21,7 +21,7 @@ use Joomla\Database\DatabaseInterface;
 use Joomla\Database\ParameterType;
 use Joomla\Registry\Registry;
 use JoomlaPlates\Component\JSprocket\Site\Dto\Item;
-use JoomlaPlates\Component\JSprocket\Site\Helper\StyleHelper;
+use JoomlaPlates\Component\JSprocket\Site\Helper\LookHelper;
 use JoomlaPlates\Component\JSprocket\Site\Layout\LayoutDefinition;
 use JoomlaPlates\Component\JSprocket\Site\Layout\LayoutRegistry;
 use JoomlaPlates\Component\JSprocket\Site\Provider\ProviderDefinition;
@@ -87,7 +87,10 @@ final class WidgetRenderer
                 return '';
             }
 
-            $this->loadAssets($layout, $this->isModern($params));
+            // New design choice (Bootstrap, Light, Dark, Custom); '' = fixed navigation without a design
+            $look = LookHelper::supports($layout->name) ? LookHelper::prepare($params, ComponentHelper::getParams('com_jsprocket'), $layout->name) : '';
+
+            $this->loadAssets($layout);
 
             $domId = 'jps-' . $widgetId . '-' . (++$this->counter);
             $data  = array_merge(
@@ -100,6 +103,7 @@ final class WidgetRenderer
                     // Folder of the layout – theme files load shared partials from here (also from template overrides)
                     'layoutPath' => $layout->path,
                     'theme'   => $theme,
+                    'look'    => $look,
                     'context' => (string) ($options['context'] ?? ''),
                 ],
                 $handler->getDisplayData($items, $params, $widget)
@@ -114,10 +118,7 @@ final class WidgetRenderer
                 return '';
             }
 
-            $modern = $this->isModern($params);
-            $skin = in_array($layout->name, ['lists', 'tabs', 'tables', 'quotes', 'counter', 'events', 'portfolio', 'strips'], true)
-                ? StyleHelper::resolve($params, ComponentHelper::getParams('com_jsprocket'))
-                : ['classes' => [], 'vars' => ''];
+            $skin = ['classes' => []];
             // New tab themes always use shared colour tokens; the existing default stays opt-in.
             if ($layout->name === 'tabs' && $skin['classes'] === []
                 && ($theme !== 'default' || in_array($params->get('tabs_panel'), ['none', 'card', 'tinted'], true))) {
@@ -143,28 +144,24 @@ final class WidgetRenderer
             if ($layout->name === 'strips' && !in_array($theme, ['default', 'cards'], true) && $skin['classes'] === []) {
                 $skin['classes'][] = 'jps-styled';
             }
-            [$styleClasses, $styleVars] = $modern ? $this->styleOptions($params) : [[], ''];
+            $lookStyle = $look !== '' ? LookHelper::wrapper($look, $layout->name, $params) : ['classes' => [], 'vars' => ''];
+            $styleVars = $lookStyle['vars'];
 
-            if ($skin['classes'] !== []) {
-                $styleVars = str_replace('--jps-accent:', '--jps-legacy-accent:', $styleVars);
-            }
-            $styleVars = implode('; ', array_filter([$styleVars, $skin['vars']]));
-
-            $classes = array_filter([
+            $classes = array_unique(array_filter([
                 'jsprocket',
                 'jps-layout-' . $layout->name,
                 'jps-theme-' . $theme,
                 $params->get('show_title', 1) ? '' : 'jps-no-titles',
-                $modern ? 'jps-modern' : '',
-                ...$styleClasses,
                 ...$skin['classes'],
+                ...$lookStyle['classes'],
                 trim((string) $params->get('css_class', '')),
                 trim((string) ($options['class'] ?? '')),
-            ]);
+            ]));
 
             $reveal = $this->revealAttributes($params);
 
-            return '<div id="' . $domId . '" class="' . htmlspecialchars(implode(' ', $classes), ENT_QUOTES, 'UTF-8') . '"'
+            return LookHelper::css($look, $domId, $params)
+                . '<div id="' . $domId . '" class="' . htmlspecialchars(implode(' ', $classes), ENT_QUOTES, 'UTF-8') . '"'
                 . ($styleVars !== '' ? ' style="' . htmlspecialchars($styleVars, ENT_QUOTES, 'UTF-8') . '"' : '')
                 . $reveal
                 . '>'
@@ -244,78 +241,6 @@ final class WidgetRenderer
     }
 
     /**
-     * Design "modern" (more whitespace, soft surfaces, pill buttons) or plain template/Bootstrap look.
-     * Widget option wins, otherwise the component option (default: modern).
-     */
-    private function isModern(Registry $params): bool
-    {
-        $design = (string) $params->get('design', '');
-
-        if ($design === '') {
-            $design = (string) ComponentHelper::getParams('com_jsprocket')->get('design', 'modern');
-        }
-
-        return $design !== 'template';
-    }
-
-    /**
-     * Style options of the design "modern" (corner radius, accent colour, buttons, arrows, shadows).
-     * Widget value wins, otherwise the component option. Only values that differ from the stylesheet
-     * defaults are written, as wrapper classes and CSS variables.
-     *
-     * @return array{0: string[], 1: string}  classes, inline CSS variables
-     */
-    private function styleOptions(Registry $params): array
-    {
-        $global = ComponentHelper::getParams('com_jsprocket');
-        $get    = static function (string $name, array $allowed, string $default) use ($params, $global): string {
-            $value = (string) $params->get($name, '');
-
-            if ($value === '') {
-                $value = (string) $global->get($name, $default);
-            }
-
-            return \in_array($value, $allowed, true) ? $value : $default;
-        };
-
-        $classes = [];
-        $vars    = [];
-
-        $radius = (int) $get('style_radius', ['0', '6', '12', '18', '24', '32'], '18');
-
-        if ($radius !== 18) {
-            $vars[] = '--jps-radius: ' . $radius . 'px';
-            $vars[] = '--jps-radius-sm: ' . (int) round($radius * .66) . 'px';
-        }
-
-        $accent = trim((string) $params->get('style_accent', '')) ?: trim((string) $global->get('style_accent', ''));
-
-        if (preg_match('/^#(?:[0-9a-f]{3}|[0-9a-f]{6})$/i', $accent)) {
-            $vars[]    = '--jps-accent: ' . $accent;
-            $vars[]    = '--bs-primary: ' . $accent;
-            $classes[] = 'jps-accent-custom';
-        }
-
-        $choices = [
-            'style_buttons'      => [['tinted', 'filled', 'outline', 'text'], 'tinted', 'jps-btn-'],
-            'style_button_shape' => [['pill', 'rounded', 'square'], 'pill', 'jps-shape-'],
-            'style_controls'     => [['soft', 'light', 'dark', 'accent', 'outline'], 'soft', 'jps-ctrl-'],
-            'style_arrows'       => [['chevron', 'arrow', 'caret'], 'chevron', 'jps-arrows-'],
-            'style_shadow'       => [['soft', 'strong', 'none'], 'soft', 'jps-shadow-'],
-        ];
-
-        foreach ($choices as $name => [$allowed, $default, $prefix]) {
-            $value = $get($name, $allowed, $default);
-
-            if ($value !== $default) {
-                $classes[] = $prefix . $value;
-            }
-        }
-
-        return [$classes, implode('; ', $vars)];
-    }
-
-    /**
      * Animation speed and scroll effect (reveal.js): data attributes on the wrapper.
      * Widget value wins, otherwise the component option.
      */
@@ -364,7 +289,7 @@ final class WidgetRenderer
             . ($get('reveal_stagger', ['1', '0'], '1') === '1' ? ' data-jps-reveal-stagger' : '');
     }
 
-    private function loadAssets(LayoutDefinition $layout, bool $modern = false): void
+    private function loadAssets(LayoutDefinition $layout): void
     {
         $document = Factory::getApplication()->getDocument();
 
@@ -386,13 +311,11 @@ final class WidgetRenderer
             $wa->useScript($name);
         }
 
-        // Last, so it comes after the layout styles
-        if ($modern) {
-            $wa->useStyle('com_jsprocket.modern');
-        }
-
-        // Opt-in rules leave existing widgets unchanged. Loaded after the Modern design.
         $wa->useStyle('com_jsprocket.skin');
+
+        if (LookHelper::supports($layout->name)) {
+            $wa->useStyle('com_jsprocket.look');
+        }
     }
 
     private function loadLanguage(): void

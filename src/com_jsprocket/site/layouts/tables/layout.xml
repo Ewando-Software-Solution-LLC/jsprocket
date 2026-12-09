@@ -39,7 +39,6 @@
         </field>
         <field name="tables_highlight" type="list" label="COM_JSPROCKET_TABLES_HIGHLIGHT_LABEL" description="COM_JSPROCKET_TABLES_HIGHLIGHT_DESC" default="auto" validate="options">
             <option value="auto">COM_JSPROCKET_TABLES_HIGHLIGHT_AUTO</option>
-            <option value="outline">COM_JSPROCKET_TABLES_HIGHLIGHT_OUTLINE</option>
             <option value="tinted">COM_JSPROCKET_TABLES_HIGHLIGHT_TINTED</option>
             <option value="filled">COM_JSPROCKET_TABLES_HIGHLIGHT_FILLED</option>
             <option value="none">COM_JSPROCKET_TABLES_HIGHLIGHT_NONE</option>

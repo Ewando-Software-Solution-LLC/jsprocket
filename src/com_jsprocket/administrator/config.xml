@@ -13,172 +13,41 @@
             default=""
         />
     </fieldset>
-    <fieldset name="design" label="COM_JSPROCKET_CONFIG_DESIGN_FIELDSET" description="COM_JSPROCKET_CONFIG_DESIGN_FIELDSET_DESC">
-        <field
-            name="design"
-            type="list"
-            label="COM_JSPROCKET_CONFIG_DESIGN_LABEL"
-            description="COM_JSPROCKET_CONFIG_DESIGN_DESC"
-            default="modern"
-            validate="options"
-            >
-            <option value="modern">COM_JSPROCKET_DESIGN_MODERN</option>
-            <option value="template">COM_JSPROCKET_DESIGN_TEMPLATE</option>
-        </field>
-        <field
-            name="style_radius"
-            type="list"
-            label="COM_JSPROCKET_STYLE_RADIUS_LABEL"
-            description="COM_JSPROCKET_STYLE_RADIUS_DESC"
-            default="18"
-            validate="options"
-            showon="design:modern"
-            >
-            <option value="0">COM_JSPROCKET_RADIUS_0</option>
-            <option value="6">6 px</option>
-            <option value="12">12 px</option>
-            <option value="18">COM_JSPROCKET_RADIUS_18</option>
-            <option value="24">24 px</option>
-            <option value="32">32 px</option>
-        </field>
-        <field
-            name="style_accent"
-            type="color"
-            label="COM_JSPROCKET_STYLE_ACCENT_LABEL"
-            description="COM_JSPROCKET_STYLE_ACCENT_DESC"
-            default=""
-            format="hex"
-            validate="color"
-            showon="design:modern"
-        />
-        <field
-            name="style_buttons"
-            type="list"
-            label="COM_JSPROCKET_STYLE_BUTTONS_LABEL"
-            description="COM_JSPROCKET_STYLE_BUTTONS_DESC"
-            default="tinted"
-            validate="options"
-            showon="design:modern"
-            >
-            <option value="tinted">COM_JSPROCKET_BUTTONS_TINTED</option>
-            <option value="filled">COM_JSPROCKET_BUTTONS_FILLED</option>
-            <option value="outline">COM_JSPROCKET_BUTTONS_OUTLINE</option>
-            <option value="text">COM_JSPROCKET_BUTTONS_TEXT</option>
-        </field>
-        <field
-            name="style_button_shape"
-            type="list"
-            label="COM_JSPROCKET_STYLE_BUTTON_SHAPE_LABEL"
-            description="COM_JSPROCKET_STYLE_BUTTON_SHAPE_DESC"
-            default="pill"
-            validate="options"
-            showon="design:modern"
-            >
-            <option value="pill">COM_JSPROCKET_SHAPE_PILL</option>
-            <option value="rounded">COM_JSPROCKET_SHAPE_ROUNDED</option>
-            <option value="square">COM_JSPROCKET_SHAPE_SQUARE</option>
-        </field>
-        <field
-            name="style_controls"
-            type="list"
-            label="COM_JSPROCKET_STYLE_CONTROLS_LABEL"
-            description="COM_JSPROCKET_STYLE_CONTROLS_DESC"
-            default="soft"
-            validate="options"
-            showon="design:modern"
-            >
-            <option value="soft">COM_JSPROCKET_CONTROLS_SOFT</option>
-            <option value="light">COM_JSPROCKET_CONTROLS_LIGHT</option>
-            <option value="dark">COM_JSPROCKET_CONTROLS_DARK</option>
-            <option value="accent">COM_JSPROCKET_CONTROLS_ACCENT</option>
-            <option value="outline">COM_JSPROCKET_CONTROLS_OUTLINE</option>
-        </field>
-        <field
-            name="style_arrows"
-            type="list"
-            label="COM_JSPROCKET_STYLE_ARROWS_LABEL"
-            description="COM_JSPROCKET_STYLE_ARROWS_DESC"
-            default="chevron"
-            validate="options"
-            showon="design:modern"
-            >
-            <option value="chevron">COM_JSPROCKET_ARROWS_CHEVRON</option>
-            <option value="arrow">COM_JSPROCKET_ARROWS_ARROW</option>
-            <option value="caret">COM_JSPROCKET_ARROWS_CARET</option>
-        </field>
-        <field
-            name="style_shadow"
-            type="list"
-            label="COM_JSPROCKET_STYLE_SHADOW_LABEL"
-            description="COM_JSPROCKET_STYLE_SHADOW_DESC"
-            default="soft"
-            validate="options"
-            showon="design:modern"
-            >
-            <option value="soft">COM_JSPROCKET_SHADOW_SOFT</option>
-            <option value="strong">COM_JSPROCKET_SHADOW_STRONG</option>
-            <option value="none">COM_JSPROCKET_SHADOW_NONE</option>
-        </field>
-    </fieldset>
-    <fieldset name="palette" label="COM_JSPROCKET_PALETTE_FIELDSET" description="COM_JSPROCKET_PALETTE_DESC">
-            <field name="style_scheme" type="list" label="COM_JSPROCKET_SCHEME" description="COM_JSPROCKET_SCHEME_DESC" default="template" validate="options">
-            <option value="template">COM_JSPROCKET_SCHEME_TEMPLATE</option>
-            <option value="light">COM_JSPROCKET_SCHEME_LIGHT</option>
-            <option value="dark">COM_JSPROCKET_SCHEME_DARK</option>
-            <option value="charcoal">COM_JSPROCKET_SCHEME_CHARCOAL</option>
-            <option value="navy">COM_JSPROCKET_SCHEME_NAVY</option>
+    <fieldset name="design" label="COM_JSPROCKET_CONFIG_DESIGN_FIELDSET" description="COM_JSPROCKET_LOOK_CONFIG_DESC">
+        <field name="look" type="sprocketlook" label="COM_JSPROCKET_LOOK_LABEL" hiddenLabel="true" picker_size="sm" default="light" />
+        <field name="look_card_radius" type="number" label="COM_JSPROCKET_LOOK_CONF_CARD_RADIUS" description="COM_JSPROCKET_LOOK_RADIUS_DESC" default="" min="0" max="60" step="1" hint="COM_JSPROCKET_LOOK_FROM_TEMPLATE" />
+        <field name="look_button_radius" type="number" label="COM_JSPROCKET_LOOK_CONF_BTN_RADIUS" description="COM_JSPROCKET_LOOK_RADIUS_DESC" default="" min="0" max="60" step="1" hint="COM_JSPROCKET_LOOK_FROM_TEMPLATE" />
+            <field name="look_card_hover" type="list" label="COM_JSPROCKET_LOOK_CONF_HOVER" default="lift" validate="options">
+                <option value="lift">COM_JSPROCKET_LOOK_HOVER_LIFT</option>
+                <option value="zoom">COM_JSPROCKET_LOOK_HOVER_ZOOM</option>
+                <option value="shadow">COM_JSPROCKET_LOOK_HOVER_SHADOW</option>
+                <option value="grayscale">COM_JSPROCKET_LOOK_HOVER_GRAY</option>
+                <option value="none">COM_JSPROCKET_LOOK_ANIM_NONE</option>
             </field>
-            <field name="style_background_mode" type="list" label="COM_JSPROCKET_BACKGROUND_MODE" description="COM_JSPROCKET_BACKGROUND_MODE_DESC" default="inherit" validate="options">
-            <option value="inherit">COM_JSPROCKET_BACKGROUND_INHERIT</option>
-            <option value="transparent">COM_JSPROCKET_BACKGROUND_TRANSPARENT</option>
-            <option value="solid">COM_JSPROCKET_BACKGROUND_SOLID</option>
-            <option value="gradient">COM_JSPROCKET_BACKGROUND_GRADIENT</option>
+            <field name="look_hover_speed" type="list" label="COM_JSPROCKET_LOOK_CONF_HOVER_SPEED" default="normal" validate="options">
+                <option value="slow">COM_JSPROCKET_SPEED_SLOW</option>
+                <option value="normal">COM_JSPROCKET_SPEED_NORMAL</option>
+                <option value="fast">COM_JSPROCKET_SPEED_FAST</option>
             </field>
-            <field name="style_color_mode" type="list" label="COM_JSPROCKET_COLOR_MODE" description="COM_JSPROCKET_COLOR_MODE_DESC" default="preset" validate="options">
-            <option value="preset">COM_JSPROCKET_COLOR_PRESET</option>
-            <option value="custom">COM_JSPROCKET_COLOR_CUSTOM</option>
+                <field name="look_card_bg" showon="look:custom" type="color" label="COM_JSPROCKET_LOOK_CARD_BG" default="" format="hex" validate="color" />
+        <field name="look_card_text" showon="look:custom" type="color" label="COM_JSPROCKET_LOOK_CARD_TEXT" default="" format="hex" validate="color" />
+        <field name="look_card_shadow" showon="look:custom" type="list" label="COM_JSPROCKET_LOOK_SHADOW" default="soft" validate="options">
+                <option value="none">COM_JSPROCKET_LOOK_SHADOW_NONE</option>
+                <option value="soft">COM_JSPROCKET_LOOK_SHADOW_SOFT</option>
+                <option value="strong">COM_JSPROCKET_LOOK_SHADOW_STRONG</option>
             </field>
-            <field name="style_color_background" type="color" label="COM_JSPROCKET_COLOR_BACKGROUND" default="" format="hex" validate="color" showon="style_color_mode:custom" description="COM_JSPROCKET_COLOR_VALUE_DESC" />
-            <field name="style_color_surface" type="color" label="COM_JSPROCKET_COLOR_SURFACE" default="" format="hex" validate="color" showon="style_color_mode:custom" description="COM_JSPROCKET_COLOR_VALUE_DESC" />
-            <field name="style_color_title" type="color" label="COM_JSPROCKET_COLOR_TITLE" default="" format="hex" validate="color" showon="style_color_mode:custom" description="COM_JSPROCKET_COLOR_VALUE_DESC" />
-            <field name="style_color_text" type="color" label="COM_JSPROCKET_COLOR_TEXT" default="" format="hex" validate="color" showon="style_color_mode:custom" description="COM_JSPROCKET_COLOR_VALUE_DESC" />
-            <field name="style_color_muted" type="color" label="COM_JSPROCKET_COLOR_MUTED" default="" format="hex" validate="color" showon="style_color_mode:custom" description="COM_JSPROCKET_COLOR_VALUE_DESC" />
-            <field name="style_color_accent" type="color" label="COM_JSPROCKET_COLOR_ACCENT" default="" format="hex" validate="color" showon="style_color_mode:custom" description="COM_JSPROCKET_COLOR_VALUE_DESC" />
-            <field name="style_color_border" type="color" label="COM_JSPROCKET_COLOR_BORDER" default="" format="hex" validate="color" showon="style_color_mode:custom" description="COM_JSPROCKET_COLOR_VALUE_DESC" />
-            <field name="style_color_button_bg" type="color" label="COM_JSPROCKET_COLOR_BUTTON_BG" default="" format="hex" validate="color" showon="style_color_mode:custom" description="COM_JSPROCKET_COLOR_VALUE_DESC" />
-            <field name="style_color_button_text" type="color" label="COM_JSPROCKET_COLOR_BUTTON_TEXT" default="" format="hex" validate="color" showon="style_color_mode:custom" description="COM_JSPROCKET_COLOR_VALUE_DESC" />
-            <field name="style_color_active_bg" type="color" label="COM_JSPROCKET_COLOR_ACTIVE_BG" default="" format="hex" validate="color" showon="style_color_mode:custom" description="COM_JSPROCKET_COLOR_VALUE_DESC" />
-            <field name="style_color_active_text" type="color" label="COM_JSPROCKET_COLOR_ACTIVE_TEXT" default="" format="hex" validate="color" showon="style_color_mode:custom" description="COM_JSPROCKET_COLOR_VALUE_DESC" />
-            <field name="style_color_hover_bg" type="color" label="COM_JSPROCKET_COLOR_HOVER_BG" default="" format="hex" validate="color" showon="style_color_mode:custom" description="COM_JSPROCKET_COLOR_VALUE_DESC" />
-            <field name="style_color_hover_text" type="color" label="COM_JSPROCKET_COLOR_HOVER_TEXT" default="" format="hex" validate="color" showon="style_color_mode:custom" description="COM_JSPROCKET_COLOR_VALUE_DESC" />
-                <field name="style_color_nav_bg" type="color" label="COM_JSPROCKET_COLOR_NAV_BG" default="" format="hex" validate="color" showon="style_color_mode:custom" description="COM_JSPROCKET_COLOR_VALUE_DESC" />
-            <field name="style_color_nav_text" type="color" label="COM_JSPROCKET_COLOR_NAV_TEXT" default="" format="hex" validate="color" showon="style_color_mode:custom" description="COM_JSPROCKET_COLOR_VALUE_DESC" />
-                <field name="style_color_price" type="color" label="COM_JSPROCKET_COLOR_PRICE" default="" format="hex" validate="color" showon="style_color_mode:custom" description="COM_JSPROCKET_COLOR_VALUE_DESC" />
-            <field name="style_color_header_bg" type="color" label="COM_JSPROCKET_COLOR_HEADER_BG" default="" format="hex" validate="color" showon="style_color_mode:custom" description="COM_JSPROCKET_COLOR_VALUE_DESC" />
-            <field name="style_color_header_text" type="color" label="COM_JSPROCKET_COLOR_HEADER_TEXT" default="" format="hex" validate="color" showon="style_color_mode:custom" description="COM_JSPROCKET_COLOR_VALUE_DESC" />
-            <field name="style_color_badge_bg" type="color" label="COM_JSPROCKET_COLOR_BADGE_BG" default="" format="hex" validate="color" showon="style_color_mode:custom" description="COM_JSPROCKET_COLOR_VALUE_DESC" />
-            <field name="style_color_badge_text" type="color" label="COM_JSPROCKET_COLOR_BADGE_TEXT" default="" format="hex" validate="color" showon="style_color_mode:custom" description="COM_JSPROCKET_COLOR_VALUE_DESC" />
-            <field name="style_color_included" type="color" label="COM_JSPROCKET_COLOR_INCLUDED" default="" format="hex" validate="color" showon="style_color_mode:custom" description="COM_JSPROCKET_COLOR_VALUE_DESC" />
-            <field name="style_color_excluded" type="color" label="COM_JSPROCKET_COLOR_EXCLUDED" default="" format="hex" validate="color" showon="style_color_mode:custom" description="COM_JSPROCKET_COLOR_VALUE_DESC" />
-            <field name="style_color_highlight_bg" type="color" label="COM_JSPROCKET_COLOR_HIGHLIGHT_BG" default="" format="hex" validate="color" showon="style_color_mode:custom" description="COM_JSPROCKET_COLOR_VALUE_DESC" />
-            <field name="style_color_highlight_text" type="color" label="COM_JSPROCKET_COLOR_HIGHLIGHT_TEXT" default="" format="hex" validate="color" showon="style_color_mode:custom" description="COM_JSPROCKET_COLOR_VALUE_DESC" />
-                <field name="style_color_rating" type="color" label="COM_JSPROCKET_COLOR_RATING" default="" format="hex" validate="color" showon="style_color_mode:custom" description="COM_JSPROCKET_COLOR_VALUE_DESC" />
-            <field name="style_color_quote_mark" type="color" label="COM_JSPROCKET_COLOR_QUOTE_MARK" default="" format="hex" validate="color" showon="style_color_mode:custom" description="COM_JSPROCKET_COLOR_VALUE_DESC" />
-                <field name="style_color_counter_number" type="color" label="COM_JSPROCKET_COLOR_COUNTER_NUMBER" default="" format="hex" validate="color" showon="style_color_mode:custom" description="COM_JSPROCKET_COLOR_VALUE_DESC" />
-            <field name="style_color_counter_icon" type="color" label="COM_JSPROCKET_COLOR_COUNTER_ICON" default="" format="hex" validate="color" showon="style_color_mode:custom" description="COM_JSPROCKET_COLOR_VALUE_DESC" />
-            <field name="style_color_counter_icon_bg" type="color" label="COM_JSPROCKET_COLOR_COUNTER_ICON_BG" default="" format="hex" validate="color" showon="style_color_mode:custom" description="COM_JSPROCKET_COLOR_VALUE_DESC" />
-            <field name="style_color_counter_affix" type="color" label="COM_JSPROCKET_COLOR_COUNTER_AFFIX" default="" format="hex" validate="color" showon="style_color_mode:custom" description="COM_JSPROCKET_COLOR_VALUE_DESC" />
-            <field name="style_color_event_date_bg" type="color" label="COM_JSPROCKET_COLOR_EVENT_DATE_BG" default="" format="hex" validate="color" showon="style_color_mode:custom" description="COM_JSPROCKET_COLOR_VALUE_DESC" />
-            <field name="style_color_event_date_text" type="color" label="COM_JSPROCKET_COLOR_EVENT_DATE_TEXT" default="" format="hex" validate="color" showon="style_color_mode:custom" description="COM_JSPROCKET_COLOR_VALUE_DESC" />
-            <field name="style_color_event_meta_bg" type="color" label="COM_JSPROCKET_COLOR_EVENT_META_BG" default="" format="hex" validate="color" showon="style_color_mode:custom" description="COM_JSPROCKET_COLOR_VALUE_DESC" />
-            <field name="style_color_event_meta_text" type="color" label="COM_JSPROCKET_COLOR_EVENT_META_TEXT" default="" format="hex" validate="color" showon="style_color_mode:custom" description="COM_JSPROCKET_COLOR_VALUE_DESC" />
-            <field name="style_color_event_label" type="color" label="COM_JSPROCKET_COLOR_EVENT_LABEL" default="" format="hex" validate="color" showon="style_color_mode:custom" description="COM_JSPROCKET_COLOR_VALUE_DESC" />
-            <field name="style_color_modal_bg" type="color" label="COM_JSPROCKET_COLOR_MODAL_BG" default="" format="hex" validate="color" showon="style_color_mode:custom" description="COM_JSPROCKET_COLOR_VALUE_DESC" />
-            <field name="style_color_modal_text" type="color" label="COM_JSPROCKET_COLOR_MODAL_TEXT" default="" format="hex" validate="color" showon="style_color_mode:custom" description="COM_JSPROCKET_COLOR_VALUE_DESC" />
-            <field name="style_color_modal_title" type="color" label="COM_JSPROCKET_COLOR_MODAL_TITLE" default="" format="hex" validate="color" showon="style_color_mode:custom" description="COM_JSPROCKET_COLOR_VALUE_DESC" />
-            <field name="style_color_strip_nav_bg" type="color" label="COM_JSPROCKET_COLOR_STRIP_NAV_BG" default="" format="hex" validate="color" showon="style_color_mode:custom" description="COM_JSPROCKET_COLOR_VALUE_DESC" />
-            <field name="style_color_strip_nav_text" type="color" label="COM_JSPROCKET_COLOR_STRIP_NAV_TEXT" default="" format="hex" validate="color" showon="style_color_mode:custom" description="COM_JSPROCKET_COLOR_VALUE_DESC" />
-    </fieldset>
+                        <field name="look_button_bg" showon="look:custom" type="color" label="COM_JSPROCKET_LOOK_BTN_BG" default="" format="hex" validate="color" />
+        <field name="look_button_text" showon="look:custom" type="color" label="COM_JSPROCKET_LOOK_BTN_TEXT" default="" format="hex" validate="color" />
+        <field name="look_button_hover_bg" showon="look:custom" type="color" label="COM_JSPROCKET_LOOK_BTN_HOVER_BG" default="" format="hex" validate="color" />
+        <field name="look_button_hover_text" showon="look:custom" type="color" label="COM_JSPROCKET_LOOK_BTN_HOVER_TEXT" default="" format="hex" validate="color" />
+                        <field name="look_card_animation" showon="look:custom" type="list" label="COM_JSPROCKET_LOOK_ANIMATION" default="up" validate="options">
+                <option value="none">COM_JSPROCKET_LOOK_ANIM_NONE</option>
+                <option value="fade">COM_JSPROCKET_REVEAL_FADE</option>
+                <option value="up">COM_JSPROCKET_REVEAL_UP</option>
+                <option value="zoom">COM_JSPROCKET_REVEAL_ZOOM</option>
+            </field>
+                        <field name="look_css" showon="look:custom" type="textarea" label="COM_JSPROCKET_LOOK_CSS" description="COM_JSPROCKET_LOOK_CSS_DESC" rows="6" class="font-monospace" filter="raw" hint=".jps-ui-btn { text-transform: uppercase; }" />
+            </fieldset>
     <fieldset name="effects" label="COM_JSPROCKET_FIELDSET_EFFECTS" description="COM_JSPROCKET_FIELDSET_EFFECTS_DESC">
         <field
             name="reveal"

@@ -14,7 +14,9 @@ use Joomla\CMS\Factory;
 use Joomla\CMS\HTML\HTMLHelper;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Layout\LayoutHelper;
+use Joomla\CMS\Form\FormHelper;
 use Joomla\CMS\Router\Route;
+use JoomlaPlates\Component\JSprocket\Site\Helper\LookHelper;
 
 /** @var \JoomlaPlates\Component\JSprocket\Administrator\View\Widget\HtmlView $this */
 
@@ -22,10 +24,10 @@ $wa = $this->getDocument()->getWebAssetManager();
 $wa->getRegistry()->addExtensionRegistryFile('com_jsprocket');
 $wa->useScript('keepalive')
     ->useScript('form.validate')
-    ->useScript('com_jsprocket.admin-widgets');
+    ->useScript('com_jsprocket.admin-widgets')
+    ->useScript('showon');
 
 Text::script('COM_JSPROCKET_SHORTCODE_COPIED');
-Text::script('COM_JSPROCKET_COLORS_RESET_DONE');
 
 $id        = (int) $this->item->id;
 $provider  = (string) ($this->form->getValue('provider') ?: 'custom');
@@ -33,6 +35,8 @@ $provider  = (string) ($this->form->getValue('provider') ?: 'custom');
 $source         = Factory::getApplication()->bootComponent('com_jsprocket')->getProviderRegistry()->get($provider);
 $sourceFieldset = $source !== null ? ($this->form->getFieldsets('params')[$source->getFieldset()] ?? null) : null;
 $hasLayout = $this->form->getFieldset('layout') !== [];
+// New design choice (tab "Design")
+$hasLook   = LookHelper::supports((string) $this->form->getValue('layout'));
 $shortcode = '{jsprocket id="' . $id . '"}';
 ?>
 <form action="<?php echo Route::_('index.php?option=com_jsprocket&layout=edit&id=' . $id); ?>"
@@ -117,47 +121,6 @@ $shortcode = '{jsprocket id="' . $id . '"}';
                     <?php echo $this->form->renderFieldset('display'); ?>
                 </fieldset>
                 <fieldset class="options-form">
-                    <legend><?php echo Text::_('COM_JSPROCKET_FIELDSET_STYLE'); ?></legend>
-                    <div class="form-text mb-3"><?php echo Text::_('COM_JSPROCKET_FIELDSET_STYLE_DESC'); ?></div>
-                    <?php echo $this->form->renderFieldset('style'); ?>
-                </fieldset>
-                <?php if (in_array((string) $this->form->getValue('layout'), ['lists', 'tabs', 'tables', 'quotes', 'counter', 'events', 'portfolio', 'strips'], true)) : ?>
-                <fieldset class="options-form" data-jps-palette>
-                    <legend><?php echo Text::_('COM_JSPROCKET_PALETTE_FIELDSET'); ?></legend>
-                    <p class="form-text"><?php echo Text::_('COM_JSPROCKET_PALETTE_DESC'); ?></p>
-                    <?php foreach ($this->form->getFieldset('palette') as $paletteField) : ?>
-                        <?php if ((string) $this->form->getValue('layout') === 'counter'
-                            && in_array($paletteField->fieldname, ['style_color_button_bg', 'style_color_button_text', 'style_color_active_bg', 'style_color_active_text'], true)) { continue; } ?>
-                        <?php echo $paletteField->renderField(); ?>
-                    <?php endforeach; ?>
-                    <?php if ((string) $this->form->getValue('layout') === 'tabs') : ?>
-                        <?php echo $this->form->renderFieldset('tabcolors'); ?>
-                    <?php endif; ?>
-                    <?php if ((string) $this->form->getValue('layout') === 'tables') : ?>
-                        <?php echo $this->form->renderFieldset('tablecolors'); ?>
-                    <?php endif; ?>
-                    <?php if ((string) $this->form->getValue('layout') === 'quotes') : ?>
-                        <?php echo $this->form->renderFieldset('quotecolors'); ?>
-                    <?php endif; ?>
-                    <?php if ((string) $this->form->getValue('layout') === 'counter') : ?>
-                        <?php echo $this->form->renderFieldset('countercolors'); ?>
-                    <?php endif; ?>
-                    <?php if ((string) $this->form->getValue('layout') === 'events') : ?>
-                        <?php echo $this->form->renderFieldset('eventcolors'); ?>
-                    <?php endif; ?>
-                    <?php if ((string) $this->form->getValue('layout') === 'portfolio') : ?>
-                        <?php echo $this->form->renderFieldset('portfoliocolors'); ?>
-                    <?php endif; ?>
-                    <?php if ((string) $this->form->getValue('layout') === 'strips') : ?>
-                        <?php echo $this->form->renderFieldset('stripcolors'); ?>
-                    <?php endif; ?>
-                    <button type="button" class="btn btn-outline-secondary btn-sm" data-jps-colors-reset>
-                        <?php echo Text::_('COM_JSPROCKET_COLORS_RESET'); ?>
-                    </button>
-                    <span class="visually-hidden" role="status" data-jps-colors-status></span>
-                </fieldset>
-                <?php endif; ?>
-                <fieldset class="options-form">
                     <legend><?php echo Text::_('COM_JSPROCKET_FIELDSET_EFFECTS'); ?></legend>
                     <div class="form-text mb-3"><?php echo Text::_('COM_JSPROCKET_FIELDSET_EFFECTS_DESC'); ?></div>
                     <?php echo $this->form->renderFieldset('effects'); ?>
@@ -165,6 +128,38 @@ $shortcode = '{jsprocket id="' . $id . '"}';
             </div>
         </div>
         <?php echo HTMLHelper::_('uitab.endTab'); ?>
+
+        <?php if ($hasLook) : ?>
+            <?php echo HTMLHelper::_('uitab.addTab', 'jpsTab', 'design', Text::_('COM_JSPROCKET_TAB_DESIGN')); ?>
+            <p class="lead fs-5"><?php echo Text::_('COM_JSPROCKET_LOOK_INTRO'); ?></p>
+            <?php echo $this->form->getInput('look', 'params'); ?>
+            <div class="row mt-4">
+                <?php foreach (['look_shape', 'look_hover'] as $group) : ?>
+                    <?php if ($this->form->getFieldset($group) === []) { continue; } ?>
+                    <div class="col-lg-6">
+                        <fieldset class="options-form">
+                            <legend><?php echo Text::_('COM_JSPROCKET_GROUP_' . strtoupper($group)); ?></legend>
+                            <div class="form-grid"><?php echo $this->form->renderFieldset($group); ?></div>
+                        </fieldset>
+                    </div>
+                <?php endforeach; ?>
+            </div>
+            <div class="mt-4" data-showon='<?php echo json_encode(FormHelper::parseShowOnConditions('look:custom', 'jform', 'params')); ?>'>
+                <div class="alert alert-info"><?php echo Text::_('COM_JSPROCKET_LOOK_CUSTOM_HELP'); ?></div>
+                <div class="row">
+                    <?php foreach (['look_card', 'look_button', 'look_motion', 'look_css'] as $group) : ?>
+                        <?php if ($this->form->getFieldset($group) === []) { continue; } ?>
+                        <div class="col-lg-6">
+                            <fieldset class="options-form">
+                                <legend><?php echo Text::_('COM_JSPROCKET_GROUP_' . strtoupper($group)); ?></legend>
+                                <div class="form-grid"><?php echo $this->form->renderFieldset($group); ?></div>
+                            </fieldset>
+                        </div>
+                    <?php endforeach; ?>
+                </div>
+            </div>
+            <?php echo HTMLHelper::_('uitab.endTab'); ?>
+        <?php endif; ?>
 
         <?php echo HTMLHelper::_('uitab.addTab', 'jpsTab', 'module', Text::_('COM_JSPROCKET_TAB_MODULE')); ?>
         <?php if (!$this->moduleInstalled) : ?>

@@ -31,7 +31,7 @@ $columns   = max($mode === 'slider' ? 1 : 2, min(5, (int) $params->get('tables_c
 $align     = H::option($params->get('tables_align'), ['center', 'start'], 'center');
 $showImage = (bool) $params->get('tables_show_image', 0);
 $tableTheme = H::option($theme ?? '', ['default', 'minimal', 'header', 'outline', 'gradient'], 'default');
-$highlightStyle = H::option($params->get('tables_highlight'), ['auto', 'outline', 'tinted', 'filled', 'none'], 'auto');
+$highlightStyle = H::option($params->get('tables_highlight'), ['auto', 'tinted', 'filled', 'none'], 'auto');
 $density = H::option($params->get('tables_density'), ['normal', 'compact', 'spacious'], 'normal');
 $priceSize = H::option($params->get('tables_price_size'), ['normal', 'small', 'large'], 'normal');
 $icons = H::option($params->get('tables_icons'), ['circles', 'plain', 'none'], 'circles');

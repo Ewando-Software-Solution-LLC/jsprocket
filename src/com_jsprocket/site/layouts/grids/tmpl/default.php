@@ -34,7 +34,7 @@ $showText = (bool) $params->get('grids_show_text', 1);
         $linkText = H::linkText($item);
         ?>
         <li class="jps-grid-item jps-item" style="--jps-index: <?php echo $i % 12; ?>">
-            <figure class="jps-grid-figure">
+            <figure class="jps-grid-figure jps-ui-card card">
                 <div class="jps-grid-media">
                     <?php if ($item->image !== '') : ?>
                         <?php echo H::image($item); ?>
@@ -42,7 +42,7 @@ $showText = (bool) $params->get('grids_show_text', 1);
                         <div class="jps-placeholder" aria-hidden="true"></div>
                     <?php endif; ?>
                 </div>
-                <figcaption class="jps-grid-caption">
+                <figcaption class="jps-grid-caption jps-ui-body card-body">
                     <h3 class="jps-grid-title">
                         <?php if ($item->link !== '') : ?>
                             <a class="stretched-link" <?php echo H::linkAttributes($item); ?>><?php echo H::e($item->title); ?></a>
@@ -57,7 +57,7 @@ $showText = (bool) $params->get('grids_show_text', 1);
                         <div class="jps-text"><?php echo $item->text; ?></div>
                     <?php endif; ?>
                     <?php if ($linkText !== '') : ?>
-                        <span class="jps-more-link" aria-hidden="true"><?php echo H::e($linkText); ?> →</span>
+                        <span class="jps-ui-btn btn btn-primary btn-sm" aria-hidden="true"><?php echo H::e($linkText); ?></span>
                     <?php endif; ?>
                 </figcaption>
             </figure>

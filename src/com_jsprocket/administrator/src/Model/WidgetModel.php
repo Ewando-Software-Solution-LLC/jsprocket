@@ -22,6 +22,7 @@ use Joomla\Registry\Registry;
 use Joomla\String\StringHelper;
 use JoomlaPlates\Component\JSprocket\Administrator\Extension\JSprocketComponent;
 use JoomlaPlates\Component\JSprocket\Administrator\Service\ModuleSync;
+use JoomlaPlates\Component\JSprocket\Site\Helper\LookHelper;
 use JoomlaPlates\Component\JSprocket\Site\Layout\LayoutDefinition;
 
 /**
@@ -88,6 +89,20 @@ class WidgetModel extends AdminModel
             }
         }
 
+        // The design "custom" has its own animation option
+        if ($layout !== null && LookHelper::supports($layout->name)) {
+            $form->setFieldAttribute('reveal', 'showon', 'look!:custom', 'params');
+
+            // One hover option for all layouts (tab Design)
+            if (isset(LookHelper::LAYOUT_HOVER[$layout->name])) {
+                $form->removeField(LookHelper::LAYOUT_HOVER[$layout->name], 'params');
+            }
+
+            foreach (LookHelper::hiddenOptions($layout->name) as $option) {
+                $form->removeField($option, 'params');
+            }
+        }
+
         $this->injectItemForm($form, $layout);
         $this->loadProviderForms($form);
 
@@ -117,6 +132,19 @@ class WidgetModel extends AdminModel
                 $data['provider'] = 'custom';
             } else {
                 $data->provider = 'custom';
+            }
+        }
+
+        // Show the design the widget really has (widgets saved before the new design choice)
+        if (LookHelper::supports((string) $layout)) {
+            $params = (array) (\is_array($data) ? ($data['params'] ?? []) : ($data->params ?? []));
+            $params['look'] = LookHelper::saved(new Registry($params));
+            $params['look_card_hover'] = LookHelper::savedHover(new Registry($params), (string) $layout);
+
+            if (\is_array($data)) {
+                $data['params'] = $params;
+            } else {
+                $data->params = $params;
             }
         }
 

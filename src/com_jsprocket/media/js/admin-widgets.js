@@ -43,23 +43,6 @@ window.addEventListener('pageshow', () => {
   document.querySelectorAll('.jps-picker.is-reloading').forEach((picker) => picker.classList.remove('is-reloading'));
 });
 
-// Clear only palette overrides; content, layout, animation and existing style settings stay intact.
-document.addEventListener('click', (event) => {
-  const button = event.target.closest('[data-jps-colors-reset]');
-  if (!button) return;
-  const palette = button.closest('[data-jps-palette]');
-  palette.querySelectorAll('input[name*="[style_color_"]').forEach((input) => {
-    input.value = '';
-    input.dispatchEvent(new Event('input', { bubbles: true }));
-    input.dispatchEvent(new Event('change', { bubbles: true }));
-  });
-  palette.querySelectorAll('select').forEach((select) => {
-    select.value = '';
-    select.dispatchEvent(new Event('change', { bubbles: true }));
-  });
-  palette.querySelector('[data-jps-colors-status]').textContent = Joomla.Text._('COM_JSPROCKET_COLORS_RESET_DONE');
-});
-
 // Layout field: dialog with all layouts
 document.addEventListener('click', (event) => {
   const opener = event.target.closest('[data-jps-dialog-open]');

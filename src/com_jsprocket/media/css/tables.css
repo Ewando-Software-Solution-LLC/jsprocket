@@ -34,11 +34,6 @@
 
 .jps-align-center .jps-plan { text-align: center; }
 
-.jps-plan.is-highlight {
-  border: 2px solid var(--bs-primary, #0d6efd);
-  box-shadow: 0 1rem 2.5rem rgb(13 110 253 / .18);
-}
-
 @container jps (min-width: 34rem) {
   .jps-plan.is-highlight { transform: scale(1.03); z-index: 1; }
   .jps-tables:not(.jps-tables-hover-none) .jps-plan.is-highlight:is(:hover, :focus-within) { transform: scale(1.03) translateY(-10px); }
@@ -172,10 +167,10 @@
   overflow-x: auto;
   overscroll-behavior-x: contain;
   scroll-snap-type: x mandatory;
-  scroll-padding-inline: 1rem;
+  scroll-padding-inline: .75rem;
   scrollbar-width: none;
   padding-block: .5rem 1.25rem;
-  margin-inline: -1rem;
+  margin-inline: -.75rem;
 }
 
 .jps-tables-viewport::-webkit-scrollbar {
@@ -189,7 +184,7 @@
 
 .jps-tables.jps-tables-track {
   width: max-content;
-  padding-inline: 1rem;
+  padding-inline: .75rem;
   padding-block: 0;
   grid-template-columns: none;
   grid-auto-flow: column;

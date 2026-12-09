@@ -134,6 +134,9 @@ return new class () implements ServiceProviderInterface {
                         JPATH_SITE . '/components/com_jsprocket/layouts/features/tmpl/overlap.php',
                         JPATH_SITE . '/components/com_jsprocket/layouts/features/tmpl/overlap.svg',
                         JPATH_SITE . '/components/com_jsprocket/src/Provider/ArticlesProvider.php',
+                        // 0.30.0: designs Bootstrap, Light, Dark and Custom instead of "Modern"
+                        JPATH_SITE . '/components/com_jsprocket/src/Helper/StyleHelper.php',
+                        JPATH_ROOT . '/media/com_jsprocket/css/modern.css',
                         JPATH_ADMINISTRATOR . '/components/com_jsprocket/forms/providers/articles.xml',
                     ];
 
