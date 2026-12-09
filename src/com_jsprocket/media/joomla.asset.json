@@ -123,6 +123,14 @@
       ]
     },
     {
+      "name": "com_jsprocket.tables",
+      "type": "script",
+      "uri": "com_jsprocket/tables.js",
+      "attributes": {
+        "type": "module"
+      }
+    },
+    {
       "name": "com_jsprocket.sliders",
       "type": "style",
       "uri": "com_jsprocket/sliders.css",
@@ -324,7 +332,7 @@
       "dependencies": [
         "com_jsprocket.core"
       ],
-      "version": "d7bdbc237b26"
+      "version": "6ac1443a9787"
     },
     {
       "name": "com_jsprocket.offsetcards",

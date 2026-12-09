@@ -1184,3 +1184,28 @@
 }
 
 .jsprocket.jps-layout-tables.jps-styled .jps-tables-design-gradient .jps-plan.is-highlight { --jps-button-bg:var(--jps-user-button-bg,var(--jps-plan-heading)); --jps-button-text:var(--jps-user-button-text,var(--jps-plan-bg)); }
+
+.jsprocket.jps-layout-tables.jps-styled .jps-tables-nav :is(.btn, .jps-play-toggle) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid var(--jps-hairline);
+  background: var(--jps-card);
+  color: var(--jps-ink);
+}
+.jsprocket.jps-layout-tables.jps-styled .jps-tables-nav :is(.btn, .jps-play-toggle):hover {
+  border-color: var(--jps-accent);
+  color: var(--jps-accent);
+}
+.jsprocket.jps-layout-tables.jps-styled .jps-tables-dots button {
+  background: var(--jps-muted);
+  opacity: .55;
+}
+.jsprocket.jps-layout-tables.jps-styled .jps-tables-dots button[aria-current="true"] {
+  background: var(--jps-accent);
+  opacity: 1;
+}

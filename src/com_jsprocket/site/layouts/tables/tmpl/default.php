@@ -26,7 +26,8 @@ if ($items === []) {
     return;
 }
 
-$columns   = max(2, min(5, (int) $params->get('tables_columns', 3)));
+$mode      = H::option($params->get('tables_mode'), ['grid', 'slider'], 'grid');
+$columns   = max($mode === 'slider' ? 1 : 2, min(5, (int) $params->get('tables_columns', 3)));
 $align     = H::option($params->get('tables_align'), ['center', 'start'], 'center');
 $showImage = (bool) $params->get('tables_show_image', 0);
 $tableTheme = H::option($theme ?? '', ['default', 'minimal', 'header', 'outline', 'gradient'], 'default');
@@ -38,8 +39,27 @@ $hover = H::option($params->get('tables_hover'), ['lift', 'none'], 'lift');
 $appearance = ' jps-tables-design-' . $tableTheme . ' jps-tables-highlight-' . $highlightStyle
     . ' jps-tables-density-' . $density . ' jps-tables-price-' . $priceSize . ' jps-tables-icons-' . $icons
     . ' jps-tables-hover-' . $hover;
+
+$isSlider = $mode === 'slider';
+$sets     = (int) $params->get('tables_slider_sets', 1) ? 1 : 0;
+$loop     = (int) $params->get('tables_slider_loop', 0) ? 1 : 0;
+$arrows   = (bool) $params->get('tables_slider_arrows', 1);
+$dots     = (bool) $params->get('tables_slider_dots', 1);
+$autoplay = (bool) $params->get('tables_slider_autoplay', 0);
+$interval = max(3, min(60, (int) $params->get('tables_slider_interval', 6))) * 1000;
+$viewportId = $displayData['id'] . '-viewport';
 ?>
-<div class="jps-tables jps-cols-<?php echo $columns; ?> jps-align-<?php echo $align; ?><?php echo $appearance; ?>">
+<?php if ($isSlider) : ?>
+<div class="jps-tables-slider<?php echo $appearance; ?>"
+     data-jps-tables-slider
+     data-sets="<?php echo $sets; ?>"
+     data-loop="<?php echo $loop; ?>"
+     <?php echo $autoplay ? 'data-autoplay="' . $interval . '"' : ''; ?>
+     data-label-page="<?php echo H::e(Text::_('COM_JSPROCKET_GOTO_PAGE')); ?>"
+     style="--jps-per-view: <?php echo $columns; ?>;">
+    <div class="jps-tables-viewport" id="<?php echo $viewportId; ?>" tabindex="0" role="region" aria-roledescription="carousel">
+<?php endif; ?>
+<div class="jps-tables<?php echo $isSlider ? ' jps-tables-track' : ''; ?> jps-cols-<?php echo $columns; ?> jps-align-<?php echo $align; ?><?php echo $appearance; ?>">
     <?php foreach ($items as $i => $item) :
         $highlight = (bool) $item->get('highlight', 0);
         $badge     = trim((string) $item->get('badge', ''));
@@ -100,3 +120,32 @@ $appearance = ' jps-tables-design-' . $tableTheme . ' jps-tables-highlight-' . $
         </section>
     <?php endforeach; ?>
 </div>
+<?php if ($isSlider) : ?>
+    </div>
+    <?php if ($arrows || $dots || $autoplay) : ?>
+        <div class="jps-tables-nav">
+            <?php if ($arrows) : ?>
+                <button type="button" class="btn btn-outline-secondary btn-sm jps-tables-prev" data-prev aria-controls="<?php echo $viewportId; ?>">
+                    <span aria-hidden="true">‹</span><span class="visually-hidden"><?php echo Text::_('COM_JSPROCKET_PREVIOUS'); ?></span>
+                </button>
+            <?php endif; ?>
+            <?php if ($dots) : ?>
+                <div class="jps-tables-dots" data-dots></div>
+            <?php endif; ?>
+            <?php if ($arrows) : ?>
+                <button type="button" class="btn btn-outline-secondary btn-sm jps-tables-next" data-next aria-controls="<?php echo $viewportId; ?>">
+                    <span aria-hidden="true">›</span><span class="visually-hidden"><?php echo Text::_('COM_JSPROCKET_NEXT'); ?></span>
+                </button>
+            <?php endif; ?>
+            <?php if ($autoplay) : ?>
+                <button type="button" class="jps-play-toggle jps-play-inline" data-jps-toggle aria-pressed="false"
+                        data-label-pause="<?php echo H::e(Text::_('COM_JSPROCKET_PAUSE_AUTOPLAY')); ?>"
+                        data-label-play="<?php echo H::e(Text::_('COM_JSPROCKET_PLAY_AUTOPLAY')); ?>"
+                        aria-label="<?php echo H::e(Text::_('COM_JSPROCKET_PAUSE_AUTOPLAY')); ?>">
+                    <span class="jps-icon-pause" aria-hidden="true"></span>
+                </button>
+            <?php endif; ?>
+        </div>
+    <?php endif; ?>
+</div>
+<?php endif; ?>

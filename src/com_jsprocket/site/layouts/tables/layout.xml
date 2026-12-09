@@ -14,10 +14,16 @@
 
     <assets>
         <style>com_jsprocket.tables</style>
+        <script>com_jsprocket.tables</script>
     </assets>
 
     <params>
+        <field name="tables_mode" type="list" label="COM_JSPROCKET_TABLES_MODE_LABEL" default="grid" validate="options">
+            <option value="grid">COM_JSPROCKET_THEME_GRID</option>
+            <option value="slider">COM_JSPROCKET_LAYOUT_SLIDER</option>
+        </field>
         <field name="tables_columns" type="list" label="COM_JSPROCKET_MOSAIC_COLUMNS_LABEL" description="COM_JSPROCKET_MOSAIC_COLUMNS_DESC" default="3" filter="integer">
+            <option value="1">1</option>
             <option value="2">2</option>
             <option value="3">3</option>
             <option value="4">4</option>
@@ -56,6 +62,27 @@
             <option value="lift">COM_JSPROCKET_HOVER_LIFT</option>
             <option value="none">JNONE</option>
         </field>
+        <field name="tables_slider_sets" type="radio" label="COM_JSPROCKET_SLIDER_SETS" default="1" filter="integer" layout="joomla.form.field.radio.switcher" showon="tables_mode:slider">
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
+        </field>
+        <field name="tables_slider_loop" type="radio" label="COM_JSPROCKET_SLIDER_LOOP" default="0" filter="integer" layout="joomla.form.field.radio.switcher" showon="tables_mode:slider">
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
+        </field>
+        <field name="tables_slider_arrows" type="radio" label="COM_JSPROCKET_ARROWS_LABEL" default="1" filter="integer" layout="joomla.form.field.radio.switcher" showon="tables_mode:slider">
+            <option value="0">JHIDE</option>
+            <option value="1">JSHOW</option>
+        </field>
+        <field name="tables_slider_dots" type="radio" label="COM_JSPROCKET_INDICATORS_LABEL" default="1" filter="integer" layout="joomla.form.field.radio.switcher" showon="tables_mode:slider">
+            <option value="0">JHIDE</option>
+            <option value="1">JSHOW</option>
+        </field>
+        <field name="tables_slider_autoplay" type="radio" label="COM_JSPROCKET_AUTOPLAY_LABEL" default="0" filter="integer" layout="joomla.form.field.radio.switcher" showon="tables_mode:slider">
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
+        </field>
+        <field name="tables_slider_interval" type="number" label="COM_JSPROCKET_INTERVAL_LABEL" default="6" min="3" max="60" filter="integer" showon="tables_mode:slider[AND]tables_slider_autoplay:1" />
     </params>
 
     <itemfields>
