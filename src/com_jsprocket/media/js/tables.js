@@ -7,6 +7,7 @@ const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 const setup = (root) => {
   const viewport = root.querySelector('.jps-tables-viewport');
+  const track = root.querySelector('.jps-tables-track');
   const cards = [...root.querySelectorAll('.jps-plan')];
   const nav = root.querySelector('.jps-tables-nav');
   const prev = root.querySelector('[data-prev]');
@@ -17,14 +18,14 @@ const setup = (root) => {
   const loop = root.dataset.loop === '1';
   const delay = Number(root.dataset.autoplay) || 0;
 
-  if (!viewport || cards.length === 0) {
+  if (!viewport || !track || cards.length === 0) {
     return;
   }
 
   const maxScroll = () => Math.max(0, viewport.scrollWidth - viewport.clientWidth);
   const offset = (index) => cards[index].offsetLeft - cards[0].offsetLeft;
-  const stepWidth = () => (cards.length > 1 ? offset(1) : viewport.clientWidth);
-  const perPage = () => Math.max(1, Math.round((viewport.clientWidth + 1) / Math.max(1, stepWidth())));
+  const stepWidth = () => (cards.length > 1 ? offset(1) : track.clientWidth);
+  const perPage = () => Math.max(1, Math.round((track.clientWidth + 1) / Math.max(1, stepWidth())));
   const stride = () => (sets ? perPage() : 1);
   const pageCount = () => {
     const visible = perPage();
