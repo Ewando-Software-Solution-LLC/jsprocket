@@ -1,7 +1,7 @@
 
 # Portfolio
 
-<p class="lead">Projects as grid/masonry or as stripes. A click opens the Joomla article (or the entry) in a modal.</p><p class="actions"><a class="md-button" href="https://demo.jsprocket.com/index.php/layouts/portfolio">Open the demo page</a></p>
+<p class="lead">Project grids and image-and-text stripes with full-content article or own-entry pop-ups.</p><p class="actions"><a class="md-button" href="https://demo.jsprocket.com/index.php/layouts/portfolio">Open the demo page</a></p>
 
 <a id="good"></a>
 
@@ -23,9 +23,33 @@
 
 <a id="examples"></a>
 
-## Examples
+## Examples from the demo
 
-<p>The pictures show the widgets of the <a href="https://demo.jsprocket.com/index.php/layouts/portfolio">demo page “Portfolio”</a> – open it to try them live.</p><figure><img src="../img/shots/portfolio-43.webp" width="1232" height="791" loading="lazy" decoding="async" alt="Masonry with filter and “load more” – modal “split” – Source “Joomla articles” (category Demo Portfolio), 3 columns, title fades in on hover, filter by tags, 6 projects at first, 3 more per click. The modal shows the picture on the left and the article on the right."><figcaption><strong>Masonry with filter and “load more” – modal “split”</strong> – Source “Joomla articles” (category Demo Portfolio), 3 columns, title fades in on hover, filter by tags, 6 projects at first, 3 more per click. The modal shows the picture on the left and the article on the right.</figcaption></figure><figure><img src="../img/shots/portfolio-44.webp" width="1232" height="765" loading="lazy" decoding="async" alt="Square grid, title below – modal “centered” – 4 columns, 1:1, small spacing, black and white until hover. The modal opens as a window in the middle of the page."><figcaption><strong>Square grid, title below – modal “centered”</strong> – 4 columns, 1:1, small spacing, black and white until hover. The modal opens as a window in the middle of the page.</figcaption></figure><figure><img src="../img/shots/portfolio-45.webp" width="1232" height="570" loading="lazy" decoding="async" alt="Stripes, image left – modal “full screen” – One stripe at a time, previous/next and dots. The modal shows a wide picture on top and the article below."><figcaption><strong>Stripes, image left – modal “full screen”</strong> – One stripe at a time, previous/next and dots. The modal shows a wide picture on top and the article below.</figcaption></figure><figure><img src="../img/shots/portfolio-46.webp" width="1232" height="544" loading="lazy" decoding="async" alt="Two stripes, alternating – own entries – Own entries instead of articles: the text is written in the widget and appears in the modal. Image 40 %, alternating sides, autoplay with pause button."><figcaption><strong>Two stripes, alternating – own entries</strong> – Own entries instead of articles: the text is written in the widget and appears in the modal. Image 40 %, alternating sides, autoplay with pause button.</figcaption></figure>
+<p>These are the current examples on the <a href="https://demo.jsprocket.com/index.php/layouts/portfolio">demo page “Portfolio”</a>. Open the live demo to try navigation, filters and pop-ups.</p>
+
+<a id="example-43"></a>
+
+### Masonry with filter and “load more” – modal “split”
+
+<p>Source “Joomla articles” (category Demo Portfolio), 3 columns, title fades in on hover, filter by tags, 6 projects at first, 3 more per click. The modal shows the picture on the left and the article on the right.</p><figure><img src="../img/shots/portfolio-43.webp" width="1232" height="791" loading="lazy" decoding="async" alt="Masonry with filter and “load more” – modal “split”"><figcaption>Masonry with filter and “load more” – modal “split”</figcaption></figure>
+
+<a id="example-44"></a>
+
+### Square grid, title below – modal “centered”
+
+<p>4 columns, 1:1, small spacing, black and white until hover. The modal opens as a window in the middle of the page.</p><figure><img src="../img/shots/portfolio-44.webp" width="1232" height="765" loading="lazy" decoding="async" alt="Square grid, title below – modal “centered”"><figcaption>Square grid, title below – modal “centered”</figcaption></figure>
+
+<a id="example-45"></a>
+
+### Stripes, image left – modal “full screen”
+
+<p>One stripe at a time, previous/next and dots. The modal shows a wide picture on top and the article below.</p><figure><img src="../img/shots/portfolio-45.webp" width="1232" height="570" loading="lazy" decoding="async" alt="Stripes, image left – modal “full screen”"><figcaption>Stripes, image left – modal “full screen”</figcaption></figure>
+
+<a id="example-46"></a>
+
+### Two stripes, alternating – own entries
+
+<p>Own entries instead of articles: the text is written in the widget and appears in the modal. Image 40 %, alternating sides, autoplay with pause button.</p><figure><img src="../img/shots/portfolio-46.webp" width="1232" height="544" loading="lazy" decoding="async" alt="Two stripes, alternating – own entries"><figcaption>Two stripes, alternating – own entries</figcaption></figure>
 
 <a id="options"></a>
 
@@ -37,7 +61,7 @@
 
 ## Tips
 
-<ul><li>The address bar shows the article URL while the modal is open, and the back button closes it – links can be shared.</li><li>The filter can use the article categories or the tags.</li><li>Portfolio still has Grid and Stripes themes. Stripes has additional design choices: Classic, Accent, Outline, Gradient and Magazine, plus padding and text alignment. This is separate from the standalone Strips layout.</li><li>Article-dialog background, text and heading colours can follow the active widget palette or use custom values. Dialog sizes and image position are independent; test navigation between items as well as closing the dialog.</li></ul>
+<ul><li>The address bar shows the article URL while the modal is open, and the back button closes it – links can be shared.</li><li>The filter can use the article categories or the tags.</li><li>Portfolio still has Grid and Stripes themes. Stripes has additional design choices: Classic, Accent, Outline, Gradient and Magazine, plus padding and text alignment. This is separate from the standalone Strips layout.</li><li>Article-dialog background, text and heading colours can follow the active widget palette or use custom values. Dialog sizes and image position are independent; test navigation between items as well as closing the dialog.</li><li>Own-entry pop-ups keep the full prepared text even when the visible card teaser is shortened. Article pop-ups load the full article when opened. Grid and Stripes share the same pop-up behavior.</li></ul>
 
 <a id="override"></a>
 

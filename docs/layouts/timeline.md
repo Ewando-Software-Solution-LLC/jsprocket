@@ -23,9 +23,51 @@
 
 <a id="examples"></a>
 
-## Examples
+## Examples from the demo
 
-<p>The pictures show the widgets of the <a href="https://demo.jsprocket.com/index.php/layouts/timeline">demo page “Timeline”</a> – open it to try them live.</p><figure class="narrow"><img src="../img/shots/timeline-60.webp" width="1232" height="1998" loading="lazy" decoding="async" alt="Classic – Theme “Classic”: date badge with pointer, boxes with an arrow towards the line, pictures and a button in single entries."><figcaption><strong>Classic</strong> – Theme “Classic”: date badge with pointer, boxes with an arrow towards the line, pictures and a button in single entries.</figcaption></figure><figure class="narrow"><img src="../img/shots/timeline-61.webp" width="1232" height="1325" loading="lazy" decoding="async" alt="Date on the line – Theme “Date on the line”: the year sits on a wide line, tinted boxes."><figcaption><strong>Date on the line</strong> – Theme “Date on the line”: the year sits on a wide line, tinted boxes.</figcaption></figure><figure class="narrow"><img src="../img/shots/timeline-62.webp" width="1232" height="1325" loading="lazy" decoding="async" alt="Line and dots – Theme “Line and dots”: ring markers, a thin connector to each box, large date."><figcaption><strong>Line and dots</strong> – Theme “Line and dots”: ring markers, a thin connector to each box, large date.</figcaption></figure><figure class="narrow"><img src="../img/shots/timeline-63.webp" width="1232" height="1426" loading="lazy" decoding="async" alt="Blocks – Theme “Blocks”: tinted boxes with a rounded outer side, the date inside the box."><figcaption><strong>Blocks</strong> – Theme “Blocks”: tinted boxes with a rounded outer side, the date inside the box.</figcaption></figure><figure class="narrow"><img src="../img/shots/timeline-64.webp" width="1232" height="1325" loading="lazy" decoding="async" alt="Icon pills – Theme “Icon pills”: a Font Awesome icon per entry, boxes rounded towards the line."><figcaption><strong>Icon pills</strong> – Theme “Icon pills”: a Font Awesome icon per entry, boxes rounded towards the line.</figcaption></figure><figure class="narrow"><img src="../img/shots/timeline-65.webp" width="1232" height="1325" loading="lazy" decoding="async" alt="Icon circles in green – Theme “Icon circles” with its own colour (#2f9e6b) instead of the accent colour."><figcaption><strong>Icon circles in green</strong> – Theme “Icon circles” with its own colour (#2f9e6b) instead of the accent colour.</figcaption></figure><figure><img src="../img/shots/timeline-66.webp" width="1232" height="823" loading="lazy" decoding="async" alt="Latest articles on one side – Source “Joomla articles”: the latest four blog articles, newest first, full publishing date, line on the left, transparent boxes, shortened text with “Read more”."><figcaption><strong>Latest articles on one side</strong> – Source “Joomla articles”: the latest four blog articles, newest first, full publishing date, line on the left, transparent boxes, shortened text with “Read more”.</figcaption></figure>
+<p>These are the current examples on the <a href="https://demo.jsprocket.com/index.php/layouts/timeline">demo page “Timeline”</a>. Open the live demo to try navigation, filters and pop-ups.</p>
+
+<a id="example-60"></a>
+
+### Classic
+
+<p>Theme “Classic”: date badge with pointer, boxes with an arrow towards the line, pictures and a button in single entries.</p><figure class="narrow"><img src="../img/shots/timeline-60.webp" width="1232" height="1998" loading="lazy" decoding="async" alt="Classic"><figcaption>Classic</figcaption></figure>
+
+<a id="example-61"></a>
+
+### Date on the line
+
+<p>Theme “Date on the line”: the year sits on a wide line, tinted boxes.</p><figure class="narrow"><img src="../img/shots/timeline-61.webp" width="1232" height="1325" loading="lazy" decoding="async" alt="Date on the line"><figcaption>Date on the line</figcaption></figure>
+
+<a id="example-62"></a>
+
+### Line and dots
+
+<p>Theme “Line and dots”: ring markers, a thin connector to each box, large date.</p><figure class="narrow"><img src="../img/shots/timeline-62.webp" width="1232" height="1325" loading="lazy" decoding="async" alt="Line and dots"><figcaption>Line and dots</figcaption></figure>
+
+<a id="example-63"></a>
+
+### Blocks
+
+<p>Theme “Blocks”: tinted boxes with a rounded outer side, the date inside the box.</p><figure class="narrow"><img src="../img/shots/timeline-63.webp" width="1232" height="1426" loading="lazy" decoding="async" alt="Blocks"><figcaption>Blocks</figcaption></figure>
+
+<a id="example-64"></a>
+
+### Icon pills
+
+<p>Theme “Icon pills”: a Font Awesome icon per entry, boxes rounded towards the line.</p><figure class="narrow"><img src="../img/shots/timeline-64.webp" width="1232" height="1325" loading="lazy" decoding="async" alt="Icon pills"><figcaption>Icon pills</figcaption></figure>
+
+<a id="example-65"></a>
+
+### Icon circles in green
+
+<p>Theme “Icon circles” with its own colour (#2f9e6b) instead of the accent colour.</p><figure class="narrow"><img src="../img/shots/timeline-65.webp" width="1232" height="1325" loading="lazy" decoding="async" alt="Icon circles in green"><figcaption>Icon circles in green</figcaption></figure>
+
+<a id="example-66"></a>
+
+### Latest articles on one side
+
+<p>Source “Joomla articles”: the latest four blog articles, newest first, full publishing date, line on the left, transparent boxes, shortened text with “Read more”.</p><figure><img src="../img/shots/timeline-66.webp" width="1232" height="823" loading="lazy" decoding="async" alt="Latest articles on one side"><figcaption>Latest articles on one side</figcaption></figure>
 
 <a id="options"></a>
 

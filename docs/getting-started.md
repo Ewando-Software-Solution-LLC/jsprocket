@@ -29,8 +29,8 @@
 <ul>
 <li>Joomla 5.0 or newer, Joomla 6</li>
 <li>PHP 8.2 or newer</li>
-<li>Any template based on Bootstrap 5 (Cassiopeia, Astroid, Helix, YOOtheme Pro and others). Layouts adapt to the template colours and fonts.</li>
-<li>No jQuery, no UIkit, no other libraries – everything is plain CSS and small JavaScript modules that load only on pages that use them.</li>
+<li>Your Joomla template supplies the page layout and inherited fonts. Slideshow and Offset Cards use Joomla’s Bootstrap 5 carousel assets; check those layouts with your template.</li>
+<li>No separate UIkit installation or jQuery is required. Layout-specific styles and scripts load on the pages where a widget is used.</li>
 </ul>
 
 <a id="install"></a>
@@ -43,7 +43,7 @@
 <li>The package installs and enables component, module and plugin. You find JSprocket under <strong>Components → JSprocket</strong>.</li>
 </ol>
 <p>Updates are shown in Joomla under <strong>System → Update → Extensions</strong>, or install the new package on top of the old version. Your widgets and entries stay untouched.</p>
-<p><strong>JSprocket Pro:</strong> install <code>pkg_jsprocket_pro-&lt;version&gt;.zip</code> the same way, after JSprocket. Its content sources are active at once. For updates enter your download key under <strong>System → Update Sites</strong> at “JSprocket Pro”.</p>
+<p><strong>JSprocket Pro:</strong> install <code>pkg_jsprocket_pro.zip</code> the same way, after JSprocket. Its content sources are active at once. For updates enter your download key under <strong>System → Update Sites</strong> at “JSprocket Pro”.</p>
 
 <a id="first-widget"></a>
 
@@ -74,3 +74,17 @@
 ## Pro downloads and your account
 
 <p>Purchase and manage Pro through the <a href="https://jsprocket.com/index.php/buy-pro">JSprocket website</a>. Your customer account contains your available downloads, download IDs, subscriptions and profile. See <a href="pro-support.md">Pro downloads, updates &amp; support</a> for the complete workflow.</p>
+
+<a id="layout-names"></a>
+
+## Current layouts and renamed designs
+
+<p>JSprocket provides <strong>23 layouts</strong> through one component and one module type. A widget uses one layout; saving it creates or updates its linked module. Slider and Offset Cards do not require separate module ZIPs.</p>
+<div class="md-typeset__scrollwrap"><div class="md-typeset__table"><table><thead><tr><th>Previous name</th><th>Current name</th><th>Use it for</th></tr></thead><tbody>
+<tr><td>Features</td><td><a href="layouts/features.md">Slideshow</a></td><td>Large slideshows and image-and-text showcases.</td></tr>
+<tr><td>Sliders</td><td><a href="layouts/sliders.md">Cards</a></td><td>Expanding image panels that open on hover or click.</td></tr>
+<tr><td>Lists</td><td><a href="layouts/lists.md">Accordion</a></td><td>Collapsible content for FAQs, services and article lists.</td></tr>
+<tr><td>Image with card, formerly a Features theme</td><td><a href="layouts/offsetcards.md">Offset Cards</a></td><td>A large image with an overlapping content card; four independent designs.</td></tr>
+<tr><td>New layout</td><td><a href="layouts/slider.md">Slider</a></td><td>Horizontally scrolling cards with tag filters, hover effects and optional content pop-ups.</td></tr>
+</tbody></table></div></div>
+<p>Existing widgets and their settings are retained. The package update moves older Image with card widgets to Offset Cards. Existing documentation and demo addresses remain valid.</p>

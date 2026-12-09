@@ -1,7 +1,7 @@
 
-# Sliders
+# Cards
 
-<p class="lead">Image accordion: panels open on hover or click.</p><p class="actions"><a class="md-button" href="https://demo.jsprocket.com/index.php/layouts/sliders">Open the demo page</a></p>
+<p class="lead">An expanding image accordion: panels open on hover, click or keyboard input.</p><p class="actions"><a class="md-button" href="https://demo.jsprocket.com/index.php/layouts/sliders">Open the demo page</a></p>
 
 <a id="good"></a>
 
@@ -19,13 +19,31 @@
 
 ## Step by step
 
-<ol><li>Create a widget with the layout <strong>Sliders</strong>.</li><li>Add 3–6 entries with an image, title and short text.</li><li>Choose whether the panels open on hover or click, and the height.</li></ol>
+<ol><li>Create a widget with the layout <strong>Cards</strong>.</li><li>Add 3–6 entries with an image, title and short text.</li><li>Choose whether the panels open on hover or click, and the height.</li></ol>
 
 <a id="examples"></a>
 
-## Examples
+## Examples from the demo
 
-<p>The pictures show the widgets of the <a href="https://demo.jsprocket.com/index.php/layouts/sliders">demo page “Sliders”</a> – open it to try them live.</p><figure><img src="../img/shots/sliders-33.webp" width="1232" height="452" loading="lazy" decoding="async" alt="Open on hover – Height 420 px, five panels, dark overlay, text shown."><figcaption><strong>Open on hover</strong> – Height 420 px, five panels, dark overlay, text shown.</figcaption></figure><figure><img src="../img/shots/sliders-34.webp" width="1232" height="632" loading="lazy" decoding="async" alt="Open on click – Height 600 px, six panels, opens on click or with the arrow keys."><figcaption><strong>Open on click</strong> – Height 600 px, six panels, opens on click or with the arrow keys.</figcaption></figure><figure><img src="../img/shots/sliders-35.webp" width="1232" height="332" loading="lazy" decoding="async" alt="Images only – Height 300 px, no overlay, no text."><figcaption><strong>Images only</strong> – Height 300 px, no overlay, no text.</figcaption></figure>
+<p>These are the current examples on the <a href="https://demo.jsprocket.com/index.php/layouts/sliders">demo page “Cards”</a>. Open the live demo to try navigation, filters and pop-ups.</p>
+
+<a id="example-33"></a>
+
+### Open on hover
+
+<p>Height 420 px, five panels, dark overlay, text shown.</p><figure><img src="../img/shots/sliders-33.webp" width="1232" height="452" loading="lazy" decoding="async" alt="Open on hover"><figcaption>Open on hover</figcaption></figure>
+
+<a id="example-34"></a>
+
+### Open on click
+
+<p>Height 600 px, six panels, opens on click or with the arrow keys.</p><figure><img src="../img/shots/sliders-34.webp" width="1232" height="632" loading="lazy" decoding="async" alt="Open on click"><figcaption>Open on click</figcaption></figure>
+
+<a id="example-35"></a>
+
+### Images only
+
+<p>Height 300 px, no overlay, no text.</p><figure><img src="../img/shots/sliders-35.webp" width="1232" height="332" loading="lazy" decoding="async" alt="Images only"><figcaption>Images only</figcaption></figure>
 
 <a id="options"></a>
 

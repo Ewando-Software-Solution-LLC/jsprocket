@@ -23,9 +23,27 @@
 
 <a id="examples"></a>
 
-## Examples
+## Examples from the demo
 
-<p>The pictures show the widgets of the <a href="https://demo.jsprocket.com/index.php/layouts/tabs">demo page “Tabs”</a> – open it to try them live.</p><figure><img src="../img/shots/tabs-8.webp" width="1232" height="465" loading="lazy" decoding="async" alt="Tabs on top, image on the right – Style “Tabs”, image right, title shown in the panel, icons from Font Awesome."><figcaption><strong>Tabs on top, image on the right</strong> – Style “Tabs”, image right, title shown in the panel, icons from Font Awesome.</figcaption></figure><figure><img src="../img/shots/tabs-9.webp" width="1232" height="779" loading="lazy" decoding="async" alt="Pills with autoplay, image on top – Style “Pills”, switches automatically every five seconds (with pause button)."><figcaption><strong>Pills with autoplay, image on top</strong> – Style “Pills”, switches automatically every five seconds (with pause button).</figcaption></figure><figure><img src="../img/shots/tabs-10.webp" width="1232" height="229" loading="lazy" decoding="async" alt="Tabs on the left, underline style – Position left, style “Underline”, image left. Falls back to tabs on top on small screens."><figcaption><strong>Tabs on the left, underline style</strong> – Position left, style “Underline”, image left. Falls back to tabs on top on small screens.</figcaption></figure>
+<p>These are the current examples on the <a href="https://demo.jsprocket.com/index.php/layouts/tabs">demo page “Tabs”</a>. Open the live demo to try navigation, filters and pop-ups.</p>
+
+<a id="example-8"></a>
+
+### Tabs on top, image on the right
+
+<p>Style “Tabs”, image right, title shown in the panel, icons from Font Awesome.</p><figure><img src="../img/shots/tabs-8.webp" width="1232" height="465" loading="lazy" decoding="async" alt="Tabs on top, image on the right"><figcaption>Tabs on top, image on the right</figcaption></figure>
+
+<a id="example-9"></a>
+
+### Pills with autoplay, image on top
+
+<p>Style “Pills”, switches automatically every five seconds (with pause button).</p><figure><img src="../img/shots/tabs-9.webp" width="1232" height="779" loading="lazy" decoding="async" alt="Pills with autoplay, image on top"><figcaption>Pills with autoplay, image on top</figcaption></figure>
+
+<a id="example-10"></a>
+
+### Tabs on the left, underline style
+
+<p>Position left, style “Underline”, image left. Falls back to tabs on top on small screens.</p><figure><img src="../img/shots/tabs-10.webp" width="1232" height="229" loading="lazy" decoding="async" alt="Tabs on the left, underline style"><figcaption>Tabs on the left, underline style</figcaption></figure>
 
 <a id="options"></a>
 

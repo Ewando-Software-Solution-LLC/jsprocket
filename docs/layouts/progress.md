@@ -23,9 +23,27 @@
 
 <a id="examples"></a>
 
-## Examples
+## Examples from the demo
 
-<p>The pictures show the widgets of the <a href="https://demo.jsprocket.com/index.php/layouts/progress">demo page “Progress bars”</a> – open it to try them live.</p><figure><img src="../img/shots/progress-54.webp" width="1232" height="278" loading="lazy" decoding="async" alt="Bars – Theme “Bars”, one below the other, medium size."><figcaption><strong>Bars</strong> – Theme “Bars”, one below the other, medium size.</figcaption></figure><figure><img src="../img/shots/progress-55.webp" width="1232" height="215" loading="lazy" decoding="async" alt="Rings – Theme “Rings”, four side by side, own colours, “4.8” instead of 96 %."><figcaption><strong>Rings</strong> – Theme “Rings”, four side by side, own colours, “4.8” instead of 96 %.</figcaption></figure><figure><img src="../img/shots/progress-56.webp" width="1232" height="225" loading="lazy" decoding="async" alt="Bars in two columns – Large bars, fast, value as text (“4.6 / 5”) and a short text per entry."><figcaption><strong>Bars in two columns</strong> – Large bars, fast, value as text (“4.6 / 5”) and a short text per entry.</figcaption></figure>
+<p>These are the current examples on the <a href="https://demo.jsprocket.com/index.php/layouts/progress">demo page “Progress bars”</a>. Open the live demo to try navigation, filters and pop-ups.</p>
+
+<a id="example-54"></a>
+
+### Bars
+
+<p>Theme “Bars”, one below the other, medium size.</p><figure><img src="../img/shots/progress-54.webp" width="1232" height="278" loading="lazy" decoding="async" alt="Bars"><figcaption>Bars</figcaption></figure>
+
+<a id="example-55"></a>
+
+### Rings
+
+<p>Theme “Rings”, four side by side, own colours, “4.8” instead of 96 %.</p><figure><img src="../img/shots/progress-55.webp" width="1232" height="215" loading="lazy" decoding="async" alt="Rings"><figcaption>Rings</figcaption></figure>
+
+<a id="example-56"></a>
+
+### Bars in two columns
+
+<p>Large bars, fast, value as text (“4.6 / 5”) and a short text per entry.</p><figure><img src="../img/shots/progress-56.webp" width="1232" height="225" loading="lazy" decoding="async" alt="Bars in two columns"><figcaption>Bars in two columns</figcaption></figure>
 
 <a id="options"></a>
 

@@ -23,9 +23,21 @@
 
 <a id="examples"></a>
 
-## Examples
+## Examples from the demo
 
-<p>The pictures show the widgets of the <a href="https://demo.jsprocket.com/index.php/layouts/dotnav">demo page “Dot Nav”</a> – open it to try them live.</p><figure><img src="../img/shots/dotnav-71.webp" width="720" height="420" loading="lazy" decoding="async" alt="Dots on the right – Theme “Dots”: round dots on the right edge with a tooltip; the current section gets a larger dot in the accent colour."><figcaption><strong>Dots on the right</strong> – Theme “Dots”: round dots on the right edge with a tooltip; the current section gets a larger dot in the accent colour.</figcaption></figure><figure><img src="../img/shots/dotnav-72.webp" width="720" height="420" loading="lazy" decoding="async" alt="Lines on the left – Theme “Lines”: short dashes on the left edge, the current one is long. Tooltips are switched off here – the names are still read by screen readers."><figcaption><strong>Lines on the left</strong> – Theme “Lines”: short dashes on the left edge, the current one is long. Tooltips are switched off here – the names are still read by screen readers.</figcaption></figure>
+<p>These are the current examples on the <a href="https://demo.jsprocket.com/index.php/layouts/dotnav">demo page “Dot Nav”</a>. Open the live demo to try navigation, filters and pop-ups.</p>
+
+<a id="example-71"></a>
+
+### Dots on the right
+
+<p>Theme “Dots”: round dots on the right edge with a tooltip; the current section gets a larger dot in the accent colour.</p><figure><img src="../img/shots/dotnav-71.webp" width="720" height="420" loading="lazy" decoding="async" alt="Dots on the right"><figcaption>Dots on the right</figcaption></figure>
+
+<a id="example-72"></a>
+
+### Lines on the left
+
+<p>Theme “Lines”: short dashes on the left edge, the current one is long. Tooltips are switched off here – the names are still read by screen readers.</p><figure><img src="../img/shots/dotnav-72.webp" width="720" height="420" loading="lazy" decoding="async" alt="Lines on the left"><figcaption>Lines on the left</figcaption></figure>
 
 <a id="options"></a>
 

@@ -23,9 +23,33 @@
 
 <a id="examples"></a>
 
-## Examples
+## Examples from the demo
 
-<p>The pictures show the widgets of the <a href="https://demo.jsprocket.com/index.php/layouts/gallery">demo page “Gallery”</a> – open it to try them live.</p><figure class="narrow"><img src="../img/shots/gallery-39.webp" width="1232" height="1190" loading="lazy" decoding="async" alt="Grid with tile sizes – own entries – Theme “Grid”, 4 columns, 4:3. Single pictures are big, wide or tall. Titles appear on hover; title and text are shown in the lightbox."><figcaption><strong>Grid with tile sizes – own entries</strong> – Theme “Grid”, 4 columns, 4:3. Single pictures are big, wide or tall. Titles appear on hover; title and text are shown in the lightbox.</figcaption></figure><figure><img src="../img/shots/gallery-40.webp" width="1232" height="660" loading="lazy" decoding="async" alt="Masonry from a folder with “load more” – Source “Image folder” (images/jps-demo-gallery). 12 pictures at first, 8 more per click. No texts – folder galleries only show the pictures."><figcaption><strong>Masonry from a folder with “load more”</strong> – Source “Image folder” (images/jps-demo-gallery). 12 pictures at first, 8 more per click. No texts – folder galleries only show the pictures.</figcaption></figure><figure class="narrow"><img src="../img/shots/gallery-41.webp" width="1232" height="1076" loading="lazy" decoding="async" alt="Square grid from a folder, no spacing – 6 columns, 1:1, no gaps, black and white until hover, 18 pictures at first, 6 more per click."><figcaption><strong>Square grid from a folder, no spacing</strong> – 6 columns, 1:1, no gaps, black and white until hover, 18 pictures at first, 6 more per click.</figcaption></figure><figure><img src="../img/shots/gallery-42.webp" width="1232" height="924" loading="lazy" decoding="async" alt="Masonry with captions – 3 columns, large spacing, captions always visible, 6 pictures at first."><figcaption><strong>Masonry with captions</strong> – 3 columns, large spacing, captions always visible, 6 pictures at first.</figcaption></figure>
+<p>These are the current examples on the <a href="https://demo.jsprocket.com/index.php/layouts/gallery">demo page “Gallery”</a>. Open the live demo to try navigation, filters and pop-ups.</p>
+
+<a id="example-39"></a>
+
+### Grid with tile sizes – own entries
+
+<p>Theme “Grid”, 4 columns, 4:3. Single pictures are big, wide or tall. Titles appear on hover; title and text are shown in the lightbox.</p><figure class="narrow"><img src="../img/shots/gallery-39.webp" width="1232" height="1190" loading="lazy" decoding="async" alt="Grid with tile sizes – own entries"><figcaption>Grid with tile sizes – own entries</figcaption></figure>
+
+<a id="example-40"></a>
+
+### Masonry from a folder with “load more”
+
+<p>Source “Image folder” (images/jps-demo-gallery). 12 pictures at first, 8 more per click. No texts – folder galleries only show the pictures.</p><figure><img src="../img/shots/gallery-40.webp" width="1232" height="660" loading="lazy" decoding="async" alt="Masonry from a folder with “load more”"><figcaption>Masonry from a folder with “load more”</figcaption></figure>
+
+<a id="example-41"></a>
+
+### Square grid from a folder, no spacing
+
+<p>6 columns, 1:1, no gaps, black and white until hover, 18 pictures at first, 6 more per click.</p><figure class="narrow"><img src="../img/shots/gallery-41.webp" width="1232" height="1076" loading="lazy" decoding="async" alt="Square grid from a folder, no spacing"><figcaption>Square grid from a folder, no spacing</figcaption></figure>
+
+<a id="example-42"></a>
+
+### Masonry with captions
+
+<p>3 columns, large spacing, captions always visible, 6 pictures at first.</p><figure><img src="../img/shots/gallery-42.webp" width="1232" height="924" loading="lazy" decoding="async" alt="Masonry with captions"><figcaption>Masonry with captions</figcaption></figure>
 
 <a id="options"></a>
 

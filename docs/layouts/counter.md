@@ -23,9 +23,21 @@
 
 <a id="examples"></a>
 
-## Examples
+## Examples from the demo
 
-<p>The pictures show the widgets of the <a href="https://demo.jsprocket.com/index.php/layouts/counter">demo page “Counter”</a> – open it to try them live.</p><figure><img src="../img/shots/counter-52.webp" width="1232" height="165" loading="lazy" decoding="async" alt="Numbers with icons – Theme “Numbers”, automatic columns, Font Awesome icons, centered."><figcaption><strong>Numbers with icons</strong> – Theme “Numbers”, automatic columns, Font Awesome icons, centered.</figcaption></figure><figure><img src="../img/shots/counter-53.webp" width="1232" height="213" loading="lazy" decoding="async" alt="Cards with decimals and text – Theme “Cards”, 3 columns, slow count-up, aligned left, “4.8” keeps its decimal."><figcaption><strong>Cards with decimals and text</strong> – Theme “Cards”, 3 columns, slow count-up, aligned left, “4.8” keeps its decimal.</figcaption></figure>
+<p>These are the current examples on the <a href="https://demo.jsprocket.com/index.php/layouts/counter">demo page “Counter”</a>. Open the live demo to try navigation, filters and pop-ups.</p>
+
+<a id="example-52"></a>
+
+### Numbers with icons
+
+<p>Theme “Numbers”, automatic columns, Font Awesome icons, centered.</p><figure><img src="../img/shots/counter-52.webp" width="1232" height="165" loading="lazy" decoding="async" alt="Numbers with icons"><figcaption>Numbers with icons</figcaption></figure>
+
+<a id="example-53"></a>
+
+### Cards with decimals and text
+
+<p>Theme “Cards”, 3 columns, slow count-up, aligned left, “4.8” keeps its decimal.</p><figure><img src="../img/shots/counter-53.webp" width="1232" height="213" loading="lazy" decoding="async" alt="Cards with decimals and text"><figcaption>Cards with decimals and text</figcaption></figure>
 
 <a id="options"></a>
 

@@ -23,9 +23,27 @@
 
 <a id="examples"></a>
 
-## Examples
+## Examples from the demo
 
-<p>The pictures show the widgets of the <a href="https://demo.jsprocket.com/index.php/layouts/video">demo page “Video (privacy-friendly)”</a> – open it to try them live.</p><figure><img src="../img/shots/video-47.webp" width="1232" height="745" loading="lazy" decoding="async" alt="One large video – Theme “Large”, 16:9, rounded with shadow, title and text below the video."><figcaption><strong>One large video</strong> – Theme “Large”, 16:9, rounded with shadow, title and text below the video.</figcaption></figure><figure><img src="../img/shots/video-48.webp" width="1232" height="334" loading="lazy" decoding="async" alt="Video gallery – Theme “Grid”, 3 columns – YouTube, Vimeo and a video without preview picture."><figcaption><strong>Video gallery</strong> – Theme “Grid”, 3 columns – YouTube, Vimeo and a video without preview picture.</figcaption></figure><figure><img src="../img/shots/video-49.webp" width="1232" height="478" loading="lazy" decoding="async" alt="Cinema format, plain – 21:9, plain frame, without title and text."><figcaption><strong>Cinema format, plain</strong> – 21:9, plain frame, without title and text.</figcaption></figure>
+<p>These are the current examples on the <a href="https://demo.jsprocket.com/index.php/layouts/video">demo page “Video (privacy-friendly)”</a>. Open the live demo to try navigation, filters and pop-ups.</p>
+
+<a id="example-47"></a>
+
+### One large video
+
+<p>Theme “Large”, 16:9, rounded with shadow, title and text below the video.</p><figure><img src="../img/shots/video-47.webp" width="1232" height="745" loading="lazy" decoding="async" alt="One large video"><figcaption>One large video</figcaption></figure>
+
+<a id="example-48"></a>
+
+### Video gallery
+
+<p>Theme “Grid”, 3 columns – YouTube, Vimeo and a video without preview picture.</p><figure><img src="../img/shots/video-48.webp" width="1232" height="334" loading="lazy" decoding="async" alt="Video gallery"><figcaption>Video gallery</figcaption></figure>
+
+<a id="example-49"></a>
+
+### Cinema format, plain
+
+<p>21:9, plain frame, without title and text.</p><figure><img src="../img/shots/video-49.webp" width="1232" height="478" loading="lazy" decoding="async" alt="Cinema format, plain"><figcaption>Cinema format, plain</figcaption></figure>
 
 <a id="options"></a>
 

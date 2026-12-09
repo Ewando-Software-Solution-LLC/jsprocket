@@ -42,7 +42,7 @@
 <tr><td>Image description (alt text)</td><td>Describes the picture for screen readers and search engines. Leave it empty only for purely decorative pictures.</td></tr>
 <tr><td>Text</td><td>Editor field; content plugins run on it if <em>Run content plugins</em> is on.</td></tr>
 <tr><td>Link URL, Link text, Open link</td><td>Button or link of the entry. Link text empty = no button in most layouts. “New window” adds <code>rel="noopener"</code>.</td></tr>
-<tr><td>Joomla tags, Own keywords</td><td>Used as filters in <em>Mosaic</em> and <em>Portfolio</em>.</td></tr>
+<tr><td>Joomla tags, Own keywords</td><td>Used as filters in <em>Slider</em>, <em>Mosaic</em> and <em>Portfolio</em>.</td></tr>
 <tr><td>Start date, End date</td><td>Used by <em>Events</em>, <em>Headlines</em> (date) and <em>Timeline</em>.</td></tr>
 <tr><td>Status</td><td>Unpublished entries are kept but not shown.</td></tr>
 <tr><td>Layout fields</td><td>Some layouts add fields, e.g. price and features (Tables), rating (Quotes), icon (Tabs, Icon Nav), number (Counter). They are listed on the page of each layout.</td></tr>

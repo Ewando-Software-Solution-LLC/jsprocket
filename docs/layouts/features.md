@@ -1,7 +1,7 @@
 
-# Features
+# Slideshow
 
-<p class="lead">Hero slider with large images, title, text and button.</p><p class="actions"><a class="md-button" href="https://demo.jsprocket.com/index.php/layouts/features">Open the demo page</a></p>
+<p class="lead">Large slideshows and image-and-text showcases with clear navigation.</p><p class="actions"><a class="md-button" href="https://demo.jsprocket.com/index.php/layouts/features">Open the demo page</a></p>
 
 <a id="good"></a>
 
@@ -13,19 +13,43 @@
 
 ## Designs (themes)
 
-<div class="themes"><figure><img src="../img/themes/features-slideshow.svg" width="320" height="200" alt="" loading="lazy"><figcaption><strong>Slideshow (text on the image)</strong> <code>slideshow</code></figcaption></figure><figure><img src="../img/themes/features-showcase.svg" width="320" height="200" alt="" loading="lazy"><figcaption><strong>Showcase (image and text side by side)</strong> <code>showcase</code></figcaption></figure><figure><img src="../img/themes/features-overlap.svg" width="320" height="200" alt="" loading="lazy"><figcaption><strong>Image with card (slider)</strong> <code>overlap</code></figcaption></figure></div>
+<div class="themes"><figure><img src="../img/themes/features-slideshow.svg" width="320" height="200" alt="" loading="lazy"><figcaption><strong>Slideshow (text on the image)</strong> <code>slideshow</code></figcaption></figure><figure><img src="../img/themes/features-showcase.svg" width="320" height="200" alt="" loading="lazy"><figcaption><strong>Showcase (image and text side by side)</strong> <code>showcase</code></figcaption></figure></div>
 
 <a id="setup"></a>
 
 ## Step by step
 
-<ol><li>Create a widget with the layout <strong>Features</strong> and choose a theme: <em>Slideshow</em> (text on the image), <em>Showcase</em> (image and text side by side) or <em>Image with card</em> (text card overlapping the image).</li><li>Add one entry per slide: image, title, text and – if wanted – a link with link text (this becomes the button).</li><li>Under <strong>Options</strong> choose height, transition (slide or fade), autoplay and whether arrows and dots are shown.</li><li>Put the widget into a wide module position (e.g. below the header) or into an article with the shortcode.</li></ol>
+<ol><li>Create a widget with the layout <strong>Slideshow</strong> and choose a theme: <em>Slideshow</em> (text on the image), <em>Showcase</em> (image and text side by side).</li><li>Add one entry per slide: image, title, text and – if wanted – a link with link text (this becomes the button).</li><li>Under <strong>Options</strong> choose height, transition (slide or fade), autoplay and whether arrows and dots are shown.</li><li>Put the widget into a wide module position (e.g. below the header) or into an article with the shortcode.</li></ol>
 
 <a id="examples"></a>
 
-## Examples
+## Examples from the demo
 
-<p>The pictures show the widgets of the <a href="https://demo.jsprocket.com/index.php/layouts/features">demo page “Features”</a> – open it to try them live.</p><figure><img src="../img/shots/features-2.webp" width="1232" height="548" loading="lazy" decoding="async" alt="Slideshow – slide with Ken Burns effect – Theme “Slideshow”, height 60vh, slide animation, Ken Burns zoom, autoplay with pause on hover, arrows and indicators."><figcaption><strong>Slideshow – slide with Ken Burns effect</strong> – Theme “Slideshow”, height 60vh, slide animation, Ken Burns zoom, autoplay with pause on hover, arrows and indicators.</figcaption></figure><figure><img src="../img/shots/features-3.webp" width="1232" height="462" loading="lazy" decoding="async" alt="Slideshow – fade with centered caption – Fade animation, caption centered, no arrows, height 50vh, no Ken Burns effect."><figcaption><strong>Slideshow – fade with centered caption</strong> – Fade animation, caption centered, no arrows, height 50vh, no Ken Burns effect.</figcaption></figure><figure><img src="../img/shots/features-4.webp" width="1232" height="540" loading="lazy" decoding="async" alt="Showcase – image and text side by side – Theme “Showcase”, automatic height, no autoplay. Ideal for products and services."><figcaption><strong>Showcase – image and text side by side</strong> – Theme “Showcase”, automatic height, no autoplay. Ideal for products and services.</figcaption></figure><figure><img src="../img/shots/features-5.webp" width="1232" height="432" loading="lazy" decoding="async" alt="Slideshow from Joomla articles – Source “Joomla articles”: the latest four articles of the blog category with their intro image, caption on the right."><figcaption><strong>Slideshow from Joomla articles</strong> – Source “Joomla articles”: the latest four articles of the blog category with their intro image, caption on the right.</figcaption></figure><figure><img src="../img/shots/features-6.webp" width="1232" height="669" loading="lazy" decoding="async" alt="Image with card – card on the right – Theme “Image with card”: a large picture with an overlapping text card that glides in with every slide. Text position “right”, autoplay, Ken Burns zoom."><figcaption><strong>Image with card – card on the right</strong> – Theme “Image with card”: a large picture with an overlapping text card that glides in with every slide. Text position “right”, autoplay, Ken Burns zoom.</figcaption></figure><figure><img src="../img/shots/features-7.webp" width="1232" height="669" loading="lazy" decoding="async" alt="Image with card – card on the left – Text position “left”, no autoplay, no zoom."><figcaption><strong>Image with card – card on the left</strong> – Text position “left”, no autoplay, no zoom.</figcaption></figure>
+<p>These are the current examples on the <a href="https://demo.jsprocket.com/index.php/layouts/features">demo page “Slideshow”</a>. Open the live demo to try navigation, filters and pop-ups.</p>
+
+<a id="example-2"></a>
+
+### Slideshow – slide with Ken Burns effect
+
+<p>Theme “Slideshow”, height 60vh, slide animation, Ken Burns zoom, autoplay with pause on hover, arrows and indicators.</p>
+
+<a id="example-3"></a>
+
+### Slideshow – fade with centered caption
+
+<p>Fade animation, caption centered, no arrows, height 50vh, no Ken Burns effect.</p>
+
+<a id="example-4"></a>
+
+### Showcase – image and text side by side
+
+<p>Theme “Showcase”, automatic height, no autoplay. Ideal for products and services.</p>
+
+<a id="example-5"></a>
+
+### Slideshow from Joomla articles
+
+<p>Source “Joomla articles”: the latest four articles of the blog category with their intro image, caption on the right.</p>
 
 <a id="options"></a>
 
@@ -43,4 +67,4 @@
 
 ## Customising
 
-<p>Template override for a design: <code>templates/&lt;template&gt;/html/layouts/com_jsprocket/features/&lt;theme&gt;.php</code> (themes: <code>slideshow</code>, <code>showcase</code>, <code>overlap</code>). More in <a href="../customizing.md">Templates &amp; overrides</a>.</p>
+<p>Template override for a design: <code>templates/&lt;template&gt;/html/layouts/com_jsprocket/features/&lt;theme&gt;.php</code> (themes: <code>slideshow</code>, <code>showcase</code>). More in <a href="../customizing.md">Templates &amp; overrides</a>.</p>

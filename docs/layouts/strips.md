@@ -23,9 +23,27 @@
 
 <a id="examples"></a>
 
-## Examples
+## Examples from the demo
 
-<p>The pictures show the widgets of the <a href="https://demo.jsprocket.com/index.php/layouts/strips">demo page “Strips”</a> – open it to try them live.</p><figure><img src="../img/shots/strips-19.webp" width="1232" height="628" loading="lazy" decoding="async" alt="Text on the image – Theme “Text on the image”, 3 per view, portrait 3:4, arrows and dots."><figcaption><strong>Text on the image</strong> – Theme “Text on the image”, 3 per view, portrait 3:4, arrows and dots.</figcaption></figure><figure><img src="../img/shots/strips-20.webp" width="1232" height="630" loading="lazy" decoding="async" alt="Cards with autoplay – Theme “Cards”, 4 per view, autoplay every four seconds with pause button."><figcaption><strong>Cards with autoplay</strong> – Theme “Cards”, 4 per view, autoplay every four seconds with pause button.</figcaption></figure><figure><img src="../img/shots/strips-21.webp" width="1232" height="359" loading="lazy" decoding="async" alt="Logo strip – 6 per view, titles and buttons hidden, autoplay. Light background and uncropped logos come from the helper classes jps-surface-light jps-logos in the widget’s CSS class option."><figcaption><strong>Logo strip</strong> – 6 per view, titles and buttons hidden, autoplay. Light background and uncropped logos come from the helper classes <code>jps-surface-light jps-logos</code> in the widget’s CSS class option.</figcaption></figure>
+<p>These are the current examples on the <a href="https://demo.jsprocket.com/index.php/layouts/strips">demo page “Strips”</a>. Open the live demo to try navigation, filters and pop-ups.</p>
+
+<a id="example-19"></a>
+
+### Text on the image
+
+<p>Theme “Text on the image”, 3 per view, portrait 3:4, arrows and dots.</p><figure><img src="../img/shots/strips-19.webp" width="1232" height="628" loading="lazy" decoding="async" alt="Text on the image"><figcaption>Text on the image</figcaption></figure>
+
+<a id="example-20"></a>
+
+### Cards with autoplay
+
+<p>Theme “Cards”, 4 per view, autoplay every four seconds with pause button.</p><figure><img src="../img/shots/strips-20.webp" width="1232" height="630" loading="lazy" decoding="async" alt="Cards with autoplay"><figcaption>Cards with autoplay</figcaption></figure>
+
+<a id="example-21"></a>
+
+### Logo strip
+
+<p>6 per view, titles and buttons hidden, autoplay. Light background and uncropped logos come from the helper classes jps-surface-light jps-logos in the widget’s CSS class option.</p><figure><img src="../img/shots/strips-21.webp" width="1232" height="359" loading="lazy" decoding="async" alt="Logo strip"><figcaption>Logo strip</figcaption></figure>
 
 <a id="options"></a>
 

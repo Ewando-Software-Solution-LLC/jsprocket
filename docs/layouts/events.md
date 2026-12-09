@@ -23,9 +23,27 @@
 
 <a id="examples"></a>
 
-## Examples
+## Examples from the demo
 
-<p>The pictures show the widgets of the <a href="https://demo.jsprocket.com/index.php/layouts/events">demo page “Events”</a> – open it to try them live.</p><figure><img src="../img/shots/events-57.webp" width="1232" height="888" loading="lazy" decoding="async" alt="List – Theme “List”, past dates hidden, picture on the left."><figcaption><strong>List</strong> – Theme “List”, past dates hidden, picture on the left.</figcaption></figure><figure class="narrow"><img src="../img/shots/events-58.webp" width="1232" height="1222" loading="lazy" decoding="async" alt="Cards – Theme “Cards”, 3 columns, the past date is shown dimmed."><figcaption><strong>Cards</strong> – Theme “Cards”, 3 columns, the past date is shown dimmed.</figcaption></figure><figure><img src="../img/shots/events-59.webp" width="1232" height="730" loading="lazy" decoding="async" alt="Month calendar with view switch – Theme “Month calendar”: visitors can switch between list, cards, month and day; their choice is remembered. A click on a day opens the day view."><figcaption><strong>Month calendar with view switch</strong> – Theme “Month calendar”: visitors can switch between list, cards, month and day; their choice is remembered. A click on a day opens the day view.</figcaption></figure>
+<p>These are the current examples on the <a href="https://demo.jsprocket.com/index.php/layouts/events">demo page “Events”</a>. Open the live demo to try navigation, filters and pop-ups.</p>
+
+<a id="example-57"></a>
+
+### List
+
+<p>Theme “List”, past dates hidden, picture on the left.</p><figure><img src="../img/shots/events-57.webp" width="1232" height="888" loading="lazy" decoding="async" alt="List"><figcaption>List</figcaption></figure>
+
+<a id="example-58"></a>
+
+### Cards
+
+<p>Theme “Cards”, 3 columns, the past date is shown dimmed.</p><figure class="narrow"><img src="../img/shots/events-58.webp" width="1232" height="1222" loading="lazy" decoding="async" alt="Cards"><figcaption>Cards</figcaption></figure>
+
+<a id="example-59"></a>
+
+### Month calendar with view switch
+
+<p>Theme “Month calendar”: visitors can switch between list, cards, month and day; their choice is remembered. A click on a day opens the day view.</p><figure><img src="../img/shots/events-59.webp" width="1232" height="730" loading="lazy" decoding="async" alt="Month calendar with view switch"><figcaption>Month calendar with view switch</figcaption></figure>
 
 <a id="options"></a>
 

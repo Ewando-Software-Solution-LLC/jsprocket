@@ -23,9 +23,21 @@
 
 <a id="examples"></a>
 
-## Examples
+## Examples from the demo
 
-<p>The pictures show the widgets of the <a href="https://demo.jsprocket.com/index.php/layouts/iconnav">demo page “Icon Nav”</a> – open it to try them live.</p><figure><img src="../img/shots/iconnav-67.webp" width="720" height="420" loading="lazy" decoding="async" alt="Single buttons on the left – Theme “Single buttons”: rounded dark buttons with some space to the edge, accent colour on hover. Links to phone, e-mail, a page and the blog."><figcaption><strong>Single buttons on the left</strong> – Theme “Single buttons”: rounded dark buttons with some space to the edge, accent colour on hover. Links to phone, e-mail, a page and the blog.</figcaption></figure><figure><img src="../img/shots/iconnav-68.webp" width="720" height="420" loading="lazy" decoding="async" alt="Joined bar on the right – Theme “Joined bar”: one bar attached to the right edge, own colours (dark blue, orange on hover), placed at 40% of the window height."><figcaption><strong>Joined bar on the right</strong> – Theme “Joined bar”: one bar attached to the right edge, own colours (dark blue, orange on hover), placed at 40% of the window height.</figcaption></figure>
+<p>These are the current examples on the <a href="https://demo.jsprocket.com/index.php/layouts/iconnav">demo page “Icon Nav”</a>. Open the live demo to try navigation, filters and pop-ups.</p>
+
+<a id="example-67"></a>
+
+### Single buttons on the left
+
+<p>Theme “Single buttons”: rounded dark buttons with some space to the edge, accent colour on hover. Links to phone, e-mail, a page and the blog.</p><figure><img src="../img/shots/iconnav-67.webp" width="720" height="420" loading="lazy" decoding="async" alt="Single buttons on the left"><figcaption>Single buttons on the left</figcaption></figure>
+
+<a id="example-68"></a>
+
+### Joined bar on the right
+
+<p>Theme “Joined bar”: one bar attached to the right edge, own colours (dark blue, orange on hover), placed at 40% of the window height.</p><figure><img src="../img/shots/iconnav-68.webp" width="720" height="420" loading="lazy" decoding="async" alt="Joined bar on the right"><figcaption>Joined bar on the right</figcaption></figure>
 
 <a id="options"></a>
 

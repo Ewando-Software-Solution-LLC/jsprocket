@@ -6,7 +6,7 @@
 
 ## Features
 
-- **23 layouts** with several designs each: Features, Tabs, Lists, Mosaic, Strips, Grids, Headlines, Tables, Sliders, Quotes, Gallery, Portfolio, Video, Map, Counter, Progress, Events, Timeline, Icon Nav, Floating Buttons, Dot Nav, Offset Cards and Slider.
+- **23 layouts** with several designs each: Slideshow, Tabs, Accordion, Mosaic, Strips, Grids, Headlines, Tables, Cards, Quotes, Gallery, Portfolio, Video, Map, Counter, Progress, Events, Timeline, Icon Nav, Floating Buttons, Dot Nav, Offset Cards and Slider.
 - **Content sources:** your own entries (typed in the widget) or every picture of an image folder.
 - **One widget, two places:** JSprocket creates and updates its module for you, or you paste `{jsprocket id="12"}` into an article.
 - **Fits your template:** plain CSS and small JavaScript modules on top of Bootstrap 5. No jQuery, no UIkit. Works with Cassiopeia, Astroid, Helix, YOOtheme Pro and others.

@@ -1,7 +1,7 @@
 
 # Headlines
 
-<p class="lead">Compact news ticker that cycles through headlines.</p><p class="actions"><a class="md-button" href="https://demo.jsprocket.com/index.php/layouts/headlines">Open the demo page</a></p>
+<p class="lead">News tickers with slide, fade or continuous scrolling and five visual designs.</p><p class="actions"><a class="md-button" href="https://demo.jsprocket.com/index.php/layouts/headlines">Open the demo page</a></p>
 
 <a id="good"></a>
 
@@ -13,7 +13,7 @@
 
 ## Designs (themes)
 
-<div class="themes"><figure><img src="../img/themes/headlines-default.svg" width="320" height="200" alt="" loading="lazy"><figcaption><strong>Default</strong> <code>default</code></figcaption></figure></div>
+<div class="themes"><figure><img src="../img/themes/headlines-default.svg" width="320" height="200" alt="" loading="lazy"><figcaption><strong>Default</strong> <code>default</code></figcaption></figure><figure><img src="../img/themes/headlines-light.svg" width="320" height="200" alt="" loading="lazy"><figcaption><strong>Light newsroom</strong> <code>light</code></figcaption></figure><figure><img src="../img/themes/headlines-dark.svg" width="320" height="200" alt="" loading="lazy"><figcaption><strong>Dark edition</strong> <code>dark</code></figcaption></figure><figure><img src="../img/themes/headlines-outline.svg" width="320" height="200" alt="" loading="lazy"><figcaption><strong>Outline</strong> <code>outline</code></figcaption></figure><figure><img src="../img/themes/headlines-gradient.svg" width="320" height="200" alt="" loading="lazy"><figcaption><strong>Monochrome</strong> <code>gradient</code></figcaption></figure></div>
 
 <a id="setup"></a>
 
@@ -23,9 +23,57 @@
 
 <a id="examples"></a>
 
-## Examples
+## Examples from the demo
 
-<p>The pictures show the widgets of the <a href="https://demo.jsprocket.com/index.php/layouts/headlines">demo page “Headlines”</a> – open it to try them live.</p><figure><img src="../img/shots/headlines-26.webp" width="1232" height="84" loading="lazy" decoding="async" alt="Slide with date and arrows – Mode “Slide up”, label “News”, date shown, previous/next and pause."><figcaption><strong>Slide with date and arrows</strong> – Mode “Slide up”, label “News”, date shown, previous/next and pause.</figcaption></figure><figure><img src="../img/shots/headlines-27.webp" width="1232" height="84" loading="lazy" decoding="async" alt="Fade – Mode “Fade”, no arrows, no date."><figcaption><strong>Fade</strong> – Mode “Fade”, no arrows, no date.</figcaption></figure><figure><img src="../img/shots/headlines-28.webp" width="1232" height="95" loading="lazy" decoding="async" alt="Marquee – Mode “Marquee”: runs continuously, pauses on hover and focus."><figcaption><strong>Marquee</strong> – Mode “Marquee”: runs continuously, pauses on hover and focus.</figcaption></figure><figure><img src="../img/shots/headlines-29.webp" width="1232" height="84" loading="lazy" decoding="async" alt="Latest articles – Source “Joomla articles”, slide mode with date."><figcaption><strong>Latest articles</strong> – Source “Joomla articles”, slide mode with date.</figcaption></figure>
+<p>These are the current examples on the <a href="https://demo.jsprocket.com/index.php/layouts/headlines">demo page “Headlines”</a>. Open the live demo to try navigation, filters and pop-ups.</p>
+
+<a id="example-26"></a>
+
+### Slide with date and arrows
+
+<p>Mode “Slide up”, label “News”, date shown, previous/next and pause.</p>
+
+<a id="example-27"></a>
+
+### Fade
+
+<p>Mode “Fade”, no arrows, no date.</p>
+
+<a id="example-28"></a>
+
+### Marquee
+
+<p>Mode “Marquee”: runs continuously, pauses on hover and focus.</p>
+
+<a id="example-29"></a>
+
+### Latest articles
+
+<p>Source “Joomla articles”, slide mode with date.</p>
+
+<a id="example-79"></a>
+
+### Light newsroom
+
+<p>White with soft grey details, a clear label and quiet navigation.</p>
+
+<a id="example-80"></a>
+
+### Dark edition
+
+<p>Charcoal with white text and subtle grey details.</p>
+
+<a id="example-81"></a>
+
+### Outline
+
+<p>A fine grey border, a transparent surface and understated navigation.</p>
+
+<a id="example-82"></a>
+
+### Monochrome
+
+<p>Black and white. A clean, continuous ticker for announcements and updates.</p>
 
 <a id="options"></a>
 
@@ -37,10 +85,10 @@
 
 ## Tips
 
-<ul><li>The marquee stops on hover and has a pause button. Visitors with “reduce motion” see the headlines one after another without scrolling.</li></ul>
+<ul><li>The marquee stops on hover and has a pause button. Visitors with “reduce motion” see the headlines one after another without scrolling.</li><li>Choose Default, Light newsroom, Dark edition, Outline or Monochrome. The historical theme identifier gradient now selects the neutral Monochrome design; existing widgets keep that identifier for compatibility.</li></ul>
 
 <a id="override"></a>
 
 ## Customising
 
-<p>Template override for a design: <code>templates/&lt;template&gt;/html/layouts/com_jsprocket/headlines/&lt;theme&gt;.php</code> (themes: <code>default</code>). More in <a href="../customizing.md">Templates &amp; overrides</a>.</p>
+<p>Template override for a design: <code>templates/&lt;template&gt;/html/layouts/com_jsprocket/headlines/&lt;theme&gt;.php</code> (themes: <code>default</code>, <code>light</code>, <code>dark</code>, <code>outline</code>, <code>gradient</code>). More in <a href="../customizing.md">Templates &amp; overrides</a>.</p>

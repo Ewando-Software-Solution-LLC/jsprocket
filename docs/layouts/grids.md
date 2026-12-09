@@ -23,9 +23,33 @@
 
 <a id="examples"></a>
 
-## Examples
+## Examples from the demo
 
-<p>The pictures show the widgets of the <a href="https://demo.jsprocket.com/index.php/layouts/grids">demo page “Grids”</a> – open it to try them live.</p><figure class="narrow"><img src="../img/shots/grids-22.webp" width="1232" height="1014" loading="lazy" decoding="async" alt="Text below the image, zoom – Theme “Text below the image”, 3 columns, 4:3, zoom on hover."><figcaption><strong>Text below the image, zoom</strong> – Theme “Text below the image”, 3 columns, 4:3, zoom on hover.</figcaption></figure><figure><img src="../img/shots/grids-23.webp" width="1232" height="618" loading="lazy" decoding="async" alt="Overlay, lift, titles only – Theme “Text on the image”, 4 columns, square, lift on hover, text hidden."><figcaption><strong>Overlay, lift, titles only</strong> – Theme “Text on the image”, 4 columns, square, lift on hover, text hidden.</figcaption></figure><figure><img src="../img/shots/grids-24.webp" width="1232" height="719" loading="lazy" decoding="async" alt="Two columns with tilt – Theme “Text on the image”, 2 columns, 16:9, 3D tilt on hover."><figcaption><strong>Two columns with tilt</strong> – Theme “Text on the image”, 2 columns, 16:9, 3D tilt on hover.</figcaption></figure><figure><img src="../img/shots/grids-25.webp" width="1232" height="508" loading="lazy" decoding="async" alt="Grayscale until hover – 4 columns, portrait 3:4, black and white until the mouse moves over the image, text and buttons hidden."><figcaption><strong>Grayscale until hover</strong> – 4 columns, portrait 3:4, black and white until the mouse moves over the image, text and buttons hidden.</figcaption></figure>
+<p>These are the current examples on the <a href="https://demo.jsprocket.com/index.php/layouts/grids">demo page “Grids”</a>. Open the live demo to try navigation, filters and pop-ups.</p>
+
+<a id="example-22"></a>
+
+### Text below the image, zoom
+
+<p>Theme “Text below the image”, 3 columns, 4:3, zoom on hover.</p><figure class="narrow"><img src="../img/shots/grids-22.webp" width="1232" height="1014" loading="lazy" decoding="async" alt="Text below the image, zoom"><figcaption>Text below the image, zoom</figcaption></figure>
+
+<a id="example-23"></a>
+
+### Overlay, lift, titles only
+
+<p>Theme “Text on the image”, 4 columns, square, lift on hover, text hidden.</p><figure><img src="../img/shots/grids-23.webp" width="1232" height="618" loading="lazy" decoding="async" alt="Overlay, lift, titles only"><figcaption>Overlay, lift, titles only</figcaption></figure>
+
+<a id="example-24"></a>
+
+### Two columns with tilt
+
+<p>Theme “Text on the image”, 2 columns, 16:9, 3D tilt on hover.</p><figure><img src="../img/shots/grids-24.webp" width="1232" height="719" loading="lazy" decoding="async" alt="Two columns with tilt"><figcaption>Two columns with tilt</figcaption></figure>
+
+<a id="example-25"></a>
+
+### Grayscale until hover
+
+<p>4 columns, portrait 3:4, black and white until the mouse moves over the image, text and buttons hidden.</p><figure><img src="../img/shots/grids-25.webp" width="1232" height="508" loading="lazy" decoding="async" alt="Grayscale until hover"><figcaption>Grayscale until hover</figcaption></figure>
 
 <a id="options"></a>
 

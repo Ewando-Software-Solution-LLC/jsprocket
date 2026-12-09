@@ -1,7 +1,13 @@
 
 # Overview
 
-<p class="lead">How to install JSprocket, build widgets, place them on your pages and adapt them to your template.</p><p class="actions"><a class="md-button" href="https://jsprocket.com/docs/jsprocket-documentation.pdf">Download as PDF</a></p>
+<p class="lead">Build sliders, galleries, FAQs and more with 23 layouts in one Joomla extension. This guide covers Free and the Pro content sources.</p><p class="muted">Documentation reference: JSprocket 0.28.1.</p>
+
+<a id="current-layouts"></a>
+
+## Current layouts at a glance
+
+<p><a href="layouts/slider.md">Slider</a> scrolls a row of cards with tag filters. <a href="layouts/offsetcards.md">Offset Cards</a> pairs a large image with an overlapping card. The former Features, Sliders and Lists are now <a href="layouts/features.md">Slideshow</a>, <a href="layouts/sliders.md">Cards</a> and <a href="layouts/lists.md">Accordion</a>.</p><p class="actions"><a class="md-button" href="https://jsprocket.com/docs/jsprocket-documentation.pdf">Download as PDF</a></p>
 
 <a id="guide"></a>
 

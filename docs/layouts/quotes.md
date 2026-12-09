@@ -23,9 +23,27 @@
 
 <a id="examples"></a>
 
-## Examples
+## Examples from the demo
 
-<p>The pictures show the widgets of the <a href="https://demo.jsprocket.com/index.php/layouts/quotes">demo page “Quotes”</a> – open it to try them live.</p><figure><img src="../img/shots/quotes-36.webp" width="1232" height="374" loading="lazy" decoding="async" alt="Carousel with photo and rating – One quote per slide, autoplay, arrows and indicators."><figcaption><strong>Carousel with photo and rating</strong> – One quote per slide, autoplay, arrows and indicators.</figcaption></figure><figure><img src="../img/shots/quotes-37.webp" width="1232" height="317" loading="lazy" decoding="async" alt="Two quotes per slide – No autoplay, no rating, no photos."><figcaption><strong>Two quotes per slide</strong> – No autoplay, no rating, no photos.</figcaption></figure><figure><img src="../img/shots/quotes-38.webp" width="1232" height="325" loading="lazy" decoding="async" alt="Grid – Three quotes side by side."><figcaption><strong>Grid</strong> – Three quotes side by side.</figcaption></figure>
+<p>These are the current examples on the <a href="https://demo.jsprocket.com/index.php/layouts/quotes">demo page “Quotes”</a>. Open the live demo to try navigation, filters and pop-ups.</p>
+
+<a id="example-36"></a>
+
+### Carousel with photo and rating
+
+<p>One quote per slide, autoplay, arrows and indicators.</p><figure><img src="../img/shots/quotes-36.webp" width="1232" height="374" loading="lazy" decoding="async" alt="Carousel with photo and rating"><figcaption>Carousel with photo and rating</figcaption></figure>
+
+<a id="example-37"></a>
+
+### Two quotes per slide
+
+<p>No autoplay, no rating, no photos.</p><figure><img src="../img/shots/quotes-37.webp" width="1232" height="317" loading="lazy" decoding="async" alt="Two quotes per slide"><figcaption>Two quotes per slide</figcaption></figure>
+
+<a id="example-38"></a>
+
+### Grid
+
+<p>Three quotes side by side.</p><figure><img src="../img/shots/quotes-38.webp" width="1232" height="325" loading="lazy" decoding="async" alt="Grid"><figcaption>Grid</figcaption></figure>
 
 <a id="options"></a>
 

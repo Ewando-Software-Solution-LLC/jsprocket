@@ -23,9 +23,21 @@
 
 <a id="examples"></a>
 
-## Examples
+## Examples from the demo
 
-<p>The pictures show the widgets of the <a href="https://demo.jsprocket.com/index.php/layouts/floating">demo page “Floating Buttons”</a> – open it to try them live.</p><figure><img src="../img/shots/floating-69.webp" width="720" height="420" loading="lazy" decoding="async" alt="Slide out on the right – Theme “Slide out from the edge”: attached to the right edge, 240 pixels wide when open. One colour per button (accent colour, green, orange)."><figcaption><strong>Slide out on the right</strong> – Theme “Slide out from the edge”: attached to the right edge, 240 pixels wide when open. One colour per button (accent colour, green, orange).</figcaption></figure><figure><img src="../img/shots/floating-70.webp" width="720" height="420" loading="lazy" decoding="async" alt="Round buttons on the left – Theme “Round, grow into a pill”: small round buttons with some space to the edge, they grow to 200 pixels. Hidden on phones."><figcaption><strong>Round buttons on the left</strong> – Theme “Round, grow into a pill”: small round buttons with some space to the edge, they grow to 200 pixels. Hidden on phones.</figcaption></figure>
+<p>These are the current examples on the <a href="https://demo.jsprocket.com/index.php/layouts/floating">demo page “Floating Buttons”</a>. Open the live demo to try navigation, filters and pop-ups.</p>
+
+<a id="example-69"></a>
+
+### Slide out on the right
+
+<p>Theme “Slide out from the edge”: attached to the right edge, 240 pixels wide when open. One colour per button (accent colour, green, orange).</p><figure><img src="../img/shots/floating-69.webp" width="720" height="420" loading="lazy" decoding="async" alt="Slide out on the right"><figcaption>Slide out on the right</figcaption></figure>
+
+<a id="example-70"></a>
+
+### Round buttons on the left
+
+<p>Theme “Round, grow into a pill”: small round buttons with some space to the edge, they grow to 200 pixels. Hidden on phones.</p><figure><img src="../img/shots/floating-70.webp" width="720" height="420" loading="lazy" decoding="async" alt="Round buttons on the left"><figcaption>Round buttons on the left</figcaption></figure>
 
 <a id="options"></a>
 

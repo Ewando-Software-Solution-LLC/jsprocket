@@ -58,10 +58,28 @@
 
 ## A design or colour option is missing
 
-<p>Check your installed JSprocket version. This guide follows the current demo installation; a newer option shown there may not yet be included in the latest public release. Check the <a href="https://github.com/Ewando-Software-Solution-LLC/jsprocket/releases">public releases</a> and update when that version is available. The shared palette controls currently apply to Lists, Tabs, Tables, Quotes, Counter, Events, Portfolio and Strips.</p>
+<p>Check your installed JSprocket version. This guide follows the current demo installation; a newer option shown there may not yet be included in the latest public release. Check the <a href="https://github.com/Ewando-Software-Solution-LLC/jsprocket/releases">public releases</a> and update when that version is available. The shared palette controls currently apply to Accordion, Tabs, Tables, Quotes, Counter, Events, Portfolio and Strips.</p>
 
 <a id="help"></a>
 
 ## Where can I get support?
 
 <p>Read the relevant guide and check existing <a href="https://github.com/Ewando-Software-Solution-LLC/jsprocket/issues">GitHub Issues</a>. Free-version questions and public bug reports belong there. Active Pro customers can use <a href="https://jsprocket.com/index.php/pro-support">Pro email support</a>. There is no contact form. Do not post passwords, purchase information or private download IDs in public issues.</p>
+
+<a id="layout-choice"></a>
+
+## Slider, Cards or Slideshow?
+
+<p><strong>Slideshow</strong> changes a large slide or image-and-text showcase. <strong>Slider</strong> scrolls a row of cards and supports tag filters. <strong>Cards</strong> expands image panels. <strong>Offset Cards</strong> places a separate content card over part of a large image. These are layouts inside JSprocket, not separate Joomla module packages.</p>
+
+<a id="filter-vs-source"></a>
+
+## Why does a tag filter only show some articles?
+
+<p>The Pro article source decides which articles are loaded, using category, source tags, access, publishing state and the entry limit. The visitor’s Slider or Mosaic filter only rearranges that loaded selection; it does not fetch every article from Joomla. Check the source settings before changing the front-end filter.</p>
+
+<a id="slider-overlay"></a>
+
+## Why is an overlay waiting or staying visible?
+
+<p>Check Show overlay and Delay after appearance in Display. Hover mode also responds to keyboard focus, and it keeps its text visible on touch or narrow screens. If movement is disabled by the visitor’s reduced-motion preference, the content remains visible.</p>

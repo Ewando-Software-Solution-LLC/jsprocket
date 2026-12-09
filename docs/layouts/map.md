@@ -23,9 +23,21 @@
 
 <a id="examples"></a>
 
-## Examples
+## Examples from the demo
 
-<p>The pictures show the widgets of the <a href="https://demo.jsprocket.com/index.php/layouts/map">demo page “Map / directions”</a> – open it to try them live.</p><figure><img src="../img/shots/map-50.webp" width="1232" height="482" loading="lazy" decoding="async" alt="Google Maps with address card – Card on the left with address, phone, e-mail and “Get directions”."><figcaption><strong>Google Maps with address card</strong> – Card on the left with address, phone, e-mail and “Get directions”.</figcaption></figure><figure><img src="../img/shots/map-51.webp" width="1232" height="508" loading="lazy" decoding="async" alt="OpenStreetMap with two locations – Buttons switch between the locations, card on the right, black and white."><figcaption><strong>OpenStreetMap with two locations</strong> – Buttons switch between the locations, card on the right, black and white.</figcaption></figure>
+<p>These are the current examples on the <a href="https://demo.jsprocket.com/index.php/layouts/map">demo page “Map / directions”</a>. Open the live demo to try navigation, filters and pop-ups.</p>
+
+<a id="example-50"></a>
+
+### Google Maps with address card
+
+<p>Card on the left with address, phone, e-mail and “Get directions”.</p><figure><img src="../img/shots/map-50.webp" width="1232" height="482" loading="lazy" decoding="async" alt="Google Maps with address card"><figcaption>Google Maps with address card</figcaption></figure>
+
+<a id="example-51"></a>
+
+### OpenStreetMap with two locations
+
+<p>Buttons switch between the locations, card on the right, black and white.</p><figure><img src="../img/shots/map-51.webp" width="1232" height="508" loading="lazy" decoding="async" alt="OpenStreetMap with two locations"><figcaption>OpenStreetMap with two locations</figcaption></figure>
 
 <a id="options"></a>
 

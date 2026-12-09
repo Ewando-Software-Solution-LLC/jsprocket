@@ -1,7 +1,7 @@
 
-# Lists
+# Accordion
 
-<p class="lead">Collapsible list (accordion).</p><p class="actions"><a class="md-button" href="https://demo.jsprocket.com/index.php/layouts/lists">Open the demo page</a></p>
+<p class="lead">Collapsible content for FAQs and articles, with Accordion, Cards, Lines and Accent designs.</p><p class="actions"><a class="md-button" href="https://demo.jsprocket.com/index.php/layouts/lists">Open the demo page</a></p>
 
 <a id="good"></a>
 
@@ -19,13 +19,37 @@
 
 ## Step by step
 
-<ol><li>Create a widget with the layout <strong>Lists</strong> (theme Accordion).</li><li>Add entries: title = question or heading, text = answer. Images are optional.</li><li>Decide whether the first entry is open and whether several entries may be open at the same time.</li></ol>
+<ol><li>Create a widget with the layout <strong>Accordion</strong> (theme Accordion).</li><li>Add entries: title = question or heading, text = answer. Images are optional.</li><li>Decide whether the first entry is open and whether several entries may be open at the same time.</li></ol>
 
 <a id="examples"></a>
 
-## Examples
+## Examples from the demo
 
-<p>The pictures show the widgets of the <a href="https://demo.jsprocket.com/index.php/layouts/lists">demo page “Lists”</a> – open it to try them live.</p><figure><img src="../img/shots/lists-11.webp" width="1232" height="735" loading="lazy" decoding="async" alt="Accordion with image on the left – First entry open, heading h3, image left."><figcaption><strong>Accordion with image on the left</strong> – First entry open, heading h3, image left.</figcaption></figure><figure><img src="../img/shots/lists-12.webp" width="1232" height="414" loading="lazy" decoding="async" alt="Accordion with image on the right – All entries closed, heading h4, image right."><figcaption><strong>Accordion with image on the right</strong> – All entries closed, heading h4, image right.</figcaption></figure><figure><img src="../img/shots/lists-13.webp" width="1232" height="414" loading="lazy" decoding="async" alt="FAQ – text only – Images and buttons hidden with the display options."><figcaption><strong>FAQ – text only</strong> – Images and buttons hidden with the display options.</figcaption></figure><figure class="narrow"><img src="../img/shots/lists-14.webp" width="1232" height="1482" loading="lazy" decoding="async" alt="Latest articles – Source “Joomla articles”, image on top, text shortened to 160 characters."><figcaption><strong>Latest articles</strong> – Source “Joomla articles”, image on top, text shortened to 160 characters.</figcaption></figure>
+<p>These are the current examples on the <a href="https://demo.jsprocket.com/index.php/layouts/lists">demo page “Accordion”</a>. Open the live demo to try navigation, filters and pop-ups.</p>
+
+<a id="example-11"></a>
+
+### Accordion with image on the left
+
+<p>First entry open, heading h3, image left.</p><figure><img src="../img/shots/lists-11.webp" width="1232" height="735" loading="lazy" decoding="async" alt="Accordion with image on the left"><figcaption>Accordion with image on the left</figcaption></figure>
+
+<a id="example-12"></a>
+
+### Accordion with image on the right
+
+<p>All entries closed, heading h4, image right.</p><figure><img src="../img/shots/lists-12.webp" width="1232" height="414" loading="lazy" decoding="async" alt="Accordion with image on the right"><figcaption>Accordion with image on the right</figcaption></figure>
+
+<a id="example-13"></a>
+
+### FAQ – text only
+
+<p>Images and buttons hidden with the display options.</p><figure><img src="../img/shots/lists-13.webp" width="1232" height="414" loading="lazy" decoding="async" alt="FAQ – text only"><figcaption>FAQ – text only</figcaption></figure>
+
+<a id="example-14"></a>
+
+### Latest articles
+
+<p>Source “Joomla articles”, image on top, text shortened to 160 characters.</p><figure class="narrow"><img src="../img/shots/lists-14.webp" width="1232" height="1482" loading="lazy" decoding="async" alt="Latest articles"><figcaption>Latest articles</figcaption></figure>
 
 <a id="options"></a>
 
