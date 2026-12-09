@@ -19,7 +19,7 @@ use Joomla\CMS\Language\Text;
  * Display-only "about" panel for the component options (tab "General"): a short description, the installed
  * version and links to the documentation, the readme, the GitHub repository and its issue tracker.
  *
- * Styles are inline, because the component options page (com_config) does not load the component CSS.
+ * Uses the Joomla admin's own Bootstrap classes, so it follows the light/dark theme automatically.
  */
 class SprocketinfoField extends FormField
 {
@@ -42,30 +42,17 @@ class SprocketinfoField extends FormField
 
         $links = '';
         foreach (self::LINKS as $key => $url) {
-            $links .= '<a class="jpsinfo__link" href="' . $url . '" target="_blank" rel="noopener">'
+            $links .= '<a class="btn btn-sm btn-outline-secondary" href="' . $url . '" target="_blank" rel="noopener">'
                 . $e(Text::_($key)) . '</a>';
         }
 
-        return '<style>'
-            . '.jpsinfo{max-width:52rem;padding:1.1rem 1.25rem;border:1px solid var(--bs-border-color,#dee2e6);'
-            . 'border-radius:.6rem;background:color-mix(in srgb,var(--bs-primary,#0d6efd) 4%,var(--bs-body-bg,#fff))}'
-            . '.jpsinfo__head{display:flex;flex-wrap:wrap;gap:.6rem;align-items:baseline;margin:0 0 .5rem}'
-            . '.jpsinfo__title{margin:0;font-size:1.15rem;font-weight:600;color:var(--bs-body-color,#212529)}'
-            . '.jpsinfo__version{padding:.15rem .55rem;font-size:.78rem;font-weight:600;'
-            . 'color:var(--bs-primary-text-emphasis,#084298);background:color-mix(in srgb,var(--bs-primary,#0d6efd) 14%,transparent);'
-            . 'border-radius:999px}'
-            . '.jpsinfo__desc{margin:0 0 .8rem;color:var(--bs-secondary-color,#6c757d)}'
-            . '.jpsinfo__links{display:flex;flex-wrap:wrap;gap:.5rem}'
-            . '.jpsinfo__link{display:inline-block;padding:.4rem .9rem;font-weight:500;text-decoration:none;'
-            . 'border:1px solid var(--bs-border-color,#dee2e6);border-radius:.4rem;color:var(--bs-body-color,#212529)}'
-            . '.jpsinfo__link:hover{text-decoration:none;border-color:var(--bs-primary,#0d6efd);color:var(--bs-primary,#0d6efd)}'
-            . '</style>'
-            . '<div class="jpsinfo">'
-            . '<div class="jpsinfo__head"><p class="jpsinfo__title">' . $e(Text::_('COM_JSPROCKET_INFO_TITLE')) . '</p>'
-            . ($version !== '' ? '<span class="jpsinfo__version">' . $e(Text::sprintf('COM_JSPROCKET_INFO_VERSION', $version)) . '</span>' : '')
+        return '<div class="card"><div class="card-body">'
+            . '<div class="d-flex flex-wrap align-items-center gap-2 mb-2">'
+            . '<span class="h5 mb-0">' . $e(Text::_('COM_JSPROCKET_INFO_TITLE')) . '</span>'
+            . ($version !== '' ? '<span class="badge text-bg-secondary">' . $e(Text::sprintf('COM_JSPROCKET_INFO_VERSION', $version)) . '</span>' : '')
             . '</div>'
-            . '<p class="jpsinfo__desc">' . $e(Text::_('COM_JSPROCKET_INFO_DESC')) . '</p>'
-            . '<div class="jpsinfo__links">' . $links . '</div>'
-            . '</div>';
+            . '<p class="text-body-secondary mb-3">' . $e(Text::_('COM_JSPROCKET_INFO_DESC')) . '</p>'
+            . '<div class="d-flex flex-wrap gap-2">' . $links . '</div>'
+            . '</div></div>';
     }
 }

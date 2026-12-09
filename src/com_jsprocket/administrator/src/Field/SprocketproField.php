@@ -26,7 +26,7 @@ use Joomla\Database\DatabaseInterface;
  *   – installed, none active → Pro is installed but its sources are switched off
  *   – none                   → Pro is not installed
  *
- * The styles are inline, because the component options page (com_config) does not load the component CSS.
+ * Uses the Joomla admin's own Bootstrap classes, so it follows the light/dark theme automatically.
  */
 class SprocketproField extends FormField
 {
@@ -50,62 +50,41 @@ class SprocketproField extends FormField
         $enabled = array_filter($plugins, static fn ($plugin): bool => (int) $plugin->enabled === 1);
 
         if ($enabled !== []) {
-            $state     = 'is-active';
-            $statusKey = 'COM_JSPROCKET_PRO_STATUS_ACTIVE';
+            $statusKey   = 'COM_JSPROCKET_PRO_STATUS_ACTIVE';
+            $statusClass = 'alert-success';
         } elseif ($plugins !== []) {
-            $state     = 'is-installed';
-            $statusKey = 'COM_JSPROCKET_PRO_STATUS_INSTALLED';
+            $statusKey   = 'COM_JSPROCKET_PRO_STATUS_INSTALLED';
+            $statusClass = 'alert-warning';
         } else {
-            $state     = 'is-missing';
-            $statusKey = 'COM_JSPROCKET_PRO_STATUS_MISSING';
+            $statusKey   = 'COM_JSPROCKET_PRO_STATUS_MISSING';
+            $statusClass = 'alert-secondary';
         }
 
         $e = static fn (string $value): string => htmlspecialchars($value, ENT_QUOTES, 'UTF-8');
 
         $features = '';
         foreach (['ARTICLES', 'CATEGORIES', 'CONTACTS', 'TAGS', 'FEEDS'] as $feature) {
-            $features .= '<li>' . $e(Text::_('COM_JSPROCKET_PRO_FEATURE_' . $feature)) . '</li>';
+            $features .= '<li class="d-flex gap-2"><span class="text-success fw-bold" aria-hidden="true">&#10003;</span>'
+                . '<span>' . $e(Text::_('COM_JSPROCKET_PRO_FEATURE_' . $feature)) . '</span></li>';
         }
 
-        $actions  = '<a class="jpspro__btn jpspro__btn--primary" href="' . self::BUY_URL . '" target="_blank" rel="noopener">'
-            . $e(Text::_('COM_JSPROCKET_PRO_BUTTON_BUY')) . '</a>';
-        $actions .= '<a class="jpspro__btn" href="' . self::DOCS_URL . '" target="_blank" rel="noopener">'
-            . $e(Text::_('COM_JSPROCKET_PRO_BUTTON_DOCS')) . '</a>';
-        $actions .= '<a class="jpspro__btn" href="' . self::SUPPORT_URL . '" target="_blank" rel="noopener">'
-            . $e(Text::_('COM_JSPROCKET_PRO_BUTTON_SUPPORT')) . '</a>';
-
-        return '<style>'
-            . '.jpspro{display:flex;gap:1rem;align-items:flex-start;max-width:52rem;padding:1.1rem 1.25rem;'
-            . 'border:1px solid var(--bs-border-color,#dee2e6);border-radius:.6rem;'
-            . 'background:color-mix(in srgb,var(--bs-primary,#0d6efd) 4%,var(--bs-body-bg,#fff))}'
-            . '.jpspro__badge{flex:none;padding:.25rem .6rem;font-size:.72rem;font-weight:700;letter-spacing:.08em;'
-            . 'text-transform:uppercase;color:#fff;border-radius:.35rem;background:var(--bs-primary,#0d6efd)}'
-            . '.jpspro__body{min-width:0}'
-            . '.jpspro__title{margin:0 0 .35rem;font-size:1.05rem;font-weight:600}'
-            . '.jpspro__lead{margin:0 0 .6rem;color:var(--bs-body-color,#212529)}'
-            . '.jpspro__features{margin:0 0 .7rem;padding:0;list-style:none;display:grid;gap:.3rem}'
-            . '.jpspro__features li{display:flex;gap:.5rem;align-items:baseline;color:var(--bs-secondary-color,#6c757d)}'
-            . '.jpspro__features li::before{content:"\\2713";flex:none;font-weight:700;color:var(--bs-success,#198754)}'
-            . '.jpspro__status{margin:0 0 .7rem;font-weight:600}'
-            . '.jpspro__status.is-active{color:var(--bs-success,#198754)}'
-            . '.jpspro__status.is-installed{color:var(--bs-warning-text-emphasis,#664d03)}'
-            . '.jpspro__status.is-missing{color:var(--bs-secondary-color,#6c757d)}'
-            . '.jpspro__actions{display:flex;flex-wrap:wrap;gap:.5rem}'
-            . '.jpspro__btn{display:inline-block;padding:.4rem .9rem;font-weight:500;text-decoration:none;'
-            . 'border:1px solid var(--bs-border-color,#dee2e6);border-radius:.4rem;color:var(--bs-body-color,#212529)}'
-            . '.jpspro__btn:hover{text-decoration:none;border-color:var(--bs-primary,#0d6efd)}'
-            . '.jpspro__btn--primary{background:var(--bs-primary,#0d6efd);border-color:var(--bs-primary,#0d6efd);color:#fff}'
-            . '.jpspro__btn--primary:hover{color:#fff;filter:brightness(1.07)}'
-            . '.jpspro.is-active{border-color:color-mix(in srgb,var(--bs-success,#198754) 45%,var(--bs-border-color,#dee2e6))}'
-            . '</style>'
-            . '<div class="jpspro ' . $state . '">'
-            . '<span class="jpspro__badge" aria-hidden="true">Pro</span>'
-            . '<div class="jpspro__body">'
-            . '<p class="jpspro__title">' . $e(Text::_('COM_JSPROCKET_PRO_TITLE')) . '</p>'
-            . '<p class="jpspro__lead">' . $e(Text::_('COM_JSPROCKET_PRO_LEAD')) . '</p>'
-            . '<ul class="jpspro__features">' . $features . '</ul>'
-            . '<p class="jpspro__status ' . $state . '">' . $e(Text::_($statusKey)) . '</p>'
-            . '<div class="jpspro__actions">' . $actions . '</div>'
+        return '<div class="card">'
+            . '<div class="card-body">'
+            . '<div class="d-flex align-items-center gap-2 mb-2">'
+            . '<span class="badge text-bg-primary">Pro</span>'
+            . '<span class="h5 mb-0">' . $e(Text::_('COM_JSPROCKET_PRO_TITLE')) . '</span>'
+            . '</div>'
+            . '<p class="text-body-secondary mb-2">' . $e(Text::_('COM_JSPROCKET_PRO_LEAD')) . '</p>'
+            . '<ul class="list-unstyled d-grid gap-1 mb-3">' . $features . '</ul>'
+            . '<div class="alert ' . $statusClass . ' py-2 mb-3">' . $e(Text::_($statusKey)) . '</div>'
+            . '<div class="d-flex flex-wrap gap-2">'
+            . '<a class="btn btn-sm btn-primary" href="' . self::BUY_URL . '" target="_blank" rel="noopener">'
+            . '<span class="icon-cart" aria-hidden="true"></span> ' . $e(Text::_('COM_JSPROCKET_PRO_BUTTON_BUY')) . '</a>'
+            . '<a class="btn btn-sm btn-outline-secondary" href="' . self::DOCS_URL . '" target="_blank" rel="noopener">'
+            . '<span class="icon-help" aria-hidden="true"></span> ' . $e(Text::_('COM_JSPROCKET_PRO_BUTTON_DOCS')) . '</a>'
+            . '<a class="btn btn-sm btn-outline-secondary" href="' . self::SUPPORT_URL . '" target="_blank" rel="noopener">'
+            . '<span class="icon-support" aria-hidden="true"></span> ' . $e(Text::_('COM_JSPROCKET_PRO_BUTTON_SUPPORT')) . '</a>'
+            . '</div>'
             . '</div></div>';
     }
 }

@@ -52,7 +52,7 @@ $shortcode = '{jsprocket id="' . $id . '"}';
         <?php echo HTMLHelper::_('uitab.addTab', 'jpsTab', 'details', Text::_('COM_JSPROCKET_TAB_DETAILS')); ?>
         <div class="row">
             <div class="col-lg-9">
-                <?php foreach (['layout', 'theme', 'provider', 'pro', 'id'] as $field) : ?>
+                <?php foreach (['layout', 'theme', 'provider', 'id'] as $field) : ?>
                     <?php echo $this->form->renderField($field); ?>
                 <?php endforeach; ?>
 
@@ -181,6 +181,10 @@ $shortcode = '{jsprocket id="' . $id . '"}';
                 </p>
             <?php endif; ?>
         <?php endif; ?>
+        <?php echo HTMLHelper::_('uitab.endTab'); ?>
+
+        <?php echo HTMLHelper::_('uitab.addTab', 'jpsTab', 'pro', Text::_('COM_JSPROCKET_TAB_PRO')); ?>
+        <?php echo $this->form->renderField('pro'); ?>
         <?php echo HTMLHelper::_('uitab.endTab'); ?>
 
         <?php echo HTMLHelper::_('uitab.endTabSet'); ?>
