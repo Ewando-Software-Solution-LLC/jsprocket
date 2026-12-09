@@ -39,6 +39,12 @@
             default="custom"
             onchange="Joomla.submitform('widget.reload', this.form)"
         />
+        <field
+            name="pro"
+            type="sprocketpro"
+            label="COM_JSPROCKET_PRO_TITLE"
+            hiddenLabel="true"
+        />
     </fieldset>
 
     <!-- Sidebar (joomla.edit.global) -->

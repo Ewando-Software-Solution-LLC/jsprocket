@@ -332,3 +332,36 @@ a.jps-picker-card:focus-visible {
 .jps-select .jps-search {
   flex: 0 1 22rem;
 }
+
+/* ---- JSprocket Pro panel (free component: description, install check, download/buy) ---------- */
+.jsprocket-pro {
+  display: flex;
+  gap: .85rem;
+  align-items: flex-start;
+  padding: .9rem 1rem;
+  margin: .35rem 0 0;
+  border: 1px solid var(--bs-border-color, #dee2e6);
+  border-radius: .5rem;
+  background: color-mix(in srgb, var(--bs-primary, #0d6efd) 4%, var(--bs-body-bg, #fff));
+}
+
+.jsprocket-pro__badge {
+  flex: none;
+  padding: .2rem .5rem;
+  font-size: .7rem;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: #fff;
+  border-radius: .35rem;
+  background: var(--bs-primary, #0d6efd);
+}
+
+.jsprocket-pro__body { min-width: 0; }
+.jsprocket-pro__title { margin: 0 0 .15rem; font-weight: 600; }
+.jsprocket-pro__desc { margin: 0 0 .4rem; color: var(--bs-secondary-color, #6c757d); }
+.jsprocket-pro__status { margin: 0 0 .55rem; font-weight: 500; }
+.jsprocket-pro__actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+
+.jsprocket-pro.is-active { border-color: color-mix(in srgb, var(--bs-success, #198754) 45%, var(--bs-border-color, #dee2e6)); }
+.jsprocket-pro.is-missing { border-color: color-mix(in srgb, var(--bs-primary, #0d6efd) 35%, var(--bs-border-color, #dee2e6)); }

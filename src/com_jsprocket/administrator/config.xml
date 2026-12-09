@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<config>
+<config addfieldprefix="JoomlaPlates\Component\JSprocket\Administrator\Field">
     <fieldset name="general" label="COM_JSPROCKET_CONFIG_GENERAL">
         <field
             name="default_module_position"
@@ -238,6 +238,9 @@
             <option value="0">JNO</option>
             <option value="1">JYES</option>
         </field>
+    </fieldset>
+    <fieldset name="pro" label="COM_JSPROCKET_PRO_FIELDSET" description="COM_JSPROCKET_PRO_FIELDSET_DESC" addfieldprefix="JoomlaPlates\Component\JSprocket\Administrator\Field">
+        <field name="pro" type="sprocketpro" hiddenLabel="true" />
     </fieldset>
     <fieldset name="permissions" label="JCONFIG_PERMISSIONS_LABEL" description="JCONFIG_PERMISSIONS_DESC">
         <field
