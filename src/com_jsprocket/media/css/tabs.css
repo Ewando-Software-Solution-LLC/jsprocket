@@ -31,9 +31,7 @@
 
 .jps-tabs.jps-tabs-style-tabs .jps-tabs-content {
   padding: var(--jps-gap);
-  border: var(--bs-border-width, 1px) solid var(--bs-border-color, #dee2e6);
-  border-top: 0;
-  border-radius: 0 0 var(--jps-radius) var(--jps-radius);
+  border: 0;
 }
 
 /* Panel: image + content */

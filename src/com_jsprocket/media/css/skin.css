@@ -213,7 +213,7 @@
   padding: var(--jps-tabs-pad);
   color: var(--jps-ink);
   background: var(--jps-tabs-panel-fill);
-  border: 1px solid var(--jps-hairline);
+  border: 0;
   border-radius: var(--jps-radius);
 }
 .jsprocket.jps-layout-tabs.jps-styled .jps-tabs .jps-panel-title { color: var(--jps-title); }
