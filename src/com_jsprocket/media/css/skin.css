@@ -360,7 +360,7 @@
 /* Tables: independent palettes and visual themes, without changing price/feature content. */
 .jsprocket.jps-layout-tables.jps-styled .jps-tables {
   --jps-plan-pad: clamp(1.5rem, 3cqi, 2.25rem);
-  --jps-plan-radius: var(--jps-radius);
+  --jps-plan-radius: var(--jps-radius, 16px);
   gap: var(--jps-gap);
   padding-block: 1.1rem;
 }
@@ -379,16 +379,28 @@
   border-radius: var(--jps-plan-radius);
   box-shadow: var(--jps-shadow, none);
   overflow-wrap: anywhere;
+  transition: transform .5s ease, box-shadow .5s ease, background-color var(--jps-duration) var(--jps-ease), color var(--jps-duration) var(--jps-ease);
 }
 .jsprocket.jps-layout-tables.jps-styled .jps-plan.is-highlight {
-  border: 2px solid var(--jps-accent);
-  box-shadow: 0 0 0 1px var(--jps-accent), var(--jps-shadow, 0 6px 24px rgb(0 0 0 / .12));
+  border: 1px solid var(--jps-accent);
+  box-shadow: 0 0 0 1px var(--jps-accent);
   transform: none;
 }
 .jsprocket.jps-layout-tables.jps-styled .jps-plan:hover {
   background: var(--jps-user-hover-bg, var(--jps-plan-fill));
   color: var(--jps-user-hover-text, var(--jps-plan-text));
-  transform: translateY(-4px);
+}
+.jsprocket.jps-layout-tables.jps-styled .jps-tables:not(.jps-tables-hover-none) .jps-plan:is(:hover, :focus-within) {
+  transform: translateY(-10px);
+  box-shadow: 0 14px 25px rgb(0 0 0 / .16);
+}
+.jsprocket.jps-layout-tables.jps-styled .jps-tables:not(.jps-tables-hover-none) .jps-plan.is-highlight:is(:hover, :focus-within) {
+  transform: translateY(-10px);
+  box-shadow: 0 0 0 1px var(--jps-accent), 0 14px 25px rgb(0 0 0 / .16);
+}
+@media (prefers-reduced-motion: reduce) {
+  .jsprocket.jps-layout-tables.jps-styled .jps-plan { transition: none; }
+  .jsprocket.jps-layout-tables.jps-styled .jps-tables .jps-plan:is(:hover, :focus-within) { transform: none; }
 }
 .jsprocket.jps-layout-tables.jps-styled .jps-plan .jps-plan-title { color: var(--jps-plan-heading); }
 .jsprocket.jps-layout-tables.jps-styled .jps-plan .jps-plan-header {
@@ -440,7 +452,7 @@
   border-radius: 0;
   box-shadow: none;
 }
-.jsprocket.jps-layout-tables .jps-tables.jps-tables-design-minimal .jps-plan.is-highlight { border-block-start: 3px solid var(--jps-accent); }
+.jsprocket.jps-layout-tables .jps-tables.jps-tables-design-minimal .jps-plan.is-highlight { border-block-start: 1px solid var(--jps-accent); }
 .jsprocket.jps-layout-tables .jps-tables.jps-tables-design-header .jps-plan-header {
   margin: calc(-1 * var(--jps-plan-pad)) calc(-1 * var(--jps-plan-pad)) .25rem;
   padding: calc(var(--jps-plan-pad) + .25rem) var(--jps-plan-pad) 1.5rem;
@@ -448,17 +460,24 @@
   background: var(--jps-user-header-bg, var(--jps-surface-strong));
 }
 .jsprocket.jps-layout-tables .jps-tables.jps-tables-design-outline .jps-plan {
-  border-width: 2px;
+  border-width: 1px;
   box-shadow: none;
 }
-.jsprocket.jps-layout-tables .jps-tables.jps-tables-design-outline .jps-plan.is-highlight { border-color: var(--jps-accent); box-shadow: 0 0 0 2px var(--jps-accent); }
+.jsprocket.jps-layout-tables .jps-tables.jps-tables-design-outline .jps-plan.is-highlight { border-color: var(--jps-accent); box-shadow: 0 0 0 1px var(--jps-accent); }
 .jsprocket.jps-layout-tables .jps-tables.jps-tables-design-gradient .jps-plan {
-  --jps-plan-fill: linear-gradient(145deg, var(--jps-plan-bg) 35%, color-mix(in srgb, var(--jps-accent) 15%, var(--jps-plan-bg)));
+  /* Legacy gradient selection now uses a solid monochrome surface. */
+  --jps-plan-bg: var(--jps-user-surface, #1d1d1f);
+  --jps-plan-fill: var(--jps-plan-bg);
+  --jps-plan-text: var(--jps-user-text, #f5f5f7);
+  --jps-plan-heading: var(--jps-user-title, #fff);
+  --jps-plan-muted: var(--jps-user-muted, #b5b5ba);
+  --jps-button-bg: var(--jps-user-button-bg, #f5f5f7);
+  --jps-button-text: var(--jps-user-button-text, #1d1d1f);
 }
 
 /* Featured plan controls override the design's defaults. */
 .jsprocket.jps-layout-tables.jps-styled .jps-tables:is(.jps-tables-highlight-tinted, .jps-tables-highlight-filled) .jps-plan.is-highlight {
-  --jps-plan-bg: var(--jps-user-highlight-bg, color-mix(in srgb, var(--jps-accent) 15%, var(--jps-card)));
+  --jps-plan-bg: var(--jps-user-highlight-bg, color-mix(in srgb, var(--jps-ink) 4%, var(--jps-card)));
   --jps-plan-fill: var(--jps-plan-bg);
   --jps-plan-text: var(--jps-user-highlight-text, var(--jps-ink));
   --jps-plan-heading: var(--jps-user-highlight-text, var(--jps-title));
@@ -475,7 +494,7 @@
 .jsprocket.jps-layout-tables.jps-styled .jps-tables.jps-tables-highlight-filled .jps-plan.is-highlight .jps-plan-header {
   background: var(--jps-user-header-bg, transparent);
 }
-.jsprocket.jps-layout-tables.jps-styled .jps-tables.jps-tables-highlight-outline .jps-plan.is-highlight { border: 2px solid var(--jps-accent); box-shadow: 0 0 0 1px var(--jps-accent); }
+.jsprocket.jps-layout-tables.jps-styled .jps-tables.jps-tables-highlight-outline .jps-plan.is-highlight { border: 1px solid var(--jps-accent); box-shadow: 0 0 0 1px var(--jps-accent); }
 /* Custom featured colours are also meaningful with the default or border-only highlight. */
 .jsprocket.jps-layout-tables.jps-styled .jps-tables:is(.jps-tables-highlight-auto, .jps-tables-highlight-outline) .jps-plan.is-highlight {
   --jps-plan-bg: var(--jps-user-highlight-bg, var(--jps-card));
@@ -500,6 +519,35 @@
   margin-block-start: 0;
   border-radius: 0;
 }
+
+/* Quiet neutral defaults, while retaining explicitly chosen custom colours. */
+.jsprocket.jps-layout-tables.jps-styled {
+  --jps-palette-canvas:#f5f5f7;
+  --jps-palette-card:#fff;
+  --jps-palette-ink:#1d1d1f;
+  --jps-palette-muted:#6e6e73;
+  --jps-accent:var(--jps-user-accent,var(--jps-ink));
+  --jps-hairline:var(--jps-user-border,color-mix(in srgb,var(--jps-ink) 14%,var(--jps-card)));
+}
+.jsprocket.jps-layout-tables.jps-styled:is(.jps-scheme-dark,.jps-scheme-charcoal,.jps-scheme-navy) {
+  --jps-palette-canvas:#161617; --jps-palette-card:#1d1d1f;
+  --jps-palette-ink:#f5f5f7; --jps-palette-muted:#b5b5ba;
+}
+.jsprocket.jps-layout-tables.jps-styled .jps-plan .jps-plan-badge {
+  position:absolute; inset-block-start:.9rem; inset-inline-start:auto; inset-inline-end:1rem; translate:none; min-height:1.75rem;
+  display:inline-flex; align-items:center; justify-content:center;
+  padding:.25rem .75rem; border-radius:999px; font-size:.7rem; font-weight:600;
+  letter-spacing:.02em; text-transform:none; box-shadow:none; line-height:1.3;
+}
+.jsprocket.jps-layout-tables.jps-styled .jps-plan { padding-block-start:calc(var(--jps-plan-pad) + 1.5rem); border-radius:16px; }
+.jsprocket.jps-layout-tables.jps-styled .jps-plan-header { min-width:0; }
+.jsprocket.jps-layout-tables.jps-styled .jps-plan .jps-plan-price { margin-block:.25rem; gap:.3rem; }
+.jsprocket.jps-layout-tables.jps-styled .jps-plan .jps-plan-amount { font-variant-numeric:tabular-nums; letter-spacing:-.04em; }
+.jsprocket.jps-layout-tables.jps-styled .jps-plan .jps-plan-features li { margin:0; line-height:1.5; }
+.jsprocket.jps-layout-tables.jps-styled .jps-plan .jps-plan-action { margin-top:auto; }
+.jsprocket.jps-layout-tables.jps-styled .jps-plan .btn { display:flex; align-items:center; justify-content:center; min-height:2.75rem; border-radius:999px; font-weight:500; }
+.jsprocket.jps-layout-tables .jps-tables.jps-tables-design-gradient .jps-plan:not(.is-highlight) .jps-plan-features { border-color:#ffffff30; }
+.jsprocket.jps-layout-tables .jps-tables.jps-tables-design-gradient .jps-plan:not(.is-highlight) .jps-plan-badge { background:#f5f5f7; color:#1d1d1f; }
 
 /* Quotes: shared palette, with independently selectable presentation and visual design. */
 .jsprocket.jps-layout-quotes.jps-styled .jps-quotes {
@@ -1117,3 +1165,22 @@
   .jsprocket.jps-layout-strips.jps-styled .jps-strips-dots button { width: .4rem; height: .4rem; }
   .jsprocket.jps-layout-strips.jps-styled .jps-strips-dots button[aria-current="true"] { width: 1.1rem; }
 }
+
+/* Images fill the card edge to edge; matching aspect ratios keep prices aligned. */
+.jsprocket.jps-layout-tables.jps-styled .jps-plan:has(.jps-plan-image) { padding-block-start:0; }
+.jsprocket.jps-layout-tables.jps-styled .jps-plan .jps-plan-image {
+  display:block;
+  flex:none;
+  width:calc(100% + var(--jps-plan-pad) * 2);
+  aspect-ratio:4 / 3;
+  margin:0 calc(-1 * var(--jps-plan-pad)) -1rem;
+  overflow:hidden;
+  border-radius:16px 16px 0 0;
+}
+.jsprocket.jps-layout-tables.jps-styled .jps-plan .jps-plan-image :is(picture,a) { display:block; width:100%; height:100%; }
+.jsprocket.jps-layout-tables.jps-styled .jps-plan .jps-plan-image img {
+  display:block; width:100%; height:100%; max-width:none; max-height:none;
+  object-fit:cover; border-radius:0;
+}
+
+.jsprocket.jps-layout-tables.jps-styled .jps-tables-design-gradient .jps-plan.is-highlight { --jps-button-bg:var(--jps-user-button-bg,var(--jps-plan-heading)); --jps-button-text:var(--jps-user-button-text,var(--jps-plan-bg)); }

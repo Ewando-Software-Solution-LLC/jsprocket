@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- JSprocket Offset Cards: overlapping image and content card. -->
+<layout>
+    <title>COM_JSPROCKET_LAYOUT_OFFSETCARDS</title>
+    <description>COM_JSPROCKET_LAYOUT_OFFSETCARDS_DESC</description>
+
+    <themes>
+        <theme name="light">COM_JSPROCKET_OFFSETCARDS_THEME_LIGHT</theme>
+        <theme name="dark">COM_JSPROCKET_OFFSETCARDS_THEME_DARK</theme>
+        <theme name="outline">COM_JSPROCKET_OFFSETCARDS_THEME_OUTLINE</theme>
+        <theme name="editorial">COM_JSPROCKET_OFFSETCARDS_THEME_EDITORIAL</theme>
+    </themes>
+
+    <assets>
+        <style>com_jsprocket.features</style>
+        <style>com_jsprocket.offsetcards</style>
+        <script>com_jsprocket.carousel</script>
+    </assets>
+
+    <params>
+        <field name="offsetcards_speed" type="list" label="COM_JSPROCKET_FEATURES_SPEED_LABEL" description="COM_JSPROCKET_FEATURES_SPEED_DESC" default="normal" validate="options">
+            <option value="slow">COM_JSPROCKET_SPEED_SLOW</option>
+            <option value="normal">COM_JSPROCKET_SPEED_NORMAL</option>
+            <option value="fast">COM_JSPROCKET_SPEED_FAST</option>
+        </field>
+        <field name="offsetcards_kenburns" type="radio" label="COM_JSPROCKET_FEATURES_KENBURNS_LABEL" description="COM_JSPROCKET_FEATURES_KENBURNS_DESC" layout="joomla.form.field.radio.switcher" default="0" filter="integer">
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
+        </field>
+        <field name="offsetcards_autoplay" type="radio" label="COM_JSPROCKET_AUTOPLAY_LABEL" layout="joomla.form.field.radio.switcher" default="0" filter="integer">
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
+        </field>
+        <field name="offsetcards_interval" type="number" label="COM_JSPROCKET_INTERVAL_LABEL" description="COM_JSPROCKET_INTERVAL_DESC" default="6" min="2" max="60" filter="integer" showon="offsetcards_autoplay:1" />
+        <field name="offsetcards_pause_hover" type="radio" label="COM_JSPROCKET_PAUSE_HOVER_LABEL" layout="joomla.form.field.radio.switcher" default="1" filter="integer" showon="offsetcards_autoplay:1">
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
+        </field>
+        <field name="offsetcards_arrows" type="radio" label="COM_JSPROCKET_ARROWS_LABEL" layout="joomla.form.field.radio.switcher" default="1" filter="integer">
+            <option value="0">JHIDE</option>
+            <option value="1">JSHOW</option>
+        </field>
+        <field name="offsetcards_indicators" type="radio" label="COM_JSPROCKET_INDICATORS_LABEL" layout="joomla.form.field.radio.switcher" default="1" filter="integer">
+            <option value="0">JHIDE</option>
+            <option value="1">JSHOW</option>
+        </field>
+        <field name="offsetcards_caption" type="list" label="COM_JSPROCKET_FEATURES_CAPTION_LABEL" default="start">
+            <option value="start">COM_JSPROCKET_POSITION_LEFT</option>
+            <option value="end">COM_JSPROCKET_POSITION_RIGHT</option>
+        </field>
+        <field name="offsetcards_heading" type="list" label="COM_JSPROCKET_HEADING_TAG_LABEL" default="h2" validate="options">
+            <option value="h2">h2</option>
+            <option value="h3">h3</option>
+            <option value="h4">h4</option>
+            <option value="div">div</option>
+        </field>
+    </params>
+</layout>

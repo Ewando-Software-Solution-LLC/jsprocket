@@ -224,3 +224,7 @@
 .jps-mosaic-gallery :is(.jps-tile-caption, .jps-tile-overlay) :is(h2, h3, h4, h5, h6) {
   color: inherit;
 }
+
+/* Masonry galleries retain each picture's natural proportions. */
+.jps-mosaic-gallery.jps-style-masonry .jps-tile { margin-bottom:var(--jps-gap); }
+.jps-mosaic-gallery.jps-style-masonry .jps-tile img { display:block; height:auto; aspect-ratio:auto; }

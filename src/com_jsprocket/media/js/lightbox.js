@@ -150,7 +150,7 @@ const open = (root, link) => {
     build();
   }
 
-  state.links = [...root.querySelectorAll('[data-jps-lightbox-item]')];
+  state.links = [...root.querySelectorAll('[data-jps-lightbox-item]')].filter((item) => !item.closest('[hidden]'));
   state.trigger = link;
 
   show(Math.max(0, state.links.indexOf(link)));

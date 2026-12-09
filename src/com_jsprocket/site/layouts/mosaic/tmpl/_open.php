@@ -22,13 +22,14 @@ $filter   = $params->get('mosaic_filter', 1) && count($filterTags) > 1;
 $sorting  = (bool) $params->get('mosaic_sorting', 0);
 $gallery  = !empty($galleryTheme);
 
-// The gallery needs fixed rows for tile sizes; masonry ignores them.
-if ($gallery) {
-    $style = 'grid';
+$lightbox = $gallery && (bool) $params->get('mosaic_lightbox', 1);
+if ($lightbox) {
+    foreach (['CLOSE', 'PREVIOUS', 'NEXT', 'LIGHTBOX_LABEL'] as $key) Text::script('COM_JSPROCKET_' . $key);
 }
 ?>
 <div class="jps-mosaic jps-style-<?php echo $style; ?> jps-cols-<?php echo $columns; ?><?php echo $gallery ? ' jps-mosaic-gallery' : ''; ?>"
      id="<?php echo $id; ?>-mosaic"
+     <?php echo $lightbox ? 'data-jps-lightbox' : ''; ?>
      data-jps-mosaic
      data-per-view="<?php echo $perView; ?>"
      data-text-count="<?php echo H::e(Text::_('COM_JSPROCKET_N_ENTRIES')); ?>"

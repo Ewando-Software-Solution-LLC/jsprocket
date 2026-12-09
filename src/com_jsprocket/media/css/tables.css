@@ -24,12 +24,12 @@
   border: var(--bs-border-width, 1px) solid var(--bs-border-color, #dee2e6);
   border-radius: calc(var(--jps-radius) * 2);
   background: var(--bs-body-bg, #fff);
-  transition: transform var(--jps-duration) var(--jps-ease), box-shadow var(--jps-duration) var(--jps-ease);
+  transition: transform .5s ease, box-shadow .5s ease;
 }
 
-.jps-plan:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 1rem 2rem rgb(0 0 0 / .08);
+.jps-tables:not(.jps-tables-hover-none) .jps-plan:is(:hover, :focus-within) {
+  transform: translateY(-10px);
+  box-shadow: 0 14px 25px rgb(0 0 0 / .16);
 }
 
 .jps-align-center .jps-plan { text-align: center; }
@@ -41,7 +41,12 @@
 
 @container jps (min-width: 34rem) {
   .jps-plan.is-highlight { transform: scale(1.03); z-index: 1; }
-  .jps-plan.is-highlight:hover { transform: scale(1.03) translateY(-4px); }
+  .jps-tables:not(.jps-tables-hover-none) .jps-plan.is-highlight:is(:hover, :focus-within) { transform: scale(1.03) translateY(-10px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jps-tables .jps-plan { transition: none; }
+  .jps-tables .jps-plan:is(:hover, :focus-within) { transform: none; }
 }
 
 .jps-plan-badge {

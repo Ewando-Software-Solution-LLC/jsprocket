@@ -67,7 +67,8 @@
       "uri": "com_jsprocket/mosaic.css",
       "dependencies": [
         "com_jsprocket.core"
-      ]
+      ],
+      "version": "b5071861a89c"
     },
     {
       "name": "com_jsprocket.mosaic",
@@ -110,7 +111,8 @@
       "uri": "com_jsprocket/headlines.css",
       "dependencies": [
         "com_jsprocket.core"
-      ]
+      ],
+      "version": "9fa85f524ece"
     },
     {
       "name": "com_jsprocket.tables",
@@ -183,7 +185,8 @@
       ],
       "attributes": {
         "type": "module"
-      }
+      },
+      "version": "b3f879c4286d"
     },
     {
       "name": "com_jsprocket.gallery",
@@ -320,7 +323,38 @@
       "uri": "com_jsprocket/skin.css",
       "dependencies": [
         "com_jsprocket.core"
-      ]
+      ],
+      "version": "d7bdbc237b26"
+    },
+    {
+      "name": "com_jsprocket.offsetcards",
+      "type": "style",
+      "uri": "com_jsprocket/offsetcards.css",
+      "dependencies": [
+        "com_jsprocket.features"
+      ],
+      "version": "2bf5ce5e447c"
+    },
+    {
+      "name": "com_jsprocket.slider",
+      "type": "style",
+      "uri": "com_jsprocket/slider.css",
+      "dependencies": [
+        "com_jsprocket.core"
+      ],
+      "version": "8a7c49dd871c"
+    },
+    {
+      "name": "com_jsprocket.slider",
+      "type": "script",
+      "uri": "com_jsprocket/slider.js",
+      "dependencies": [
+        "core"
+      ],
+      "attributes": {
+        "type": "module"
+      },
+      "version": "7b139c7e20ae"
     }
   ]
 }

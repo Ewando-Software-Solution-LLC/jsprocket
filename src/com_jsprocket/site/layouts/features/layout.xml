@@ -7,7 +7,6 @@
     <themes>
         <theme name="slideshow">COM_JSPROCKET_THEME_SLIDESHOW</theme>
         <theme name="showcase">COM_JSPROCKET_THEME_SHOWCASE</theme>
-        <theme name="overlap">COM_JSPROCKET_THEME_OVERLAP</theme>
     </themes>
 
     <assets>

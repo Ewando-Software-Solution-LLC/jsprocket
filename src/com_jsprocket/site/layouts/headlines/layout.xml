@@ -6,6 +6,10 @@
 
     <themes>
         <theme name="default">COM_JSPROCKET_THEME_DEFAULT</theme>
+        <theme name="light">COM_JSPROCKET_HEADLINES_THEME_LIGHT</theme>
+        <theme name="dark">COM_JSPROCKET_HEADLINES_THEME_DARK</theme>
+        <theme name="outline">COM_JSPROCKET_HEADLINES_THEME_OUTLINE</theme>
+        <theme name="gradient">COM_JSPROCKET_HEADLINES_THEME_GRADIENT</theme>
     </themes>
 
     <assets>

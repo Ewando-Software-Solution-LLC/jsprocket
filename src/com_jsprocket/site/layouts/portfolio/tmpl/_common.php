@@ -44,13 +44,19 @@ $entryLink = static function (Item $item, int $index) use ($modal, $endpoint, $i
         return $item->link !== '' ? H::linkAttributes($item) : 'href="' . H::e($href) . '"';
     }
 
+    // Images in data attributes are not rewritten by Joomla's HTML image filter.
+    $image = $item->image;
+    if ($image !== '' && !preg_match('~^(?:[a-z][a-z0-9+.-]*:|/)~i', $image)) {
+        $image = rtrim(Uri::root(true), '/') . '/' . ltrim($image, './');
+    }
+
     $attrs = [
         'href'                 => $href,
         'data-jps-modal-item'  => '',
         'aria-haspopup'        => 'dialog',
         'data-title'           => $item->title,
         'data-meta'            => $item->subtitle,
-        'data-image'           => $item->image,
+        'data-image'           => $image,
         'data-image-alt'       => $item->imageAlt,
     ];
 
@@ -71,11 +77,12 @@ $entryLink = static function (Item $item, int $index) use ($modal, $endpoint, $i
  * Own entries carry their text along (articles are loaded when the modal opens).
  */
 $entryTemplate = static function (Item $item) use ($modal): string {
-    if (!$modal || (int) $item->get('article_id', 0) > 0 || $item->text === '') {
+    $body = $item->fullText ?? $item->text;
+    if (!$modal || (int) $item->get('article_id', 0) > 0 || $body === '') {
         return '';
     }
 
-    return '<template class="jps-modal-tpl">' . $item->text . '</template>';
+    return '<template class="jps-modal-tpl">' . $body . '</template>';
 };
 
 $filterKeys = static function (Item $item) use ($filterBy): array {

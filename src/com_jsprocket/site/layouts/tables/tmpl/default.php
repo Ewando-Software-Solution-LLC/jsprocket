@@ -34,8 +34,10 @@ $highlightStyle = H::option($params->get('tables_highlight'), ['auto', 'outline'
 $density = H::option($params->get('tables_density'), ['normal', 'compact', 'spacious'], 'normal');
 $priceSize = H::option($params->get('tables_price_size'), ['normal', 'small', 'large'], 'normal');
 $icons = H::option($params->get('tables_icons'), ['circles', 'plain', 'none'], 'circles');
+$hover = H::option($params->get('tables_hover'), ['lift', 'none'], 'lift');
 $appearance = ' jps-tables-design-' . $tableTheme . ' jps-tables-highlight-' . $highlightStyle
-    . ' jps-tables-density-' . $density . ' jps-tables-price-' . $priceSize . ' jps-tables-icons-' . $icons;
+    . ' jps-tables-density-' . $density . ' jps-tables-price-' . $priceSize . ' jps-tables-icons-' . $icons
+    . ' jps-tables-hover-' . $hover;
 ?>
 <div class="jps-tables jps-cols-<?php echo $columns; ?> jps-align-<?php echo $align; ?><?php echo $appearance; ?>">
     <?php foreach ($items as $i => $item) :

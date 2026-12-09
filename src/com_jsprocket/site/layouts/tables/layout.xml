@@ -52,6 +52,10 @@
             <option value="plain">COM_JSPROCKET_TABLES_ICONS_PLAIN</option>
             <option value="none">JHIDE</option>
         </field>
+        <field name="tables_hover" type="list" label="COM_JSPROCKET_GRIDS_HOVER_LABEL" default="lift" validate="options">
+            <option value="lift">COM_JSPROCKET_HOVER_LIFT</option>
+            <option value="none">JNONE</option>
+        </field>
     </params>
 
     <itemfields>

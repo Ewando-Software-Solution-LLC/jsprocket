@@ -89,6 +89,8 @@ return new class () implements ServiceProviderInterface {
                         $this->enablePlugin('content', 'jsprocket');
                     }
 
+                    require_once JPATH_SITE . '/components/com_jsprocket/src/Service/LayoutMigration.php';
+                    \JoomlaPlates\Component\JSprocket\Site\Service\LayoutMigration::offsetCards($this->db);
                     $this->removeEmptyModuleInstances();
                     $this->removeObsoleteFiles();
 
@@ -129,6 +131,8 @@ return new class () implements ServiceProviderInterface {
                 private function removeObsoleteFiles(): void
                 {
                     $files = [
+                        JPATH_SITE . '/components/com_jsprocket/layouts/features/tmpl/overlap.php',
+                        JPATH_SITE . '/components/com_jsprocket/layouts/features/tmpl/overlap.svg',
                         JPATH_SITE . '/components/com_jsprocket/src/Provider/ArticlesProvider.php',
                         JPATH_ADMINISTRATOR . '/components/com_jsprocket/forms/providers/articles.xml',
                     ];

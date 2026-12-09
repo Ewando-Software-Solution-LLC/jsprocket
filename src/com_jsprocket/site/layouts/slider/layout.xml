@@ -1,0 +1,128 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<layout>
+  <title>COM_JSPROCKET_LAYOUT_SLIDER</title>
+  <description>COM_JSPROCKET_LAYOUT_SLIDER_DESC</description>
+  <themes>
+    <theme name="classic">COM_JSPROCKET_SLIDER_THEME_CLASSIC</theme>
+    <theme name="overlay_dark">COM_JSPROCKET_SLIDER_THEME_OVERLAY_DARK</theme>
+    <theme name="overlay_light">COM_JSPROCKET_SLIDER_THEME_OVERLAY_LIGHT</theme>
+    <theme name="editorial">COM_JSPROCKET_SLIDER_THEME_EDITORIAL</theme>
+  </themes>
+  <assets>
+    <style>com_jsprocket.slider</style>
+    <style>com_jsprocket.modal</style>
+    <script>com_jsprocket.slider</script>
+    <script>com_jsprocket.modal</script>
+  </assets>
+  <params>
+    <field name="slider_columns" type="list" label="COM_JSPROCKET_MOSAIC_COLUMNS_LABEL" default="3" validate="options">
+      <option value="1">1</option>
+      <option value="2">2</option>
+      <option value="3">3</option>
+      <option value="4">4</option>
+    </field>
+    <field name="slider_ratio" type="list" label="COM_JSPROCKET_MOSAIC_RATIO_LABEL" default="4/3" validate="options">
+      <option value="4/3">4/3</option>
+      <option value="3/2">3/2</option>
+      <option value="16/9">16/9</option>
+      <option value="1/1">1/1</option>
+    </field>
+    <field name="slider_filter" type="radio" label="COM_JSPROCKET_MOSAIC_FILTER_LABEL" default="1" filter="integer" layout="joomla.form.field.radio.switcher">
+      <option value="0">JNO</option>
+      <option value="1">JYES</option>
+    </field>
+    <field name="slider_filter_animation" type="radio" label="COM_JSPROCKET_SLIDER_FILTER_ANIMATION" default="1" filter="integer" layout="joomla.form.field.radio.switcher" showon="slider_filter:1">
+      <option value="0">JNO</option>
+      <option value="1">JYES</option>
+    </field>
+    <field name="slider_filter_speed" type="list" label="COM_JSPROCKET_SLIDER_FILTER_SPEED" default="normal" validate="options" showon="slider_filter:1[AND]slider_filter_animation:1">
+      <option value="fast">COM_JSPROCKET_SPEED_FAST</option>
+      <option value="normal">COM_JSPROCKET_SPEED_NORMAL</option>
+      <option value="slow">COM_JSPROCKET_SPEED_SLOW</option>
+    </field>
+    <field name="slider_center" type="radio" label="COM_JSPROCKET_SLIDER_CENTER" default="0" filter="integer" layout="joomla.form.field.radio.switcher">
+      <option value="0">JNO</option>
+      <option value="1">JYES</option>
+    </field>
+    <field name="slider_sets" type="radio" label="COM_JSPROCKET_SLIDER_SETS" default="0" filter="integer" layout="joomla.form.field.radio.switcher">
+      <option value="0">JNO</option>
+      <option value="1">JYES</option>
+    </field>
+    <field name="slider_loop" type="radio" label="COM_JSPROCKET_SLIDER_LOOP" default="0" filter="integer" layout="joomla.form.field.radio.switcher">
+      <option value="0">JNO</option>
+      <option value="1">JYES</option>
+    </field>
+    <field name="slider_arrows" type="radio" label="COM_JSPROCKET_ARROWS_LABEL" default="1" filter="integer" layout="joomla.form.field.radio.switcher">
+      <option value="0">JNO</option>
+      <option value="1">JYES</option>
+    </field>
+    <field name="slider_dots" type="radio" label="COM_JSPROCKET_INDICATORS_LABEL" default="1" filter="integer" layout="joomla.form.field.radio.switcher">
+      <option value="0">JNO</option>
+      <option value="1">JYES</option>
+    </field>
+    <field name="slider_autoplay" type="radio" label="COM_JSPROCKET_AUTOPLAY_LABEL" default="0" filter="integer" layout="joomla.form.field.radio.switcher">
+      <option value="0">JNO</option>
+      <option value="1">JYES</option>
+    </field>
+    <field name="slider_meta" type="radio" label="COM_JSPROCKET_SLIDER_META" default="1" filter="integer" layout="joomla.form.field.radio.switcher">
+      <option value="0">JNO</option>
+      <option value="1">JYES</option>
+    </field>
+    <field name="slider_text" type="radio" label="COM_JSPROCKET_SHOW_TEXT_LABEL" default="1" filter="integer" layout="joomla.form.field.radio.switcher">
+      <option value="0">JNO</option>
+      <option value="1">JYES</option>
+    </field>
+    <field name="slider_interval" type="number" label="COM_JSPROCKET_INTERVAL_LABEL" default="6" min="3" max="60" filter="integer" showon="slider_autoplay:1" />
+    <field name="slider_click" type="list" label="COM_JSPROCKET_SLIDER_CLICK" default="link" validate="options">
+      <option value="link">COM_JSPROCKET_OPEN_PAGE</option>
+      <option value="modal">COM_JSPROCKET_SLIDER_POPUP</option>
+      <option value="none">JNONE</option>
+    </field>
+    <field name="slider_modal_style" type="list" label="COM_JSPROCKET_PORTFOLIO_MODAL_STYLE_LABEL" default="split" validate="options" showon="slider_click:modal">
+      <option value="split">COM_JSPROCKET_MODAL_SPLIT</option>
+      <option value="centered">COM_JSPROCKET_MODAL_CENTERED</option>
+      <option value="full">COM_JSPROCKET_MODAL_FULL</option>
+    </field>
+    <field name="slider_heading" type="list" label="COM_JSPROCKET_HEADING_TAG_LABEL" default="h3" validate="options">
+      <option value="h2">h2</option>
+      <option value="h3">h3</option>
+      <option value="h4">h4</option>
+    </field>
+    <field name="slider_image_hover" type="list" label="COM_JSPROCKET_SLIDER_IMAGE_HOVER" default="none" validate="options">
+      <option value="none">JNONE</option>
+      <option value="zoom">COM_JSPROCKET_SLIDER_HOVER_ZOOM</option>
+      <option value="dim">COM_JSPROCKET_SLIDER_HOVER_DIM</option>
+      <option value="zoom_dim">COM_JSPROCKET_SLIDER_HOVER_ZOOM_DIM</option>
+    </field>
+    <field name="slider_zoom" type="number" label="COM_JSPROCKET_SLIDER_ZOOM" default="108" min="100" max="140" step="1" filter="integer" showon="slider_image_hover:zoom,zoom_dim" />
+    <field name="slider_brightness" type="number" label="COM_JSPROCKET_SLIDER_BRIGHTNESS" default="70" min="30" max="100" step="5" filter="integer" showon="slider_image_hover:dim,zoom_dim" />
+    <field name="slider_lift" type="radio" label="COM_JSPROCKET_SLIDER_LIFT" default="0" filter="integer" layout="joomla.form.field.radio.switcher" validate="options">
+      <option value="0">JNO</option>
+      <option value="1">JYES</option>
+    </field>
+    <field name="slider_overlay_trigger" type="list" label="COM_JSPROCKET_SLIDER_OVERLAY_TRIGGER" default="always" description="COM_JSPROCKET_SLIDER_OVERLAY_TRIGGER_DESC" validate="options">
+      <option value="always">COM_JSPROCKET_SLIDER_OVERLAY_ALWAYS</option>
+      <option value="appear">COM_JSPROCKET_SLIDER_OVERLAY_APPEAR</option>
+      <option value="hover">COM_JSPROCKET_SLIDER_OVERLAY_HOVER</option>
+    </field>
+    <field name="slider_overlay_effect" type="list" label="COM_JSPROCKET_SLIDER_OVERLAY_EFFECT" default="up" showon="slider_overlay_trigger:appear,hover" validate="options">
+      <option value="fade">COM_JSPROCKET_SLIDER_EFFECT_FADE</option>
+      <option value="up">COM_JSPROCKET_SLIDER_EFFECT_UP</option>
+      <option value="down">COM_JSPROCKET_SLIDER_EFFECT_DOWN</option>
+      <option value="left">COM_JSPROCKET_SLIDER_EFFECT_LEFT</option>
+      <option value="right">COM_JSPROCKET_SLIDER_EFFECT_RIGHT</option>
+    </field>
+    <field name="slider_overlay_position" type="list" label="COM_JSPROCKET_SLIDER_OVERLAY_POSITION" default="bottom" validate="options">
+      <option value="bottom">COM_JSPROCKET_SLIDER_POSITION_BOTTOM</option>
+      <option value="center">COM_JSPROCKET_SLIDER_POSITION_CENTER</option>
+      <option value="cover">COM_JSPROCKET_SLIDER_POSITION_COVER</option>
+    </field>
+    <field name="slider_overlay_align" type="list" label="COM_JSPROCKET_SLIDER_OVERLAY_ALIGN" default="left" validate="options">
+      <option value="left">COM_JSPROCKET_SLIDER_ALIGN_LEFT</option>
+      <option value="center">COM_JSPROCKET_SLIDER_ALIGN_CENTER</option>
+    </field>
+    <field name="slider_overlay_opacity" type="number" label="COM_JSPROCKET_SLIDER_OVERLAY_OPACITY" default="100" min="0" max="100" step="5" filter="integer" description="COM_JSPROCKET_SLIDER_OVERLAY_OPACITY_DESC" />
+    <field name="slider_overlay_duration" type="number" label="COM_JSPROCKET_SLIDER_OVERLAY_DURATION" default="450" min="150" max="1500" step="50" filter="integer" showon="slider_overlay_trigger:appear,hover" />
+    <field name="slider_overlay_delay" type="number" label="COM_JSPROCKET_SLIDER_OVERLAY_DELAY" default="100" min="0" max="1000" step="50" filter="integer" showon="slider_overlay_trigger:appear" />
+  </params>
+</layout>

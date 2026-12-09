@@ -34,7 +34,8 @@ $showTags = (bool) $params->get('mosaic_show_tags', 1);
 require $layoutPath . '/tmpl/_open.php';
 ?>
     <?php foreach ($items as $i => $item) :
-        $linkText = H::linkText($item);
+        $hasLink = $item->link !== '' && !in_array(trim($item->link), ['#', '/#'], true);
+        $linkText = $hasLink ? H::linkText($item) : '';
         $size     = H::option($item->get('mosaic_size', ''), ['', 'wide', 'tall', 'big'], '');
         ?>
         <article class="jps-mosaic-item jps-item<?php echo $size !== '' ? ' jps-size-' . $size : ''; ?>"
@@ -52,7 +53,7 @@ require $layoutPath . '/tmpl/_open.php';
                 <div class="card-body">
                     <?php if ($item->title !== '') : ?>
                         <h3 class="card-title h5">
-                            <?php if ($item->link !== '') : ?>
+                            <?php if ($hasLink) : ?>
                                 <a class="stretched-link" <?php echo H::linkAttributes($item); ?>><?php echo H::e($item->title); ?></a>
                             <?php else : ?>
                                 <?php echo H::e($item->title); ?>

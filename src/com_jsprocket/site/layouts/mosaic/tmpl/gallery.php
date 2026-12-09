@@ -11,6 +11,7 @@
 
 \defined('_JEXEC') or die;
 
+use Joomla\CMS\Uri\Uri;
 use JoomlaPlates\Component\JSprocket\Site\Helper\ItemHelper as H;
 
 /**
@@ -31,6 +32,8 @@ $galleryTheme = true;
 require $layoutPath . '/tmpl/_open.php';
 ?>
     <?php foreach ($items as $i => $item) :
+        $image = $item->image;
+        if ($image !== '' && !preg_match('~^(?:[a-z][a-z0-9+.-]*:|/)~i', $image)) $image = rtrim(Uri::root(true), '/') . '/' . ltrim($image, './');
         $size = H::option($item->get('mosaic_size', ''), ['', 'wide', 'tall', 'big'], '');
         ?>
         <figure class="jps-mosaic-item jps-item jps-tile<?php echo $size !== '' ? ' jps-size-' . $size : ''; ?>"
@@ -45,7 +48,9 @@ require $layoutPath . '/tmpl/_open.php';
                 <div class="jps-tile-placeholder" aria-hidden="true"></div>
             <?php endif; ?>
             <figcaption class="jps-tile-caption">
-                <?php if ($item->link !== '') : ?>
+                <?php if ($lightbox && $image !== '') : ?>
+                    <a class="jps-tile-title stretched-link" href="<?php echo H::e($image); ?>" data-jps-lightbox-item aria-haspopup="dialog" data-caption="<?php echo H::e($item->title); ?>" data-description="<?php echo H::e($item->subtitle); ?>" data-alt="<?php echo H::e($item->imageAlt); ?>"><?php echo H::e($item->title); ?></a>
+                <?php elseif ($item->link !== '' && !in_array(trim($item->link), ['#', '/#'], true)) : ?>
                     <a class="jps-tile-title stretched-link" <?php echo H::linkAttributes($item); ?>><?php echo H::e($item->title); ?></a>
                 <?php else : ?>
                     <span class="jps-tile-title"><?php echo H::e($item->title); ?></span>

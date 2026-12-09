@@ -5,9 +5,9 @@
  * @copyright   (C) 2026 Ewando LLC
  * @license     GNU General Public License version 2 or later
  *
- * Layout "features", theme "overlap": large image with an overlapping text card, as a slideshow
+ * Layout "offsetcards": large image with an overlapping text card, as a slideshow
  * (Bootstrap 5 Carousel, fading). Text position left/centre = card on the left, right = card on the right.
- * Override: templates/<template>/html/layouts/com_jsprocket/features/overlap.php
+ * Override: templates/<template>/html/layouts/com_jsprocket/offsetcards/light.php
  */
 
 \defined('_JEXEC') or die;
@@ -30,18 +30,18 @@ if ($items === []) {
 
 $count    = count($items);
 $carousel = $id . '-carousel';
-$autoplay = $count > 1 && (bool) $params->get('features_autoplay', 1);
-$interval = max(2, (int) $params->get('features_interval', 6)) * 1000;
-$side     = $params->get('features_caption') === 'end' ? 'right' : 'left';
-$heading  = H::option($params->get('features_heading'), ['h2', 'h3', 'h4', 'div'], 'h2');
-$classes  = ['carousel', 'slide', 'carousel-fade', 'jps-overlap', 'jps-overlap-' . $side];
-$classes[] = $params->get('features_kenburns', 1) ? 'jps-kenburns' : '';
-$classes[] = 'jps-speed-' . H::option($params->get('features_speed'), ['slow', 'normal', 'fast'], 'normal');
+$autoplay = $count > 1 && (bool) $params->get('offsetcards_autoplay', 0);
+$interval = max(2, (int) $params->get('offsetcards_interval', 6)) * 1000;
+$side     = $params->get('offsetcards_caption') === 'end' ? 'right' : 'left';
+$heading  = H::option($params->get('offsetcards_heading'), ['h2', 'h3', 'h4', 'div'], 'h2');
+$classes  = ['jps-offsetcards', 'jps-offsetcards-' . H::option($theme ?? 'light', ['light','dark','outline','editorial'], 'light'), 'carousel', 'slide', 'carousel-fade', 'jps-overlap', 'jps-overlap-' . $side];
+$classes[] = $params->get('offsetcards_kenburns', 0) ? 'jps-kenburns' : '';
+$classes[] = 'jps-speed-' . H::option($params->get('offsetcards_speed'), ['slow', 'normal', 'fast'], 'normal');
 ?>
 <div id="<?php echo $carousel; ?>" class="<?php echo implode(' ', array_filter($classes)); ?>"
      data-bs-ride="<?php echo $autoplay ? 'carousel' : 'false'; ?>"
      data-bs-interval="<?php echo $autoplay ? $interval : 'false'; ?>"
-     data-bs-pause="<?php echo $params->get('features_pause_hover', 1) ? 'hover' : 'false'; ?>"
+     data-bs-pause="<?php echo $params->get('offsetcards_pause_hover', 1) ? 'hover' : 'false'; ?>"
      data-bs-touch="true"
      data-jps-carousel
      aria-roledescription="carousel"
@@ -71,7 +71,7 @@ $classes[] = 'jps-speed-' . H::option($params->get('features_speed'), ['slow', '
                         <?php if ($item->text !== '') : ?>
                             <div class="jps-overlap-text"><?php echo $item->text; ?></div>
                         <?php endif; ?>
-                        <?php if ($linkText !== '') : ?>
+                        <?php if ($linkText !== '' && !in_array(trim($item->link), ['', '#', '/#'], true)) : ?>
                             <p class="jps-overlap-link">
                                 <a class="btn btn-primary" <?php echo H::linkAttributes($item); ?>><?php echo H::e($linkText); ?></a>
                             </p>
@@ -82,15 +82,15 @@ $classes[] = 'jps-speed-' . H::option($params->get('features_speed'), ['slow', '
         <?php endforeach; ?>
     </div>
 
-    <?php if ($count > 1 && ($params->get('features_arrows', 1) || $params->get('features_indicators', 1) || $autoplay)) : ?>
+    <?php if ($count > 1 && ($params->get('offsetcards_arrows', 1) || $params->get('offsetcards_indicators', 1) || $autoplay)) : ?>
         <div class="jps-overlap-nav">
-            <?php if ($params->get('features_arrows', 1)) : ?>
+            <?php if ($params->get('offsetcards_arrows', 1)) : ?>
                 <button class="jps-overlap-arrow" type="button" data-bs-target="#<?php echo $carousel; ?>" data-bs-slide="prev">
                     <span class="jps-overlap-glyph jps-overlap-prev" aria-hidden="true"></span>
                     <span class="visually-hidden"><?php echo Text::_('COM_JSPROCKET_PREVIOUS'); ?></span>
                 </button>
             <?php endif; ?>
-            <?php if ($params->get('features_indicators', 1)) : ?>
+            <?php if ($params->get('offsetcards_indicators', 1)) : ?>
                 <div class="carousel-indicators jps-overlap-dots">
                     <?php foreach ($items as $i => $item) : ?>
                         <button type="button" data-bs-target="#<?php echo $carousel; ?>" data-bs-slide-to="<?php echo $i; ?>"
@@ -99,7 +99,7 @@ $classes[] = 'jps-speed-' . H::option($params->get('features_speed'), ['slow', '
                     <?php endforeach; ?>
                 </div>
             <?php endif; ?>
-            <?php if ($params->get('features_arrows', 1)) : ?>
+            <?php if ($params->get('offsetcards_arrows', 1)) : ?>
                 <button class="jps-overlap-arrow" type="button" data-bs-target="#<?php echo $carousel; ?>" data-bs-slide="next">
                     <span class="jps-overlap-glyph jps-overlap-next" aria-hidden="true"></span>
                     <span class="visually-hidden"><?php echo Text::_('COM_JSPROCKET_NEXT'); ?></span>

@@ -20,6 +20,9 @@ namespace JoomlaPlates\Component\JSprocket\Site\Dto;
  */
 final class Item
 {
+    /** Prepared body before card-only HTML stripping and truncation; used by content modals. */
+    public ?string $fullText = null;
+
     /**
      * @param array<int, array{key: string, title: string}> $tags      Joomla tags + own keywords, key = URL-safe slug
      * @param array<string, mixed>                          $extra     Layout-specific fields (price, icon …)

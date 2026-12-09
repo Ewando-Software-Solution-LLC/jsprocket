@@ -218,6 +218,9 @@ final class WidgetRenderer
                 $item->text = HTMLHelper::_('content.prepare', $item->text, '', 'com_jsprocket.widget');
             }
 
+            // Cards may be shortened; own-entry modals retain the full prepared body.
+            $item->fullText = $item->text;
+
             if ($strip) {
                 // Block ends and <br> become spaces, so "<p>One.</p><p>Two.</p>" does not turn into "One.Two."
                 $text       = (string) preg_replace('#<br\s*/?>|</(p|div|li|h[1-6]|blockquote|tr|td|th|dd|dt|figcaption)>#i', '$0 ', $item->text);
