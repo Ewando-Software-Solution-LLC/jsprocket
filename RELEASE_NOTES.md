@@ -2,7 +2,7 @@ First release of JSprocket in the Ewando Software Solution LLC repository.
 
 ### Included in the Free package
 
-- 21 content layouts for Joomla 5 and 6.
+- 23 content layouts for Joomla 5 and 6.
 - Own entries and image folders as content sources.
 - Current designs and colour controls for Lists, Tabs, Tables, Quotes, Counter, Events, Portfolio and Strips.
 - Component, module and content shortcode plugin in a single installation package.

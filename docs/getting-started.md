@@ -1,7 +1,7 @@
 
 # Getting started
 
-<p class="lead">JSprocket shows your content as sliders, tabs, accordions, galleries, tickers, pricing tables, timelines and more – 21 layouts in one extension for Joomla 5 and 6. You build a <strong>widget</strong> once and show it in a module position or anywhere in an article.</p>
+<p class="lead">JSprocket shows your content as sliders, tabs, accordions, galleries, tickers, pricing tables, timelines and more – 23 layouts in one extension for Joomla 5 and 6. You build a <strong>widget</strong> once and show it in a module position or anywhere in an article.</p>
 
 <a id="parts"></a>
 
@@ -20,7 +20,7 @@
 
 ## JSprocket and JSprocket Pro
 
-<p><strong>JSprocket</strong> is free: all 21 layouts with every option, own entries and image folders – nothing is locked. <strong>JSprocket Pro</strong> is an add-on package that adds content sources: Joomla articles (with custom fields), Joomla categories, Joomla contacts, tagged content and RSS / JSON feeds. See <a href="sources.md">Content sources</a>.</p>
+<p><strong>JSprocket</strong> is free: all 23 layouts with every option, own entries and image folders – nothing is locked. <strong>JSprocket Pro</strong> is an add-on package that adds content sources: Joomla articles (with custom fields), Joomla categories, Joomla contacts, tagged content and RSS / JSON feeds. See <a href="sources.md">Content sources</a>.</p>
 
 <a id="requirements"></a>
 

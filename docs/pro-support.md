@@ -1,7 +1,7 @@
 
 # Pro downloads, updates & support
 
-<p class="lead">JSprocket Pro is an add-on for the free extension. It adds Joomla articles with custom fields, categories, contacts, tagged content and feeds as content sources. It does not unlock extra layouts: all 21 layouts and their design options belong to the free extension.</p>
+<p class="lead">JSprocket Pro is an add-on for the free extension. It adds Joomla articles with custom fields, categories, contacts, tagged content and feeds as content sources. It does not unlock extra layouts: all 23 layouts and their design options belong to the free extension.</p>
 
 <a id="purchase"></a>
 

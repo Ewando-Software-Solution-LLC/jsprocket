@@ -13,4 +13,4 @@
 
 ## Layouts
 
-<p>All 21 layouts with designs, options and examples: <a href="layouts/index.md">Layouts</a>.</p>
+<p>All 23 layouts with designs, options and examples: <a href="layouts/index.md">Layouts</a>.</p>

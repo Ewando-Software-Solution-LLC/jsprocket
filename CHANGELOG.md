@@ -4,7 +4,7 @@
 
 ### Added
 
-- 21 content layouts for Joomla 5 and 6, with own entries and image folders as free content sources.
+- 23 content layouts for Joomla 5 and 6, with own entries and image folders as free content sources.
 - Current layout designs and colour controls for Lists, Tabs, Tables, Quotes, Counter, Events, Portfolio and Strips.
 - Updated user documentation with all layout references and installation instructions.
 
