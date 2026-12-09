@@ -44,6 +44,7 @@
   .jps-tables:not(.jps-tables-hover-none) .jps-plan.is-highlight:is(:hover, :focus-within) { transform: scale(1.03) translateY(-10px); }
 }
 
+
 @media (prefers-reduced-motion: reduce) {
   .jps-tables .jps-plan { transition: none; }
   .jps-tables .jps-plan:is(:hover, :focus-within) { transform: none; }

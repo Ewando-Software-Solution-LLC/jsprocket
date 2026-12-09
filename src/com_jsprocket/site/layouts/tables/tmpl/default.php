@@ -31,7 +31,7 @@ $columns   = max($mode === 'slider' ? 1 : 2, min(5, (int) $params->get('tables_c
 $align     = H::option($params->get('tables_align'), ['center', 'start'], 'center');
 $showImage = (bool) $params->get('tables_show_image', 0);
 $tableTheme = H::option($theme ?? '', ['default', 'minimal', 'header', 'outline', 'gradient'], 'default');
-$highlightStyle = H::option($params->get('tables_highlight'), ['auto', 'outline', 'tinted', 'filled'], 'auto');
+$highlightStyle = H::option($params->get('tables_highlight'), ['auto', 'outline', 'tinted', 'filled', 'none'], 'auto');
 $density = H::option($params->get('tables_density'), ['normal', 'compact', 'spacious'], 'normal');
 $priceSize = H::option($params->get('tables_price_size'), ['normal', 'small', 'large'], 'normal');
 $icons = H::option($params->get('tables_icons'), ['circles', 'plain', 'none'], 'circles');
@@ -61,7 +61,7 @@ $viewportId = $displayData['id'] . '-viewport';
 <?php endif; ?>
 <div class="jps-tables<?php echo $isSlider ? ' jps-tables-track' : ''; ?> jps-cols-<?php echo $columns; ?> jps-align-<?php echo $align; ?><?php echo $appearance; ?>">
     <?php foreach ($items as $i => $item) :
-        $highlight = (bool) $item->get('highlight', 0);
+        $highlight = (bool) $item->get('highlight', 0) && $highlightStyle !== 'none';
         $badge     = trim((string) $item->get('badge', ''));
         $price     = trim((string) $item->get('price', ''));
         $suffix    = trim((string) $item->get('price_suffix', ''));

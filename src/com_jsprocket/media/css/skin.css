@@ -449,7 +449,7 @@
 .jsprocket.jps-layout-tables .jps-tables.jps-tables-design-minimal .jps-plan {
   --jps-plan-bg: var(--jps-user-surface, var(--jps-canvas));
   border-color: transparent;
-  border-radius: 0;
+  border-radius: calc(var(--jps-radius) * 2);
   box-shadow: none;
 }
 .jsprocket.jps-layout-tables .jps-tables.jps-tables-design-minimal .jps-plan.is-highlight { border-block-start: 1px solid var(--jps-accent); }

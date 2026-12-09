@@ -42,6 +42,7 @@
             <option value="outline">COM_JSPROCKET_TABLES_HIGHLIGHT_OUTLINE</option>
             <option value="tinted">COM_JSPROCKET_TABLES_HIGHLIGHT_TINTED</option>
             <option value="filled">COM_JSPROCKET_TABLES_HIGHLIGHT_FILLED</option>
+            <option value="none">COM_JSPROCKET_TABLES_HIGHLIGHT_NONE</option>
         </field>
         <field name="tables_density" type="list" label="COM_JSPROCKET_TABS_DENSITY_LABEL" default="normal" validate="options">
             <option value="normal">COM_JSPROCKET_TABS_DENSITY_NORMAL</option>
