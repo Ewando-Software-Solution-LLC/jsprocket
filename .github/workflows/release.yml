@@ -51,7 +51,21 @@ jobs:
               assert sorted(f.text for f in manifest.find('files')) == ['com_jsprocket.zip', 'mod_jsprocket.zip', 'plg_content_jsprocket.zip']
               assert not any('_pro' in name or 'plg_jsprocket_' in name for name in archive.namelist())
           PY
-      - name: Publish release and both ZIP filenames
+      - name: Generate the Joomla update XML
+        shell: bash
+        run: |
+          set -euo pipefail
+          version="${RELEASE_TAG#v}"
+          python3 tools/update-xml.py dist/pkg_jsprocket.zip dist/updates/pkg_jsprocket.xml --repo "$GITHUB_REPOSITORY"
+          python3 - "$version" <<'PY'
+          import sys
+          import xml.etree.ElementTree as ET
+          update = ET.parse('dist/updates/pkg_jsprocket.xml').getroot().find('update')
+          assert update.findtext('element') == 'pkg_jsprocket'
+          assert update.findtext('version') == sys.argv[1]
+          assert len(update.findtext('sha512') or '') == 128
+          PY
+      - name: Publish release, both ZIP filenames and the update XML
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
@@ -61,4 +75,5 @@ jobs:
           version="${RELEASE_TAG#v}"
           gh release create "$RELEASE_TAG" \
             "dist/backup/pkg_jsprocket-$version.zip" "dist/pkg_jsprocket.zip" \
+            "dist/updates/pkg_jsprocket.xml" \
             --verify-tag --latest --title "JSprocket $version" --notes-file RELEASE_NOTES.md

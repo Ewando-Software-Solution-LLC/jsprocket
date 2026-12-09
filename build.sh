@@ -13,7 +13,7 @@ DIST="$ROOT/dist"
 FREE=(com_jsprocket mod_jsprocket plg_content_jsprocket)
 # Pro downloads use Membership Pro; import a built Pro ZIP with <Jsprocket-Seite>/tools/pro-release.php.
 # Free release metadata is public; Pro ZIPs are protected by Membership Pro.
-UPDATES_FREE="https://jsprocket.com/updates/pkg_jsprocket.xml"
+UPDATES_FREE="https://github.com/Ewando-Software-Solution-LLC/jsprocket/releases/latest/download/pkg_jsprocket.xml"
 
 mkdir -p "$DIST"
 BUILD_TEMP=""
