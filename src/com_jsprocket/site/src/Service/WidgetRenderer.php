@@ -87,7 +87,7 @@ final class WidgetRenderer
                 return '';
             }
 
-            // New design choice (Bootstrap, Light, Dark, Custom); '' = fixed navigation without a design
+            // New design choice (Light, Dark, Custom); '' = fixed navigation without a design
             $look = LookHelper::supports($layout->name) ? LookHelper::prepare($params, ComponentHelper::getParams('com_jsprocket'), $layout->name) : '';
 
             $this->loadAssets($layout);
@@ -118,32 +118,6 @@ final class WidgetRenderer
                 return '';
             }
 
-            $skin = ['classes' => []];
-            // New tab themes always use shared colour tokens; the existing default stays opt-in.
-            if ($layout->name === 'tabs' && $skin['classes'] === []
-                && ($theme !== 'default' || in_array($params->get('tabs_panel'), ['none', 'card', 'tinted'], true))) {
-                $skin['classes'][] = 'jps-styled';
-            }
-            if ($layout->name === 'tables' && $skin['classes'] === []
-                && ($theme !== 'default' || in_array($params->get('tables_highlight'), ['outline', 'tinted', 'filled'], true))) {
-                $skin['classes'][] = 'jps-styled';
-            }
-            if ($layout->name === 'quotes' && !in_array($theme, ['carousel', 'grid'], true) && $skin['classes'] === []) {
-                $skin['classes'][] = 'jps-styled';
-            }
-            if ($layout->name === 'counter' && !in_array($theme, ['default', 'cards'], true) && $skin['classes'] === []) {
-                $skin['classes'][] = 'jps-styled';
-            }
-            if ($layout->name === 'events' && !in_array($theme, ['list', 'cards', 'calendar'], true) && $skin['classes'] === []) {
-                $skin['classes'][] = 'jps-styled';
-            }
-            if ($layout->name === 'portfolio' && $theme === 'stripes' && $skin['classes'] === []
-                && in_array($params->get('stripes_design'), ['accent', 'outline', 'gradient', 'editorial'], true)) {
-                $skin['classes'][] = 'jps-styled';
-            }
-            if ($layout->name === 'strips' && !in_array($theme, ['default', 'cards'], true) && $skin['classes'] === []) {
-                $skin['classes'][] = 'jps-styled';
-            }
             $lookStyle = $look !== '' ? LookHelper::wrapper($look, $layout->name, $params) : ['classes' => [], 'vars' => ''];
             $styleVars = $lookStyle['vars'];
 
@@ -152,7 +126,6 @@ final class WidgetRenderer
                 'jps-layout-' . $layout->name,
                 'jps-theme-' . $theme,
                 $params->get('show_title', 1) ? '' : 'jps-no-titles',
-                ...$skin['classes'],
                 ...$lookStyle['classes'],
                 trim((string) $params->get('css_class', '')),
                 trim((string) ($options['class'] ?? '')),
@@ -211,7 +184,8 @@ final class WidgetRenderer
         }
 
         foreach ($items as $item) {
-            if ($prepare && $item->text !== '') {
+            // Content plugins run on the site's own texts only: a foreign feed must never trigger {loadmodule} and the like
+            if ($prepare && $item->text !== '' && $item->source !== 'feed') {
                 $item->text = HTMLHelper::_('content.prepare', $item->text, '', 'com_jsprocket.widget');
             }
 
@@ -234,6 +208,7 @@ final class WidgetRenderer
 
             if (!$params->get('show_link', 1)) {
                 $item->linkText = '';
+                $item->hideLink = true;
             }
         }
 

@@ -33,7 +33,7 @@ $slides     = array_chunk($items, $perView);
 $count      = count($slides);
 $carousel   = $id . '-carousel';
 $autoplay   = $count > 1 && (bool) $params->get('quotes_autoplay', 1);
-$interval   = max(2, (int) $params->get('quotes_interval', 7)) * 1000;
+$interval   = max(1, (int) $params->get('quotes_interval', 6)) * 1000;
 $showRating = (bool) $params->get('quotes_show_rating', 1);
 require $layoutPath . '/tmpl/_appearance.php';
 ?>

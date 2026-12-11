@@ -30,13 +30,13 @@ $mode      = H::option($params->get('tables_mode'), ['grid', 'slider'], 'grid');
 $columns   = max($mode === 'slider' ? 1 : 2, min(5, (int) $params->get('tables_columns', 3)));
 $align     = H::option($params->get('tables_align'), ['center', 'start'], 'center');
 $showImage = (bool) $params->get('tables_show_image', 0);
-$tableTheme = H::option($theme ?? '', ['default', 'minimal', 'header', 'outline', 'gradient'], 'default');
-$highlightStyle = H::option($params->get('tables_highlight'), ['auto', 'tinted', 'filled', 'none'], 'auto');
+// A highlighted plan: frame and larger card; the buttons of the other plans step back
+$hasHighlight = array_filter($items, static fn ($item): bool => (bool) $item->get('highlight', 0)) !== [];
 $density = H::option($params->get('tables_density'), ['normal', 'compact', 'spacious'], 'normal');
 $priceSize = H::option($params->get('tables_price_size'), ['normal', 'small', 'large'], 'normal');
 $icons = H::option($params->get('tables_icons'), ['circles', 'plain', 'none'], 'circles');
 $hover = H::option($params->get('tables_hover'), ['lift', 'none'], 'lift');
-$appearance = ' jps-tables-design-' . $tableTheme . ' jps-tables-highlight-' . $highlightStyle
+$appearance = ($hasHighlight ? ' jps-tables-has-highlight' : '')
     . ' jps-tables-density-' . $density . ' jps-tables-price-' . $priceSize . ' jps-tables-icons-' . $icons
     . ' jps-tables-hover-' . $hover;
 
@@ -46,8 +46,9 @@ $loop     = (int) $params->get('tables_slider_loop', 0) ? 1 : 0;
 $arrows   = (bool) $params->get('tables_slider_arrows', 1);
 $dots     = (bool) $params->get('tables_slider_dots', 1);
 $autoplay = (bool) $params->get('tables_slider_autoplay', 0);
-$interval = max(3, min(60, (int) $params->get('tables_slider_interval', 6))) * 1000;
+$interval = max(1, (int) $params->get('tables_slider_interval', 6)) * 1000;
 $viewportId = $displayData['id'] . '-viewport';
+[$heading, $headingClass] = H::heading($params, 'h3');
 ?>
 <?php if ($isSlider) : ?>
 <div class="jps-tables-slider<?php echo $appearance; ?>"
@@ -61,7 +62,7 @@ $viewportId = $displayData['id'] . '-viewport';
 <?php endif; ?>
 <div class="jps-tables<?php echo $isSlider ? ' jps-tables-track' : ''; ?> jps-cols-<?php echo $columns; ?> jps-align-<?php echo $align; ?><?php echo $appearance; ?>">
     <?php foreach ($items as $i => $item) :
-        $highlight = (bool) $item->get('highlight', 0) && $highlightStyle !== 'none';
+        $highlight = (bool) $item->get('highlight', 0);
         $badge     = trim((string) $item->get('badge', ''));
         $price     = trim((string) $item->get('price', ''));
         $suffix    = trim((string) $item->get('price_suffix', ''));
@@ -79,7 +80,7 @@ $viewportId = $displayData['id'] . '-viewport';
             <?php endif; ?>
 
             <header class="jps-plan-header">
-                <h3 class="jps-plan-title" id="<?php echo $titleId; ?>"><?php echo H::e($item->title); ?></h3>
+                <<?php echo $heading; ?> class="jps-plan-title<?php echo $headingClass; ?>" id="<?php echo $titleId; ?>"><?php echo H::e($item->title); ?></<?php echo $heading; ?>>
                 <?php if ($item->subtitle !== '') : ?>
                     <p class="jps-subtitle"><?php echo H::e($item->subtitle); ?></p>
                 <?php endif; ?>

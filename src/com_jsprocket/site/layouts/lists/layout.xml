@@ -9,6 +9,11 @@
     <title>COM_JSPROCKET_LAYOUT_LISTS</title>
     <description>COM_JSPROCKET_LAYOUT_LISTS_DESC</description>
 
+    <!-- Fields of the general forms this layout does not use: not shown in the backend, saved values are kept -->
+    <unused>
+        <item>tags,tag_ids,date_start,date_end</item>
+    </unused>
+
     <themes>
         <theme name="accordion">COM_JSPROCKET_THEME_ACCORDION</theme>
         <theme name="cards">COM_JSPROCKET_LISTS_THEME_CARDS</theme>
@@ -54,19 +59,6 @@
             <option value="top">COM_JSPROCKET_POSITION_TOP</option>
             <option value="left">COM_JSPROCKET_POSITION_LEFT</option>
             <option value="right">COM_JSPROCKET_POSITION_RIGHT</option>
-        </field>
-        <field
-            name="lists_heading"
-            type="list"
-            label="JGLOBAL_TITLE"
-            default="h3"
-            validate="options"
-            >
-            <option value="h2">h2</option>
-            <option value="h3">h3</option>
-            <option value="h4">h4</option>
-            <option value="h5">h5</option>
-            <option value="h6">h6</option>
         </field>
     </params>
 </layout>

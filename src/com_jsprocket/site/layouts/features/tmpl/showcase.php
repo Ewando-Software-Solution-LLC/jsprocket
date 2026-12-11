@@ -30,10 +30,10 @@ if ($items === []) {
 $count     = count($items);
 $carousel  = $id . '-carousel';
 $autoplay  = $count > 1 && (bool) $params->get('features_autoplay', 1);
-$interval  = max(2, (int) $params->get('features_interval', 6)) * 1000;
+$interval  = max(1, (int) $params->get('features_interval', 6)) * 1000;
 $height    = H::option($params->get('features_height'), ['auto', '400px', '600px', '50vh', '60vh', '80vh', '100vh'], '60vh');
 $caption   = H::option($params->get('features_caption'), ['start', 'center', 'end'], 'start');
-$heading   = H::option($params->get('features_heading'), ['h2', 'h3', 'h4', 'div'], 'h2');
+[$heading] = H::heading($params, 'h2');
 $classes   = ['carousel', 'slide', 'jps-features', 'jps-showcase'];
 $classes[] = $params->get('features_animation') === 'fade' ? 'carousel-fade' : '';
 $classes[] = $params->get('features_kenburns', 1) ? 'jps-kenburns' : '';

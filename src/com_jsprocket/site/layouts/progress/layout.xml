@@ -5,6 +5,12 @@
     <description>COM_JSPROCKET_LAYOUT_PROGRESS_DESC</description>
     <providers>custom</providers>
 
+    <!-- Fields of the general forms this layout does not use: not shown in the backend, saved values are kept -->
+    <unused>
+        <item>image,image_alt,link_url,link_text,link_target,tags,tag_ids,date_start,date_end</item>
+        <params>heading_tag,show_image,show_link</params>
+    </unused>
+
     <themes>
         <theme name="bars">COM_JSPROCKET_THEME_PROGRESS_BARS</theme>
         <theme name="rings">COM_JSPROCKET_THEME_PROGRESS_RINGS</theme>
@@ -16,6 +22,10 @@
     </assets>
 
     <params>
+        <field name="progress_card" type="radio" label="COM_JSPROCKET_PROGRESS_CARD_LABEL" description="COM_JSPROCKET_PROGRESS_CARD_DESC" layout="joomla.form.field.radio.switcher" default="1" filter="integer">
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
+        </field>
         <field name="progress_columns" type="list" label="COM_JSPROCKET_MOSAIC_COLUMNS_LABEL" description="COM_JSPROCKET_PROGRESS_COLUMNS_DESC" default="0" filter="integer">
             <option value="0">COM_JSPROCKET_COLUMNS_AUTO</option>
             <option value="1">1</option>

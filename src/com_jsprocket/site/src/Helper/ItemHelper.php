@@ -33,7 +33,7 @@ final class ItemHelper
      */
     public static function linkText(Item $item): string
     {
-        if ($item->link === '') {
+        if ($item->link === '' || $item->hideLink) {
             return '';
         }
 
@@ -113,6 +113,20 @@ final class ItemHelper
     }
 
     /**
+     * Level of the entry titles (option "Heading"): array{0: tag, 1: CSS class}. The class keeps the size of the
+     * layout's own level, so another level changes the outline of the page but not its look:
+     *   [$heading, $headingClass] = H::heading($params, 'h3');
+     *
+     * @return array{0: string, 1: string}
+     */
+    public static function heading(\Joomla\Registry\Registry $params, string $default = 'h3'): array
+    {
+        $tag = self::option($params->get('heading_tag'), ['h1', 'h2', 'h3', 'h4', 'h5', 'h6'], $default);
+
+        return [$tag, $tag !== $default ? ' ' . $default : ''];
+    }
+
+    /**
      * Custom fields of the entry as a description list – for template overrides, e.g.
      *   echo H::fields($item, ['price', 'size']);
      * Values are the HTML Joomla renders for the field; empty fields are left out.
@@ -155,5 +169,26 @@ final class ItemHelper
         $value = (string) $value;
 
         return \in_array($value, $allowed, true) ? $value : $default;
+    }
+
+    /**
+     * Form filter for link fields.
+     * Joomla's own filter "url" puts the site path in front of every relative link. That turns "#about" into a
+     * link to the home page and keeps "index.php?option=…" from becoming a search engine friendly address.
+     */
+    public static function filterLink(mixed $value): string
+    {
+        $value = \is_scalar($value) ? trim(str_replace(['<', '>', '"'], '', (string) $value)) : '';
+
+        if ($value === '' || preg_match('#^(?:javascript|vbscript|data)\s*:#i', (string) preg_replace('/[\x00-\x20]+/', '', $value))) {
+            return '';
+        }
+
+        // Anchors, addresses of this site and links with a protocol stay as they are
+        if (preg_match('~^(?:[\#/?]|index\.php|[a-z][a-z0-9+.-]*:)~i', $value)) {
+            return $value;
+        }
+
+        return \Joomla\CMS\Uri\Uri::root(true) . '/' . $value;
     }
 }

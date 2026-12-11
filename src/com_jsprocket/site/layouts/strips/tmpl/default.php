@@ -27,6 +27,8 @@ if ($items === []) {
     return;
 }
 
+[$heading, $headingClass] = H::heading($params, 'h3');
+
 require $layoutPath . '/tmpl/_open.php';
 ?>
     <?php foreach ($items as $i => $item) : ?>
@@ -40,13 +42,13 @@ require $layoutPath . '/tmpl/_open.php';
                 <?php if ($item->subtitle !== '') : ?>
                     <span class="jps-kicker"><?php echo H::e($item->subtitle); ?></span>
                 <?php endif; ?>
-                <h3 class="jps-strip-title">
+                <<?php echo $heading; ?> class="jps-strip-title<?php echo $headingClass; ?>">
                     <?php if ($item->link !== '') : ?>
                         <a class="stretched-link" <?php echo H::linkAttributes($item); ?>><?php echo H::e($item->title); ?></a>
                     <?php else : ?>
                         <?php echo H::e($item->title); ?>
                     <?php endif; ?>
-                </h3>
+                </<?php echo $heading; ?>>
                 <?php if ($showText && $item->text !== '') : ?>
                     <div class="jps-strip-text"><?php echo $item->text; ?></div>
                 <?php endif; ?>

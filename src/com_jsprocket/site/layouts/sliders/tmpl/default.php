@@ -25,6 +25,8 @@ if ($items === []) {
     return;
 }
 
+[$heading, $headingClass] = H::heading($params, 'h3');
+
 $height   = max(200, min(900, (int) $params->get('sliders_height', 420)));
 $trigger  = H::option($params->get('sliders_trigger'), ['hover', 'click'], 'hover');
 $overlay  = (bool) $params->get('sliders_overlay', 1);
@@ -43,11 +45,11 @@ $showText = (bool) $params->get('sliders_show_text', 1);
                 <div class="jps-slider-img jps-placeholder" aria-hidden="true"></div>
             <?php endif; ?>
 
-            <h3 class="jps-slider-heading">
+            <<?php echo $heading; ?> class="jps-slider-heading<?php echo $headingClass; ?>">
                 <button type="button" class="jps-slider-toggle" aria-expanded="<?php echo $i === 0 ? 'true' : 'false'; ?>" aria-controls="<?php echo $panelId; ?>">
                     <span class="jps-slider-title"><?php echo H::e($item->title); ?></span>
                 </button>
-            </h3>
+            </<?php echo $heading; ?>>
 
             <div class="jps-slider-content" id="<?php echo $panelId; ?>">
                 <?php if ($item->subtitle !== '') : ?>

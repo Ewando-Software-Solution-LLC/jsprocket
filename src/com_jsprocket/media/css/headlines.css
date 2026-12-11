@@ -173,31 +173,25 @@
 
 /* Visual themes share the same slide, fade and marquee markup and controls. */
 .jsprocket.jps-layout-headlines.jps-theme-light { --hl-bg:#fff; --hl-ink:#1d1d1f; --hl-muted:#6e6e73; --hl-border:#e5e5e7; --hl-label:#f5f5f7; --hl-label-ink:#1d1d1f; --hl-hover:#eeeeef; }
-.jsprocket.jps-layout-headlines.jps-theme-dark { --hl-bg:#1d1d1f; --hl-ink:#f5f5f7; --hl-muted:#b5b5ba; --hl-border:#333336; --hl-label:#333336; --hl-label-ink:#f5f5f7; --hl-hover:#3c3c40; }
-.jsprocket.jps-layout-headlines.jps-theme-outline { --hl-bg:transparent; --hl-ink:var(--bs-body-color,#1d1d1f); --hl-muted:var(--bs-secondary-color,#6e6e73); --hl-border:#d2d2d7; --hl-label:transparent; --hl-label-ink:var(--bs-body-color,#1d1d1f); --hl-hover:var(--bs-secondary-bg,#eeeeef); }
-.jsprocket.jps-layout-headlines.jps-theme-gradient { --hl-bg:#000; --hl-ink:#fff; --hl-muted:#b5b5ba; --hl-border:#000; --hl-label:#fff; --hl-label-ink:#000; --hl-hover:#262626; }
-.jsprocket.jps-layout-headlines:is(.jps-theme-light,.jps-theme-dark,.jps-theme-outline,.jps-theme-gradient) .jps-headlines {
+.jsprocket.jps-layout-headlines.jps-theme-light .jps-headlines {
   --jps-ticker-height:3.5rem; height:var(--jps-ticker-height); gap:.25rem; padding:.35rem; border: 0; border-radius:12px; background:var(--hl-bg); color:var(--hl-ink);
 }
-.jsprocket.jps-layout-headlines:is(.jps-theme-light,.jps-theme-dark,.jps-theme-outline,.jps-theme-gradient) .jps-headlines-label {
+.jsprocket.jps-layout-headlines.jps-theme-light .jps-headlines-label {
   clip-path:none; padding-inline:1.1rem; border-radius:7px; background:var(--hl-label); color:var(--hl-label-ink); letter-spacing:.04em; font-weight:600;
 }
-.jsprocket.jps-layout-headlines:is(.jps-theme-light,.jps-theme-dark,.jps-theme-outline,.jps-theme-gradient) .jps-headline a { color:var(--hl-ink); }
-.jsprocket.jps-layout-headlines:is(.jps-theme-light,.jps-theme-dark,.jps-theme-outline,.jps-theme-gradient) .jps-headline-date { color:var(--hl-muted); }
-.jsprocket.jps-layout-headlines:is(.jps-theme-light,.jps-theme-dark,.jps-theme-outline,.jps-theme-gradient) .jps-headlines-controls { border-color:var(--hl-border); }
-.jsprocket.jps-layout-headlines:is(.jps-theme-light,.jps-theme-dark,.jps-theme-outline,.jps-theme-gradient) .jps-headlines-btn { color:var(--hl-ink); border-radius:8px; }
-.jsprocket.jps-layout-headlines:is(.jps-theme-light,.jps-theme-dark,.jps-theme-outline,.jps-theme-gradient) .jps-headlines-btn:is(:hover,:focus-visible) { background:var(--hl-hover); }
-.jsprocket.jps-layout-headlines:is(.jps-theme-light,.jps-theme-dark,.jps-theme-outline,.jps-theme-gradient) .jps-headline a:is(:hover,:focus-visible) { color:var(--hl-ink); text-decoration:underline; text-underline-offset:.2em; }
-.jsprocket.jps-layout-headlines.jps-theme-outline .jps-headlines-label { border-inline-end:1px solid var(--hl-border); border-radius:0; }
-.jsprocket.jps-layout-headlines.jps-theme-gradient .jps-headlines { box-shadow:none; }
+.jsprocket.jps-layout-headlines.jps-theme-light .jps-headline a { color:var(--hl-ink); }
+.jsprocket.jps-layout-headlines.jps-theme-light .jps-headline-date { color:var(--hl-muted); }
+.jsprocket.jps-layout-headlines.jps-theme-light .jps-headlines-controls { border-color:var(--hl-border); }
+.jsprocket.jps-layout-headlines.jps-theme-light .jps-headlines-btn { color:var(--hl-ink); border-radius:8px; }
+.jsprocket.jps-layout-headlines.jps-theme-light .jps-headlines-btn:is(:hover,:focus-visible) { background:var(--hl-hover); }
+.jsprocket.jps-layout-headlines.jps-theme-light .jps-headline a:is(:hover,:focus-visible) { color:var(--hl-ink); text-decoration:underline; text-underline-offset:.2em; }
 @media(max-width:575px) {
- .jsprocket.jps-layout-headlines:is(.jps-theme-light,.jps-theme-dark,.jps-theme-outline,.jps-theme-gradient) .jps-headline-date { display:none; }
- .jsprocket.jps-layout-headlines:is(.jps-theme-light,.jps-theme-dark,.jps-theme-outline,.jps-theme-gradient) .jps-headlines-label { padding-inline:.65rem; font-size:.65rem; }
+ .jsprocket.jps-layout-headlines .jps-headline-date { display:none; }
+ .jsprocket.jps-layout-headlines.jps-theme-light .jps-headlines-label { padding-inline:.65rem; font-size:.65rem; }
 }
 
-/* The legacy gradient theme key now renders a monochrome design for existing widgets. */
 .jsprocket.jps-layout-headlines .jps-headline { line-height:1.4; }
 .jsprocket.jps-layout-headlines .jps-headline :is(a,span,time) { margin-block:0; }
 .jsprocket.jps-layout-headlines .jps-headlines-marquee .jps-marquee { height:100%; align-items:center; }
-.jsprocket.jps-layout-headlines:is(.jps-theme-light,.jps-theme-dark,.jps-theme-outline,.jps-theme-gradient) .jps-marquee .jps-headline { min-height:0; }
-.jsprocket.jps-layout-headlines:is(.jps-theme-light,.jps-theme-dark,.jps-theme-outline,.jps-theme-gradient) .jps-marquee .jps-headline::after { color:var(--hl-muted); }
+.jsprocket.jps-layout-headlines.jps-theme-light .jps-marquee .jps-headline { min-height:0; }
+.jsprocket.jps-layout-headlines.jps-theme-light .jps-marquee .jps-headline::after { color:var(--hl-muted); }

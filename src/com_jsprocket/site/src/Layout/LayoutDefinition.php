@@ -85,16 +85,37 @@ final class LayoutDefinition
             }
         }
 
+        $replaced = $this->getReplacedThemes();
+
         // Theme files without an entry in layout.xml (e.g. added by a template). Files starting with "_" are partials.
         foreach (glob($this->path . '/tmpl/*.php') ?: [] as $file) {
             $name = basename($file, '.php');
 
-            if (preg_match('/^[a-z0-9][a-z0-9_]*$/', $name)) {
+            if (preg_match('/^[a-z0-9][a-z0-9_]*$/', $name) && !isset($replaced[$name])) {
                 $themes[$name] ??= ucfirst($name);
             }
         }
 
         return $themes;
+    }
+
+    /**
+     * Themes that no longer exist: <theme name="new" replaces="old,older"> in layout.xml. Widgets saved with
+     * one of them are shown with the new theme.
+     *
+     * @return array<string, string> old theme => new theme
+     */
+    private function getReplacedThemes(): array
+    {
+        $replaced = [];
+
+        foreach ($this->xml->themes->theme ?? [] as $theme) {
+            foreach (array_filter(array_map('trim', explode(',', (string) $theme['replaces']))) as $old) {
+                $replaced[$old] = (string) $theme['name'];
+            }
+        }
+
+        return $replaced;
     }
 
     /**
@@ -105,6 +126,7 @@ final class LayoutDefinition
     public function getPreview(string $theme = ''): string
     {
         $candidates = [];
+        $theme      = $this->getReplacedThemes()[$theme] ?? $theme;
 
         if ($theme !== '' && preg_match('/^[a-z0-9][a-z0-9_]*$/', $theme)) {
             $candidates[] = $this->path . '/tmpl/' . $theme . '.svg';
@@ -128,6 +150,7 @@ final class LayoutDefinition
     public function resolveTheme(string $theme): string
     {
         $themes = $this->getThemes();
+        $theme  = $this->getReplacedThemes()[$theme] ?? $theme;
 
         return isset($themes[$theme]) ? $theme : (string) array_key_first($themes);
     }
@@ -164,6 +187,33 @@ final class LayoutDefinition
         }
 
         return $fields;
+    }
+
+    /**
+     * General fields the layout does not use: <unused><item>…</item><params>…</params></unused> in layout.xml.
+     *
+     * @param  string   $group  'item' (fields of an entry) or 'params' (options of the widget)
+     * @return string[]
+     */
+    public function getUnused(string $group): array
+    {
+        return array_values(array_filter(array_map('trim', explode(',', (string) ($this->xml->unused->{$group} ?? '')))));
+    }
+
+    /**
+     * Other labels for general entry fields: <labels><image>LANGUAGE_KEY</image></labels> in layout.xml.
+     *
+     * @return array<string, string> field => language key
+     */
+    public function getItemLabels(): array
+    {
+        $labels = [];
+
+        foreach ($this->xml->labels?->children() ?? [] as $label) {
+            $labels[$label->getName()] = trim((string) $label);
+        }
+
+        return $labels;
     }
 
     /**

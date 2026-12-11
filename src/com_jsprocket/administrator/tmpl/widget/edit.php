@@ -25,9 +25,16 @@ $wa->getRegistry()->addExtensionRegistryFile('com_jsprocket');
 $wa->useScript('keepalive')
     ->useScript('form.validate')
     ->useScript('com_jsprocket.admin-widgets')
-    ->useScript('showon');
+    ->useScript('showon')
+    ->useStyle('fontawesome');
 
 Text::script('COM_JSPROCKET_SHORTCODE_COPIED');
+Text::script('JCLOSE');
+
+// Icon of an entry (admin-widgets.js)
+foreach (['CHOOSE', 'CHANGE', 'CLEAR', 'SEARCH', 'POPULAR', 'SOLID', 'REGULAR', 'BRANDS', 'EMPTY'] as $key) {
+    Text::script('COM_JSPROCKET_ICONS_' . $key);
+}
 
 $id        = (int) $this->item->id;
 $provider  = (string) ($this->form->getValue('provider') ?: 'custom');
@@ -136,7 +143,8 @@ $shortcode = '{jsprocket id="' . $id . '"}';
             <div class="row mt-4">
                 <?php foreach (['look_shape', 'look_hover'] as $group) : ?>
                     <?php if ($this->form->getFieldset($group) === []) { continue; } ?>
-                    <div class="col-lg-6">
+                    <?php // The month calendar has no cards the mouse could have an effect on ?>
+                    <div class="col-lg-6"<?php echo $group === 'look_hover' && $this->form->getValue('layout') === 'events' ? " data-showon='" . json_encode(FormHelper::parseShowOnConditions('theme!:calendar', 'jform')) . "'" : ''; ?>>
                         <fieldset class="options-form">
                             <legend><?php echo Text::_('COM_JSPROCKET_GROUP_' . strtoupper($group)); ?></legend>
                             <div class="form-grid"><?php echo $this->form->renderFieldset($group); ?></div>

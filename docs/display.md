@@ -1,84 +1,113 @@
-
 # Display, design & effects
 
-<p class="lead">Below the options of the layout (tab <em>Display</em>) every widget has the same groups: display, design and effects. Defaults for all widgets are set in the global options.</p>
+<p class="lead">Every widget has the same common options: what is shown (tab <em>Display</em>), how it looks (tab <em>Design</em>) and how it appears. Defaults for all widgets are set in the global options.</p>
 
 <a id="display"></a>
 
-## Display
-
+## General options
+<p>Tab <strong>Display</strong>, next to the options of the layout. Each layout offers the ones that have an effect.</p>
 <div class="md-typeset__scrollwrap"><div class="md-typeset__table"><table>
 <thead><tr><th scope="col">Option</th><th scope="col">Meaning</th></tr></thead>
 <tbody>
-<tr><td>Display limit</td><td>Maximum number of entries. 0 = all.</td></tr>
-<tr><td>Text length</td><td>Shortens the text to this number of characters (at a word boundary). 0 = full text.</td></tr>
+<tr><td>Display Limit</td><td>Maximum number of entries. 0 = all.</td></tr>
+<tr><td>Text Length</td><td>Shortens the text to this number of characters (at a word boundary). 0 = full text.</td></tr>
 <tr><td>Strip HTML</td><td>Plain text only – useful for article intros in small cards.</td></tr>
-<tr><td>Run content plugins</td><td>Processes the text with content plugins (e-mail cloaking, other shortcodes).</td></tr>
-<tr><td>Image, Titles, Link button</td><td>Show or hide these parts in all entries. Hidden titles stay readable for screen readers.</td></tr>
-<tr><td>CSS class</td><td>Extra classes for the widget. Included: <code>jps-surface-dark</code> / <code>jps-surface-light</code> (dark or light background), <code>jps-logos</code> (logos uncropped, without card frame).</td></tr>
+<tr><td>Run Content Plugins</td><td>Processes the text with content plugins (e-mail cloaking, other shortcodes).</td></tr>
+<tr><td>Image, Titles, Link Button</td><td>Show or hide these parts in all entries. Hidden titles stay readable for screen readers.</td></tr>
+<tr><td>Heading (H1 to H6)</td><td>Level of the entry titles in the page structure, important for search engines and screen readers. <em>Automatic</em> uses H2 for Slideshow and Offset Cards and H3 for the other layouts. The font size stays the same.</td></tr>
+<tr><td>CSS Class</td><td>Extra classes for the widget. Included: <code>jps-logos</code> (logos uncropped, without card frame).</td></tr>
 </tbody></table></div></div>
 
 <a id="design"></a>
 
 ## Design
-
-<p>Two looks, chosen globally and per widget:</p>
+<p>Tab <strong>Design</strong>. The theme of a layout decides how things are arranged; the design decides the colours. They can be combined freely.</p>
 <ul>
-<li><strong>Modern</strong> – more whitespace, soft surfaces, rounded corners, pill buttons and segmented controls. Colours and fonts still come from your template.</li>
-<li><strong>Template (Bootstrap)</strong> – the plain Bootstrap look of your template, nothing added.</li>
+<li><strong>Site default</strong> – like all widgets, set in the global options.</li>
+<li><strong>Light</strong> – ready-made, with white cards.</li>
+<li><strong>Dark</strong> – ready-made, with dark cards. The page around the widget stays as it is.</li>
+<li><strong>Custom</strong> – your own colours.</li>
 </ul>
-<p>With <em>Modern</em> you can fine-tune: corner radius, accent colour, button style (tinted, filled, outline, text) and shape, the style of arrow buttons and their icon, and shadows. “Use global” takes the value from the global options.</p>
+<p><em>Icon Nav</em>, <em>Floating Buttons</em> and <em>Dot Nav</em> have no cards and therefore no design. They have their own colour options in the tab <em>Display</em>.</p>
 
-<a id="effects"></a>
+<a id="corners"></a>
 
-## Effects
-
+### Corners and mouse effect
+<p>Available in every design:</p>
 <div class="md-typeset__scrollwrap"><div class="md-typeset__table"><table>
 <thead><tr><th scope="col">Option</th><th scope="col">Meaning</th></tr></thead>
 <tbody>
-<tr><td>Scroll effect</td><td>Entries fade or slide in when they are scrolled into view: up, fade, zoom, from the left, from the right, or none.</td></tr>
-<tr><td>One after another</td><td>Entries appear with a short delay between them.</td></tr>
-<tr><td>Effect speed</td><td>Fast, normal or slow.</td></tr>
-<tr><td>Animation speed</td><td>Speed of the transitions inside the widget: switching tabs, opening panels, hover effects.</td></tr>
+<tr><td>Cards and pictures (px)</td><td>Corner radius. 0 = square, 8 = slightly rounded, 20 = very round. Empty = as in the design.</td></tr>
+<tr><td>Buttons and filters (px)</td><td>Corner radius of buttons and filter buttons.</td></tr>
+<tr><td>Mouse over a card: Effect</td><td>The card lifts up, the picture zooms in, the shadow gets stronger, the picture turns from grey to colour, or nothing. Offered where the layout has cards that can react.</td></tr>
+<tr><td>Mouse over a card: Speed</td><td>Slow, normal or fast.</td></tr>
+</tbody></table></div></div>
+
+<a id="custom"></a>
+
+### Custom design
+<p>Change only what you want to change. An empty field uses the look of your template, and readable text colours are chosen automatically.</p>
+<div class="md-typeset__scrollwrap"><div class="md-typeset__table"><table>
+<thead><tr><th scope="col">Group</th><th scope="col">Options</th></tr></thead>
+<tbody>
+<tr><td>Card</td><td>Background, text colour, shadow (none, soft, strong)</td></tr>
+<tr><td>Button</td><td>Background and text colour, normal and with the mouse over it. Active filters, dots and icons follow the button colour.</td></tr>
+<tr><td>Animation</td><td>How the cards appear</td></tr>
+<tr><td>Own CSS</td><td>For experts, see <a href="#own-css">Own CSS</a></td></tr>
+</tbody></table></div></div>
+
+<a id="own-css"></a>
+
+### Own CSS
+<p>The CSS field of the Custom design applies only to this widget. Write rules without a prefix:</p>
+<pre><code>.btn { text-transform: uppercase; }</code></pre>
+
+<a id="background"></a>
+
+### Without a background
+<p><em>Tabs</em>, <em>Timeline</em> and <em>Progress bars</em> have the switch <strong>Background</strong> in the tab <em>Display</em>. <em>No</em> removes the card; the text then takes the colour of your page, so it stays readable in the dark design, too. In <em>Slideshow</em> you can also set the colour and opacity of the box behind the text.</p>
+
+<a id="autoplay"></a>
+
+## Automatic change
+<p>Where a layout can move on by itself, switch on <em>Autoplay</em> and set <strong>Change every … seconds</strong> (1 to 120, default 6). Visitors get a pause button.</p>
+
+<a id="effects"></a>
+
+## Animation
+<p>Tab <strong>Display</strong>:</p>
+<div class="md-typeset__scrollwrap"><div class="md-typeset__table"><table>
+<thead><tr><th scope="col">Option</th><th scope="col">Meaning</th></tr></thead>
+<tbody>
+<tr><td>Scroll effect</td><td>How the widget appears when it is scrolled into view: upwards, fade, zoom, from the left, from the right, or none. With the Custom design this is the option <em>When the cards appear</em>.</td></tr>
+<tr><td>One after another</td><td>Entries appear with a short delay between them. Sliders and carousels always appear as a whole.</td></tr>
+<tr><td>Speed</td><td>Duration of the scroll effect.</td></tr>
+<tr><td>Animation speed</td><td>Speed of the transitions inside the widget: switching tabs, opening panels and so on.</td></tr>
 </tbody></table></div></div>
 <p>All movement is switched off for visitors who chose “reduce motion” in their operating system.</p>
+
+<a id="slider-animations"></a>
+
+## Slider: three independent kinds of animation
+<div class="md-typeset__scrollwrap"><div class="md-typeset__table"><table><thead><tr><th>What should move?</th><th>Setting</th><th>When it runs</th></tr></thead><tbody>
+<tr><td>The complete slider when it first appears</td><td><strong>Scroll effect</strong> and <strong>Speed</strong></td><td>When the widget enters the visible page area.</td></tr>
+<tr><td>Cards when a visitor selects another tag</td><td><strong>Animate filter changes</strong> and <strong>Filter animation speed</strong></td><td>At each filter change.</td></tr>
+<tr><td>The text panel over an image (theme Overlay)</td><td><strong>Show overlay</strong>, <strong>Overlay animation</strong>, duration and delay</td><td>Always visible, when a card appears, or on hover and keyboard focus.</td></tr>
+</tbody></table></div></div>
 
 <a id="global"></a>
 
 ## Global options
-
 <p>The button <strong>Options</strong> in the widget list opens the settings for all widgets:</p>
 <ul>
 <li><strong>General</strong> – default module position for new widgets.</li>
-<li><strong>Design</strong> and <strong>Effects</strong> – the defaults described above.</li>
+<li><strong>Design</strong> – the site default: Light, Dark or Custom with its colours, corners and the mouse effect. Single widgets can have another design.</li>
+<li><strong>Animation</strong> – the defaults for the scroll effect.</li>
 <li><strong>Privacy</strong> – YouTube, Vimeo, Google Maps and OpenStreetMap are loaded only after a click. Set the notice text, your privacy policy (menu item or address) and whether visitors may choose “always load”.</li>
 <li><strong>Permissions</strong> – who may create, edit and delete widgets.</li>
 </ul>
 
 <a id="dark"></a>
 
-## Dark mode
-
-<p>Inherited colours can follow your template, while an explicit light or dark design keeps its chosen appearance. Shared palettes and custom colours are available for the layouts listed below. Slider’s Light and Dark overlay themes and the Offset Cards designs are independent choices. Check text contrast after changing your template, theme or custom colours.</p>
-
-<a id="palettes"></a>
-
-## Colours, backgrounds and dark designs
-
-<p>Recent versions add shared palette controls to <strong>Accordion, Tabs, Tables, Quotes, Counter, Events, Portfolio and Strips</strong>. They are independent of whether the surrounding template uses light or dark mode. Other layouts keep their existing appearance controls.</p>
-<ol><li>Select the layout’s <strong>theme</strong> in the Widget tab. A theme changes the arrangement or visual treatment; it is separate from the palette.</li><li>In Display, choose the design mode and the <strong>Colours &amp; background</strong> settings. Available schemes include Template, Light, Dark, Charcoal and Navy.</li><li>Choose the outer background separately: inherit/no extra surface, transparent, solid or gradient. A dark card does not require a dark background around the entire widget.</li><li><strong>Preset colours</strong> uses the scheme’s colours and ignores custom colour fields. <strong>Custom colours</strong> starts with the chosen scheme and applies your individual overrides. <strong>Use global</strong> inherits the component’s global choices.</li><li>Save the widget. To go back to global colours, use the colour reset control and save again. It resets colour settings rather than deleting entries or changing the content source.</li></ol>
-<p>Common overrides include headings, text, subtitles, surfaces, borders, links, buttons and hover/active states. Additional fields depend on the layout: tab/strip navigation colours, pricing and badge colours, quote ratings, counter details, event date/meta colours and portfolio article-dialog colours.</p>
-<p>Check contrast when you choose custom colours. An inherited background is useful when your Astroid section already supplies a background; adding another solid surface is optional.</p>
-
-<a id="slider-animations"></a>
-
-## Slider: three independent kinds of animation
-
-<p>Open <strong>Components → JSprocket → your Slider widget → Display</strong>. The widget’s scroll effect, changing its tag filter and revealing an overlay are separate controls.</p>
-<div class="md-typeset__scrollwrap"><div class="md-typeset__table"><table><thead><tr><th>What should move?</th><th>Setting</th><th>When it runs</th></tr></thead><tbody>
-<tr><td>The complete slider when it first appears</td><td><strong>Animation → Scroll effect</strong> and <strong>Effect speed</strong></td><td>When the widget enters the visible page area. Choose none, fade, up, zoom, left or right.</td></tr>
-<tr><td>Cards when a visitor selects All, Design or another tag</td><td><strong>Animate filter changes</strong> and <strong>Filter animation speed</strong></td><td>Each actual filter change. Fast = 220 ms, Normal = 380 ms, Slow = 600 ms, with a short stagger between visible cards.</td></tr>
-<tr><td>The text panel over an image</td><td><strong>Show overlay</strong>, <strong>Overlay animation</strong>, duration and delay</td><td>Always visible, when a card appears, or on hover/keyboard focus. Appearance-triggered overlays replay after filtering.</td></tr>
-</tbody></table></div></div>
-<p>Image hover effects offer zoom, dimming or both; card lift is optional. These do not replace the filter or scroll effect. Reduced-motion preferences turn movement off. On touch devices and narrow screens, hover panels stay visible so their content remains accessible.</p>
-<p><strong>Background opacity</strong> affects only the overlay surface: 0% is transparent and 100% is opaque. Text keeps its full opacity. A delay of 650 ms means the overlay waits before moving in; it does not change the duration of the card filter transition.</p>
+## Light and dark templates
+<p>Light and Dark are fixed: they do not switch along when visitors change your template between light and dark mode. Check text contrast when you choose colours of your own.</p>

@@ -5,7 +5,7 @@
  * @copyright   (C) 2026 Ewando LLC
  * @license     GNU General Public License version 2 or later
  *
- * Mosaic: wrapper, filter buttons and sorting (shared by all mosaic themes).
+ * Mosaic: wrapper, filter buttons and sorting .
  * Files starting with "_" are partials and do not appear as themes.
  */
 
@@ -20,16 +20,9 @@ $ratio    = H::option($params->get('mosaic_ratio'), ['auto', '1/1', '4/3', '3/2'
 $perView  = max(0, (int) $params->get('mosaic_per_view', 0));
 $filter   = $params->get('mosaic_filter', 1) && count($filterTags) > 1;
 $sorting  = (bool) $params->get('mosaic_sorting', 0);
-$gallery  = !empty($galleryTheme);
-
-$lightbox = $gallery && (bool) $params->get('mosaic_lightbox', 1);
-if ($lightbox) {
-    foreach (['CLOSE', 'PREVIOUS', 'NEXT', 'LIGHTBOX_LABEL'] as $key) Text::script('COM_JSPROCKET_' . $key);
-}
 ?>
-<div class="jps-mosaic jps-style-<?php echo $style; ?> jps-cols-<?php echo $columns; ?><?php echo $gallery ? ' jps-mosaic-gallery' : ''; ?>"
+<div class="jps-mosaic jps-style-<?php echo $style; ?> jps-cols-<?php echo $columns; ?>"
      id="<?php echo $id; ?>-mosaic"
-     <?php echo $lightbox ? 'data-jps-lightbox' : ''; ?>
      data-jps-mosaic
      data-per-view="<?php echo $perView; ?>"
      data-text-count="<?php echo H::e(Text::_('COM_JSPROCKET_N_ENTRIES')); ?>"

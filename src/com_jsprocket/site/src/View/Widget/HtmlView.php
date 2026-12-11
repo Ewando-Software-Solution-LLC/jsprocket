@@ -27,7 +27,8 @@ class HtmlView extends BaseHtmlView
     public function display($tpl = null): void
     {
         $app = Factory::getApplication();
-        $id  = $app->getInput()->getInt('id');
+        $id  = $app->getInput()->get('id');
+        $id  = \is_scalar($id) ? (int) $id : 0;
 
         /** @var JSprocketComponent $component */
         $component  = $app->bootComponent('com_jsprocket');

@@ -13,6 +13,7 @@
 
 use Joomla\CMS\Language\Text;
 use JoomlaPlates\Component\JSprocket\Site\Helper\ItemHelper as H;
+use JoomlaPlates\Component\JSprocket\Site\Helper\LookHelper;
 
 /**
  * @var array                                              $displayData
@@ -30,19 +31,32 @@ if ($items === []) {
 $count     = count($items);
 $carousel  = $id . '-carousel';
 $autoplay  = $count > 1 && (bool) $params->get('features_autoplay', 1);
-$interval  = max(2, (int) $params->get('features_interval', 6)) * 1000;
+$interval  = max(1, (int) $params->get('features_interval', 6)) * 1000;
 $height    = H::option($params->get('features_height'), ['auto', '400px', '600px', '50vh', '60vh', '80vh', '100vh'], '60vh');
 $caption   = H::option($params->get('features_caption'), ['start', 'center', 'end'], 'start');
-$heading   = H::option($params->get('features_heading'), ['h2', 'h3', 'h4', 'div'], 'h2');
+[$heading] = H::heading($params, 'h2');
 $classes   = ['carousel', 'slide', 'jps-features'];
 $classes[] = $params->get('features_animation') === 'fade' ? 'carousel-fade' : '';
 $classes[] = $params->get('features_kenburns', 1) ? 'jps-kenburns' : '';
 $classes[] = 'jps-speed-' . H::option($params->get('features_speed'), ['slow', 'normal', 'fast'], 'normal');
 $classes[] = $height === 'auto' ? 'jps-height-auto' : 'jps-height-fixed';
 $classes[] = $params->get('features_overlay', 1) ? 'jps-overlay' : '';
+
+// Background behind the text: own colours, otherwise those of the design
+$boxed     = (bool) $params->get('features_box', 1);
+$classes[] = $boxed ? 'jps-features-boxed' : '';
+$style     = '--jps-height: ' . $height;
+
+if ($boxed) {
+    $boxBg   = LookHelper::colour($params, 'features_box_bg');
+    $boxText = LookHelper::colour($params, 'features_box_text') ?: ($boxBg !== '' ? LookHelper::readable($boxBg) : '');
+    $style  .= '; --jps-box-opacity: ' . max(0, min(100, (int) $params->get('features_box_opacity', 90))) . '%'
+        . ($boxBg !== '' ? '; --jps-box-bg: ' . $boxBg : '')
+        . ($boxText !== '' ? '; --jps-box-text: ' . $boxText . '; --jps-box-title: ' . $boxText : '');
+}
 ?>
 <div id="<?php echo $carousel; ?>" class="<?php echo implode(' ', array_filter($classes)); ?>"
-     style="--jps-height: <?php echo $height; ?>"
+     style="<?php echo $style; ?>"
      data-bs-ride="<?php echo $autoplay ? 'carousel' : 'false'; ?>"
      data-bs-interval="<?php echo $autoplay ? $interval : 'false'; ?>"
      data-bs-pause="<?php echo $params->get('features_pause_hover', 1) ? 'hover' : 'false'; ?>"

@@ -23,6 +23,9 @@ final class Item
     /** Prepared body before card-only HTML stripping and truncation; used by content modals. */
     public ?string $fullText = null;
 
+    /** "Show link" is off in the widget: no link text, not even "Read more" of other sources. */
+    public bool $hideLink = false;
+
     /**
      * @param array<int, array{key: string, title: string}> $tags      Joomla tags + own keywords, key = URL-safe slug
      * @param array<string, mixed>                          $extra     Layout-specific fields (price, icon …)

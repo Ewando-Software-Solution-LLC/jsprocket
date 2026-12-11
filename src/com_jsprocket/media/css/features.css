@@ -92,6 +92,31 @@
   margin-bottom: 0;
 }
 
+.jps-features .jps-features-link { margin-top: 1.25rem; }
+
+/* Slideshow: narrow arrow areas, so they do not cover the text and its button */
+.jps-features:not(.jps-showcase) :is(.carousel-control-prev, .carousel-control-next) { width: 3.5rem; }
+
+/* Background behind the text (option): own colour or that of the design */
+.jps-features-boxed .jps-caption { padding-inline: max(4.25rem, 5cqi); }
+
+.jps-features-boxed .jps-caption-inner {
+  padding: clamp(1.1rem, 2.5cqi, 2rem);
+  border-radius: var(--jps-radius);
+  color: var(--jps-box-text, var(--jps-card-text, var(--bs-body-color, #212529)));
+  background: color-mix(in srgb, var(--jps-box-bg, var(--jps-card-bg, var(--bs-body-bg, #fff))) var(--jps-box-opacity, 90%), transparent);
+}
+
+.jps-features-boxed .jps-features-title { color: var(--jps-box-title, var(--jps-card-title, inherit)); }
+
+@container jps (max-width: 40rem) {
+  .jps-features:not(.jps-showcase) :is(.carousel-control-prev, .carousel-control-next) { width: 2.75rem; }
+  .jps-features-boxed .jps-caption { padding-inline: 2.9rem; padding-block-end: 2.75rem; }
+  /* Automatic height: the picture is too low for the text, which then follows below it */
+  .jps-features-boxed.jps-height-auto .jps-caption { position: static; padding: 0; }
+  .jps-features-boxed.jps-height-auto .jps-caption-inner { --jps-box-opacity: 100% !important; flex: 1; max-width: none; border-radius: 0; padding-block-end: 3rem; }
+}
+
 /* Animation speed (option "Animation speed"): slide change, caption and card */
 .jps-features,
 .jps-overlap {

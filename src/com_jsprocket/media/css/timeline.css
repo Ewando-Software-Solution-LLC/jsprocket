@@ -111,10 +111,6 @@
   box-shadow: var(--jps-tl-shadow), 0 0 0 1px var(--jps-tl-hairline);
 }
 
-.jps-tl-cards-filled {
-  --jps-tl-card: color-mix(in srgb, var(--bs-body-color, #212529) 5%, var(--jps-tl-canvas));
-}
-
 .jps-tl-cards-none {
   --jps-tl-card: transparent;
   --jps-tl-pad: .15rem 0 0;
@@ -454,3 +450,6 @@
 /* Transparent cards: no padding at the line side needed, no arrows */
 .jps-tl-cards-none.jps-tl-pills .jps-tl-card,
 .jps-tl-cards-none.jps-tl-circles .jps-tl-card { padding-inline: 0; }
+
+/* Theme "blocks": the text keeps its distance from the line */
+.jps-tl-cards-none.jps-tl-blocks .jps-tl-card { padding-inline: 1.5rem; }

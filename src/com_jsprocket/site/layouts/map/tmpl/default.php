@@ -32,6 +32,8 @@ if ($items === []) {
     return;
 }
 
+[$heading, $headingClass] = H::heading($params, 'h3');
+
 $provider  = H::option($params->get('map_provider'), ['gmaps', 'osm'], 'gmaps');
 $satellite = $params->get('map_type') === 'satellite';
 $zoom      = max(1, min(20, (int) $params->get('map_zoom', 15)));
@@ -98,10 +100,11 @@ $classes = ['jps-map', 'jps-map-card-' . $card, 'jps-map-frame-' . $frame, $para
             $phone = trim((string) $item->get('phone', ''));
             $tel   = (string) preg_replace('/[^0-9+]/', '', $phone);
             $email = trim((string) $item->get('email', ''));
+            $email = preg_match('/^[^\s<>"\'@]+@[^\s<>"\'@]+$/', $email) ? $email : '';
             ?>
             <div class="jps-map-card" data-jps-location-card="<?php echo $location['index']; ?>"<?php echo $location['index'] > 0 ? ' hidden' : ''; ?>>
                 <?php if ($item->title !== '') : ?>
-                    <h3 class="jps-map-card-title"><?php echo H::e($item->title); ?></h3>
+                    <<?php echo $heading; ?> class="jps-map-card-title<?php echo $headingClass; ?>"><?php echo H::e($item->title); ?></<?php echo $heading; ?>>
                 <?php endif; ?>
                 <?php if ($item->subtitle !== '') : ?>
                     <p class="jps-subtitle"><?php echo H::e($item->subtitle); ?></p>

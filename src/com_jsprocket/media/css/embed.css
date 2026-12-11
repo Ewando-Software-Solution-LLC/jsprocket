@@ -164,11 +164,6 @@
 }
 
 /* ---------- Layout "video" ---------- */
-.jps-video-frame-soft :is(.jps-consent, .jps-video-file) {
-  border-radius: var(--jps-radius);
-  box-shadow: var(--jps-embed-shadow);
-}
-
 .jps-video-file {
   display: block;
   width: 100%;
@@ -204,7 +199,12 @@
 }
 
 
-.jps-video-caption { margin-top: 1rem; }
+/* Video and text form one card; its colours come from the design */
+.jps-video { display: flex; flex-direction: column; overflow: hidden; border-radius: var(--jps-radius); }
+.jps-video .jps-consent { border-radius: 0; box-shadow: none; }
+.jps-video-caption { padding: 1.25rem 1.5rem; }
+.jsprocket .jps-video .jps-consent-revoke { margin: .6rem 1.25rem .6rem auto; }
+.jps-video .jps-embed-missing { margin: 1rem; }
 .jps-video-title { margin: 0 0 .35rem; font-size: 1.25rem; }
 .jps-videos-grid .jps-video-title { font-size: 1.05rem; }
 .jps-video-text > :last-child { margin-bottom: 0; }

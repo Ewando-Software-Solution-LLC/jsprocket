@@ -6,8 +6,6 @@
 .jsprocket.jps-layout-offsetcards .jps-overlap-text { line-height:1.65; }
 .jsprocket.jps-layout-offsetcards .jps-overlap-media { border-radius:16px; }
 .jsprocket.jps-layout-offsetcards .jps-overlap-card .btn { display:inline-flex; align-items:center; justify-content:center; min-height:2.75rem; border-radius:999px; padding:.65rem 1.25rem; --bs-btn-color:var(--jps-user-button-text,var(--oc-bg)); --bs-btn-bg:var(--jps-user-button-bg,var(--oc-ink)); --bs-btn-border-color:var(--jps-user-button-bg,var(--oc-ink)); --bs-btn-hover-bg:var(--jps-user-button-bg,var(--oc-ink)); --bs-btn-hover-color:var(--jps-user-button-text,var(--oc-bg)); --bs-btn-hover-border-color:var(--jps-user-button-bg,var(--oc-ink)); color:var(--jps-user-button-text,var(--oc-bg)); background:var(--jps-user-button-bg,var(--oc-ink)); border-color:var(--jps-user-button-bg,var(--oc-ink)); }
-.jsprocket.jps-layout-offsetcards .jps-offsetcards-dark { --oc-bg:var(--jps-user-surface,#1d1d1f); --oc-ink:var(--jps-user-text,#f5f5f7); --oc-muted:var(--jps-user-muted,#b5b5ba); --oc-line:var(--jps-user-border,#333336); }
-.jsprocket.jps-layout-offsetcards .jps-offsetcards-outline .jps-overlap-card { box-shadow:none; border-color:var(--jps-user-border,#d2d2d7); }
 .jsprocket.jps-layout-offsetcards .jps-offsetcards-editorial .jps-overlap-card { align-self:end; margin-bottom:1.25rem; border-radius:4px; box-shadow:none; border-inline-start:3px solid var(--oc-ink); }
 .jsprocket.jps-layout-offsetcards .jps-overlap-nav { gap:.6rem; }
 .jsprocket.jps-layout-offsetcards .jps-overlap-arrow { color:#1d1d1f; background:#fff; border:1px solid #e5e5e7; box-shadow:none; }

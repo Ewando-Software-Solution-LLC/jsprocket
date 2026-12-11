@@ -110,6 +110,9 @@ const build = () => {
   el.img.addEventListener('error', () => el.media.classList.remove('is-loading'));
 };
 
+// The address bar can only show addresses of this site (browsers refuse others)
+const ownUrl = (link) => (link.origin === window.location.origin ? link.href : window.location.href);
+
 const fromLink = (link) => {
   const template = link.closest('[data-jps-modal-entry]')?.querySelector('template.jps-modal-tpl');
 
@@ -210,7 +213,7 @@ async function go(index) {
   }
 
   if (history.state?.jpsModal) {
-    history.replaceState({ jpsModal: true }, '', link.href);
+    history.replaceState({ jpsModal: true }, '', ownUrl(link));
   }
 
   try {
@@ -281,7 +284,7 @@ const open = (root, link) => {
   applyPalette(dialog, root);
 
   if (!history.state?.jpsModal) {
-    history.pushState({ jpsModal: true }, '', link.href);
+    history.pushState({ jpsModal: true }, '', ownUrl(link));
     state.pushed = true;
   }
 

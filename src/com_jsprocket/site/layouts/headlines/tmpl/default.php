@@ -30,7 +30,7 @@ if ($items === []) {
 
 $label    = trim((string) $params->get('headlines_label', ''));
 $mode     = H::option($params->get('headlines_mode'), ['slide', 'fade', 'marquee'], 'slide');
-$interval = max(2, (int) $params->get('headlines_interval', 5)) * 1000;
+$interval = max(1, (int) $params->get('headlines_interval', 6)) * 1000;
 // Marquee speed in pixels per second
 $speed    = ['slow' => 40, 'normal' => 70, 'fast' => 110][H::option($params->get('headlines_speed'), ['slow', 'normal', 'fast'], 'normal')];
 $arrows   = $mode !== 'marquee' && count($items) > 1 && $params->get('headlines_arrows', 1);

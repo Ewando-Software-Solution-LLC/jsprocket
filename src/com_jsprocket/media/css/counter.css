@@ -111,6 +111,7 @@
 
 .jps-progress-ring {
   --jps-ring: 9rem;
+  container-type: inline-size;
   position: relative;
   display: grid;
   place-items: center;
@@ -152,7 +153,11 @@
 .jps-progress-ring .jps-progress-number {
   position: relative;
   color: var(--bs-emphasis-color, inherit);
-  font-size: calc(var(--jps-ring) * .2);
+  max-width: 74%;
+  font-size: calc(20cqi * var(--jps-ring-text, 1));
+  line-height: 1.15;
+  white-space: normal;
+  overflow-wrap: anywhere;
   font-weight: 700;
 }
 

@@ -5,6 +5,12 @@
     <description>COM_JSPROCKET_LAYOUT_DOTNAV_DESC</description>
     <providers>custom</providers>
 
+    <!-- Fields of the general forms this layout does not use: not shown in the backend, saved values are kept -->
+    <unused>
+        <item>subtitle,image,image_alt,text,link_text,tags,tag_ids,date_start,date_end</item>
+        <params>heading_tag,show_image,show_link,show_title,strip_html,text_length,prepare_content</params>
+    </unused>
+
     <themes>
         <theme name="dots">COM_JSPROCKET_THEME_DOTNAV_DOTS</theme>
         <theme name="lines">COM_JSPROCKET_THEME_DOTNAV_LINES</theme>

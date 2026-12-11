@@ -4,10 +4,13 @@
     <title>COM_JSPROCKET_LAYOUT_OFFSETCARDS</title>
     <description>COM_JSPROCKET_LAYOUT_OFFSETCARDS_DESC</description>
 
+    <!-- Fields of the general forms this layout does not use: not shown in the backend, saved values are kept -->
+    <unused>
+        <item>tags,tag_ids,date_start,date_end</item>
+    </unused>
+
     <themes>
-        <theme name="light">COM_JSPROCKET_OFFSETCARDS_THEME_LIGHT</theme>
-        <theme name="dark">COM_JSPROCKET_OFFSETCARDS_THEME_DARK</theme>
-        <theme name="outline">COM_JSPROCKET_OFFSETCARDS_THEME_OUTLINE</theme>
+        <theme name="light" replaces="dark,outline">COM_JSPROCKET_THEME_DEFAULT</theme>
         <theme name="editorial">COM_JSPROCKET_OFFSETCARDS_THEME_EDITORIAL</theme>
     </themes>
 
@@ -31,7 +34,7 @@
             <option value="0">JNO</option>
             <option value="1">JYES</option>
         </field>
-        <field name="offsetcards_interval" type="number" label="COM_JSPROCKET_INTERVAL_LABEL" description="COM_JSPROCKET_INTERVAL_DESC" default="6" min="2" max="60" filter="integer" showon="offsetcards_autoplay:1" />
+        <field name="offsetcards_interval" type="number" label="COM_JSPROCKET_INTERVAL_LABEL" description="COM_JSPROCKET_INTERVAL_DESC" default="6" min="1" max="120" filter="integer" showon="offsetcards_autoplay:1" />
         <field name="offsetcards_pause_hover" type="radio" label="COM_JSPROCKET_PAUSE_HOVER_LABEL" layout="joomla.form.field.radio.switcher" default="1" filter="integer" showon="offsetcards_autoplay:1">
             <option value="0">JNO</option>
             <option value="1">JYES</option>
@@ -47,12 +50,6 @@
         <field name="offsetcards_caption" type="list" label="COM_JSPROCKET_FEATURES_CAPTION_LABEL" default="start">
             <option value="start">COM_JSPROCKET_POSITION_LEFT</option>
             <option value="end">COM_JSPROCKET_POSITION_RIGHT</option>
-        </field>
-        <field name="offsetcards_heading" type="list" label="COM_JSPROCKET_HEADING_TAG_LABEL" default="h2" validate="options">
-            <option value="h2">h2</option>
-            <option value="h3">h3</option>
-            <option value="h4">h4</option>
-            <option value="div">div</option>
         </field>
     </params>
 </layout>

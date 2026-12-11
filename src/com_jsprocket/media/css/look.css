@@ -1,8 +1,8 @@
 /**
- * JSprocket – the design of a widget: Bootstrap, Light, Dark or Custom (LookHelper).
+ * JSprocket – the design of a widget: Light, Dark or Custom (LookHelper).
  * (C) 2026 Ewando LLC – GNU General Public License version 2 or later
  *
- * "Bootstrap" changes nothing: the widget looks like the template. The other designs set a few variables,
+ * The designs set a few variables,
  * which your own CSS can change, too:
  *   --jps-card-bg  --jps-card-text  --jps-card-title  --jps-card-border  --jps-card-radius  --jps-card-shadow
  *   --jps-btn-bg   --jps-btn-text   --jps-btn-radius  --jps-btn-hover-bg  --jps-btn-hover-text
@@ -36,7 +36,7 @@
   background: linear-gradient(135deg, #141414 35%, #292929);
 }
 
-.jps-look:not(.jps-look-bootstrap) {
+.jps-look.jps-look {
   --jps-gap: 1.5rem;
   --jps-radius: var(--jps-card-radius, var(--bs-border-radius, .375rem));
   --jps-radius-sm: calc(var(--jps-radius) * .66);
@@ -74,14 +74,14 @@
   --bs-border-color: var(--jps-look-border);
 }
 
-.jps-look.jps-look:not(.jps-look-bootstrap) :is(.jps-ui-card, .jps-card, .jps-plan, .jps-counter-item, .jps-ev, .jps-cal-grid, .accordion-item, .jps-quote, .jps-headlines, .jps-slider-card, .jps-overlap-card, .jps-showcase, .jps-progress, .jps-stripe, .jps-map-card, .jps-tabs-content) {
+.jps-look.jps-look.jps-look :is(.jps-ui-card, .jps-card, .jps-plan, .jps-counter-item, .jps-ev, .jps-cal-grid, .accordion-item, .jps-quote, .jps-headlines, .jps-slider-card, .jps-overlap-card, .jps-showcase, .jps-progress, .jps-stripe, .jps-map-card, .jps-tabs-content) {
   border: 0;
   border-radius: var(--jps-radius);
   box-shadow: var(--jps-card-shadow, none);
 }
 
 /* Background and text – skin.css does this for the layouts with "jps-styled" */
-.jps-look:not(.jps-look-bootstrap, .jps-styled) :is(.jps-ui-card, .jps-card, .jps-headlines, .jps-slider-card, .jps-showcase, .jps-progress, .jps-map-card) {
+.jps-look:not(.jps-styled) :is(.jps-ui-card, .jps-card, .jps-headlines, .jps-slider-card, .jps-showcase, .jps-progress, .jps-map-card) {
   color: var(--jps-card-text, var(--bs-body-color, #212529));
   background: var(--jps-card-bg, var(--bs-card-bg, var(--bs-body-bg, #fff)));
 }
@@ -94,10 +94,10 @@
   color: var(--jps-card-text);
 }
 
-.jps-look:not(.jps-look-bootstrap) :is(.jps-ui-card, .jps-card, .jps-stripe, .accordion-item) { overflow: hidden; }
+.jps-look.jps-look :is(.jps-ui-card, .jps-card, .jps-stripe, .accordion-item) { overflow: hidden; }
 
 /* ---------- Pictures without a card ---------- */
-.jps-look:not(.jps-look-bootstrap) :is(.jps-gallery-figure, .jps-tile, .jps-strip-overlay, .jps-slider-panel) {
+.jps-look.jps-look :is(.jps-gallery-figure, .jps-strip-overlay, .jps-slider-panel) {
   box-shadow: var(--jps-card-shadow, none);
 }
 
@@ -125,12 +125,18 @@
 }
 
 .jps-look.jps-look .jps-ui-card.jps-ui-overlay { border: 0; }
-.jps-look.jps-look-bootstrap .jps-ui-overlay { border-radius: var(--bs-border-radius, .375rem); }
 .jps-look .jps-ui-overlay .jps-ui-body { border-radius: inherit; }
 
 .jps-look:is(.jps-look-light, .jps-look-dark, .jps-look-has-bg) .jps-ui-overlay .jps-ui-body {
   color: var(--jps-card-text);
   background: color-mix(in srgb, var(--jps-card-bg) 92%, transparent);
+}
+
+/* Touch screens show the caption all the time: there it must not cover the whole picture */
+@media (hover: none) {
+  .jps-look:is(.jps-look-light, .jps-look-dark, .jps-look-has-bg) .jps-ui-overlay .jps-ui-body {
+    background: linear-gradient(to top, var(--jps-card-bg) 35%, color-mix(in srgb, var(--jps-card-bg) 80%, transparent) 70%, transparent);
+  }
 }
 
 .jps-look .jps-ui-btn.btn {
@@ -156,7 +162,7 @@
 }
 
 /* Accordion: one card per entry */
-.jps-look:not(.jps-look-bootstrap) .jps-accordion {
+.jps-look.jps-look .jps-accordion {
   display: grid;
   gap: .75rem;
   border: 0;
@@ -164,48 +170,80 @@
   box-shadow: none;
 }
 
-.jps-look:not(.jps-look-bootstrap) .accordion-item .accordion-button { border-radius: 0; box-shadow: none; }
+.jps-look.jps-look .accordion-item .accordion-button { border-radius: 0; box-shadow: none; }
 
-.jps-look.jps-look:not(.jps-look-bootstrap) .jps-accordion.jps-list-lines .accordion-item {
+.jps-look.jps-look.jps-look .jps-accordion.jps-list-lines .accordion-item {
   border-block-end: 1px solid var(--jps-look-border);
   border-radius: 0;
   box-shadow: none;
 }
 
-.jps-look.jps-look:not(.jps-look-bootstrap) .jps-accordion.jps-list-accent .accordion-item {
+.jps-look.jps-look.jps-look .jps-accordion.jps-list-accent .accordion-item {
   border-inline-start: 4px solid var(--jps-accent, var(--bs-primary, #0d6efd));
 }
 
 /* Quotes: in the theme "bubble" only the speech bubble is a card */
-.jps-look.jps-look:not(.jps-look-bootstrap) .jps-quotes-design-bubble .jps-quote {
+.jps-look.jps-look.jps-look .jps-quotes-design-bubble .jps-quote {
   border: 0;
   border-radius: 0;
   box-shadow: none;
 }
 
 /* Pricing tables */
-.jsprocket.jps-look.jps-look.jps-look:not(.jps-look-bootstrap) .jps-plan .jps-plan-badge {
+.jsprocket.jps-look.jps-look.jps-look.jps-look .jps-plan .jps-plan-badge {
   color: var(--jps-user-button-text);
   background: var(--jps-user-button-bg);
 }
 
-.jsprocket.jps-look.jps-look.jps-look:not(.jps-look-bootstrap) .jps-plan .jps-plan-image { border-radius: var(--jps-radius) var(--jps-radius) 0 0; }
+.jsprocket.jps-look.jps-look.jps-look.jps-look .jps-plan .jps-plan-image { border-radius: var(--jps-radius) var(--jps-radius) 0 0; }
 
 /* Progress */
-.jps-look:not(.jps-look-bootstrap) .jps-progress { padding: 1.5rem; }
+.jps-look.jps-look .jps-progress { padding: 1.5rem; }
+
+/* Without a background: text colours of the page, not of the design's card */
+.jps-look.jps-look.jps-look.jps-look .jps-progress-plain {
+  --bs-body-color: inherit;
+  --bs-body-bg: inherit;
+  --bs-emphasis-color: inherit;
+  --bs-heading-color: inherit;
+  --bs-secondary-color: inherit;
+  --bs-secondary-bg: inherit;
+  --bs-tertiary-bg: inherit;
+  --bs-border-color: inherit;
+  padding: 0;
+  color: inherit;
+  background: none;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.jps-look.jps-look.jps-look.jps-look .jps-progress-plain :is(.jps-progress-label, .jps-subtitle, .jps-text, p) { color: inherit; }
 
 /* Timeline: shapes and lines belong to the theme, the design gives colour and shadow */
-.jps-look:not(.jps-look-bootstrap) .jps-tl:not(.jps-tl-cards-none) {
+.jps-look.jps-look .jps-tl:not(.jps-tl-cards-none) {
   --jps-tl-card: var(--jps-card-bg, var(--bs-body-bg, #fff));
   --jps-tl-radius: var(--jps-radius);
 }
 
-.jps-look:not(.jps-look-bootstrap) .jps-tl:not(.jps-tl-cards-none) .jps-tl-card {
+.jps-look.jps-look .jps-tl:not(.jps-tl-cards-none) .jps-tl-card {
   color: var(--jps-card-text, var(--bs-body-color, #212529));
   box-shadow: var(--jps-card-shadow, none);
 }
 
-.jps-look .jps-tl.jps-tl-cards-none .jps-tl-card { color: inherit; }
+/* Without a background: text colours of the page, not of the design's card */
+.jps-look.jps-look.jps-look .jps-tl.jps-tl-cards-none .jps-tl-card {
+  --bs-body-color: inherit;
+  --bs-body-bg: inherit;
+  --bs-emphasis-color: inherit;
+  --bs-heading-color: inherit;
+  --bs-secondary-color: inherit;
+  --bs-secondary-bg: inherit;
+  --bs-tertiary-bg: inherit;
+  --bs-border-color: inherit;
+  color: inherit;
+  box-shadow: none;
+}
+.jps-look.jps-look.jps-look.jps-look .jps-tl.jps-tl-cards-none .jps-tl-card :is(.jps-tl-title, .jps-tl-subtitle, .jps-tl-text, .jps-tl-text p) { color: inherit; }
 
 /* Headlines */
 .jsprocket.jps-look.jps-layout-headlines:is(.jps-look-light, .jps-look-dark, .jps-look-has-bg) {
@@ -226,13 +264,6 @@
   --sl-line: var(--jps-look-border);
 }
 
-.jps-look.jps-look:not(.jps-look-bootstrap) .jps-slider-editorial .jps-slider-card {
-  background: var(--jps-card-bg, transparent);
-}
-
-.jps-look.jps-look:not(.jps-look-bootstrap) .jps-slider-editorial .jps-slider-media { border-radius: 0; }
-.jps-look.jps-look:not(.jps-look-bootstrap) .jps-slider-editorial .jps-slider-body { padding-inline: clamp(1.25rem, 2cqi, 1.75rem); }
-
 /* Offset Cards */
 .jsprocket.jps-look:is(.jps-look-light, .jps-look-dark, .jps-look-has-bg, .jps-look-has-text) .jps-overlap.jps-overlap {
   --oc-bg: var(--jps-card-bg, #fff);
@@ -241,14 +272,22 @@
   --oc-line: var(--jps-look-border);
 }
 
-/* Slideshow and video keep their own picture surface */
-.jps-look:not(.jps-look-bootstrap) .jps-showcase { overflow: hidden; }
+/* Showcase: the template's arrows and dots are black – on a dark card they take the text colour */
+.jsprocket.jps-look:is(.jps-look-dark, .jps-look-has-text) .jps-showcase :is(.carousel-control-prev, .carousel-control-next) { filter: none; }
+.jsprocket.jps-look:is(.jps-look-dark, .jps-look-has-text) .jps-showcase :is(.carousel-control-prev-icon, .carousel-control-next-icon) {
+  background: var(--jps-card-title, var(--jps-card-text));
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M11.354 1.646a.5.5 0 0 1 0 .708L5.707 8l5.647 5.646a.5.5 0 0 1-.708.708l-6-6a.5.5 0 0 1 0-.708l6-6a.5.5 0 0 1 .708 0z'/%3E%3C/svg%3E") center / 100% no-repeat;
+}
+.jsprocket.jps-look:is(.jps-look-dark, .jps-look-has-text) .jps-showcase .carousel-control-next-icon { rotate: 180deg; }
+
+/* Mosaic: "Read more" on a coloured card */
+.jsprocket.jps-look:is(.jps-look-dark, .jps-look-has-text) .jps-mosaic .jps-more-link { color: var(--jps-card-title, var(--jps-card-text)); text-decoration: underline; }
+
+/* Slideshow keeps its own picture surface */
+.jps-look.jps-look .jps-showcase { overflow: hidden; }
 
 /* Pricing tables: all designs use the same corners */
-.jsprocket.jps-look.jps-look.jps-look:not(.jps-look-bootstrap) .jps-tables .jps-plan { border-radius: var(--jps-radius); }
-
-.jsprocket.jps-look.jps-look.jps-look:not(.jps-look-bootstrap) .jps-tables-design-header .jps-plan:not(:has(.jps-plan-image)) { padding-block-start: var(--jps-plan-pad); }
-.jsprocket.jps-look.jps-look.jps-look:not(.jps-look-bootstrap) .jps-tables-design-header .jps-plan:not(:has(.jps-plan-image)) .jps-plan-header { border-radius: var(--jps-radius) var(--jps-radius) 0 0; }
+.jsprocket.jps-look.jps-look.jps-look.jps-look .jps-tables .jps-plan { border-radius: var(--jps-radius); }
 
 /* Strips with the text on the picture: calm ground behind the text */
 .jsprocket.jps-look.jps-look:is(.jps-look-light, .jps-look-dark, .jps-look-has-bg) .jps-strip-caption {
@@ -256,16 +295,21 @@
 }
 
 /* Tabs */
-.jsprocket.jps-look.jps-look:not(.jps-look-bootstrap) .jps-tabs .jps-tabs-nav { border-radius: var(--jps-radius); }
-.jsprocket.jps-look.jps-look:not(.jps-look-bootstrap) .jps-tabs .nav-link { border-radius: calc(var(--jps-radius) * .6); }
+.jsprocket.jps-look.jps-look.jps-look .jps-tabs .jps-tabs-nav { border-radius: var(--jps-radius); }
+.jsprocket.jps-look.jps-look.jps-look .jps-tabs .nav-link { border-radius: calc(var(--jps-radius) * .6); }
+
+/* These two themes have no ground behind the tabs: light tab text of a dark design needs one */
+.jsprocket.jps-look.jps-layout-tabs:is(.jps-look-dark, .jps-look-has-bg) .jps-tabs:is(.jps-tabs-design-outline, .jps-tabs-design-accent) { --jps-tabs-nav-fill: var(--jps-card-bg); }
+.jsprocket.jps-look.jps-layout-tabs:is(.jps-look-dark, .jps-look-has-bg) .jps-tabs:is(.jps-tabs-design-outline, .jps-tabs-design-accent) .jps-tabs-nav { padding: .5rem; }
+.jsprocket.jps-look.jps-look-dark .jps-tabs.jps-tabs-design-outline .nav-link.active { color: var(--jps-card-title); }
 
 /* Portfolio with the title below the picture */
-.jsprocket.jps-look.jps-look:not(.jps-look-bootstrap) .jps-portfolio-below { border-radius: 0 0 var(--jps-radius) var(--jps-radius); }
-.jsprocket.jps-look.jps-look:not(.jps-look-bootstrap) .jps-overlay-below .jps-gallery-figure { border-radius: var(--jps-radius) var(--jps-radius) 0 0; }
+.jsprocket.jps-look.jps-look.jps-look .jps-portfolio-below { border-radius: 0 0 var(--jps-radius) var(--jps-radius); }
+.jsprocket.jps-look.jps-look.jps-look .jps-overlay-below .jps-gallery-figure { border-radius: var(--jps-radius) var(--jps-radius) 0 0; }
 
 /* Carousels: room for the shadow */
-.jps-look:not(.jps-look-bootstrap) .jps-quotes-carousel .carousel-item { padding: .5rem .75rem 2rem; }
-.jps-look:not(.jps-look-bootstrap) .jps-slider .jps-slider-track { padding-block-end: 2.25rem; }
+.jps-look.jps-look .jps-quotes-carousel .carousel-item { padding: .5rem .75rem 2rem; }
+.jps-look.jps-look .jps-slider .jps-slider-track { padding-block-end: 2.25rem; }
 
 /* Scrolling areas cut off everything beyond their edge: there the shadow falls downwards, not sideways */
 .jps-look :is(.jps-strips-viewport, .jps-tables-viewport, .jps-quotes-carousel) {
@@ -282,19 +326,11 @@
 /* Custom design with "No shadow" */
 .jps-look-shadow-none :is(.jps-strips-viewport, .jps-tables-viewport, .jps-quotes-carousel, .jps-slider-track) { --jps-card-shadow: none; }
 
-/* Bootstrap: buttons always look like those of the template */
-.jps-look.jps-look-bootstrap {
-  --jps-user-button-bg: var(--bs-primary, #0d6efd);
-  --jps-user-button-text: #fff;
-}
-
-.jsprocket.jps-look.jps-look.jps-look-bootstrap .jps-plan .btn { border-radius: var(--bs-btn-border-radius, .375rem); }
-
 /* Dots and text next to the cards lie on the page, not on a card */
 .jsprocket.jps-look.jps-look.jps-styled { color: inherit; }
 .jsprocket.jps-look.jps-look.jps-styled .jps-events :is(.jps-cal-head, .jps-cal-head > :not(button), .jps-cal-title, .jps-day-title, .jps-day-empty, .jps-ev-empty) { color: var(--bs-body-color, inherit); }
-.jsprocket.jps-look.jps-look:not(.jps-look-bootstrap) :is(.jps-quotes-dots [data-bs-target], .jps-tables-dots button, .jps-portfolio .jps-strips-dots button):not(.active, [aria-current="true"]) { background: #8b95a3; opacity: 1; }
-.jsprocket.jps-look.jps-look:not(.jps-look-bootstrap) :is(.jps-quotes-dots .active, .jps-tables-dots [aria-current="true"], .jps-portfolio .jps-strips-dots [aria-current="true"]) { background: var(--jps-user-button-bg); }
+.jsprocket.jps-look.jps-look.jps-look :is(.jps-quotes-dots [data-bs-target], .jps-tables-dots button, .jps-portfolio .jps-strips-dots button):not(.active, [aria-current="true"]) { background-color: #8b95a3; opacity: 1; }
+.jsprocket.jps-look.jps-look.jps-look :is(.jps-quotes-dots .active, .jps-tables-dots [aria-current="true"], .jps-portfolio .jps-strips-dots [aria-current="true"]) { background-color: var(--jps-user-button-bg); }
 
 /* Links on the address card */
 .jsprocket.jps-look:is(.jps-look-dark, .jps-look-has-text) .jps-map-card-contact a { color: var(--jps-card-title, var(--jps-card-text)); text-decoration: underline; }
@@ -303,25 +339,54 @@
 .jsprocket.jps-look.jps-look.jps-look.jps-logos .jps-card { background: none; border: 0; box-shadow: none; }
 
 /* ============ Buttons ============ */
-.jsprocket.jps-look.jps-look:not(.jps-look-bootstrap) :is(.btn-primary, .btn-outline-primary, .btn-light, .jps-slider-more, .jps-consent-load):not(.jps-filter) {
+.jsprocket.jps-look.jps-look.jps-look :is(.btn-primary, .btn-outline-primary, .btn-light, .jps-slider-more, .jps-consent-load):not(.jps-filter) {
   color: var(--jps-user-button-text);
   background: var(--jps-user-button-bg);
   border-color: var(--jps-user-button-bg);
   border-radius: var(--jps-btn-radius, var(--bs-border-radius, .375rem));
 }
 
-.jsprocket.jps-look.jps-look.jps-look:not(.jps-look-bootstrap) :is(.btn-primary, .btn-outline-primary, .btn-light, .jps-slider-more, .jps-consent-load):not(.jps-filter):is(:hover, :focus-visible, :active),
+.jsprocket.jps-look.jps-look.jps-look.jps-look :is(.btn-primary, .btn-outline-primary, .btn-light, .jps-slider-more, .jps-consent-load):not(.jps-filter):is(:hover, :focus-visible, :active),
 /* Grids: the whole card is the link, so the button reacts as soon as the mouse is over the card */
-.jsprocket.jps-look.jps-look.jps-look:not(.jps-look-bootstrap) .jps-ui-card:has(.stretched-link):is(:hover, :focus-within) .jps-ui-btn.btn {
+.jsprocket.jps-look.jps-look.jps-look.jps-look .jps-ui-card:has(.stretched-link):is(:hover, :focus-within) .jps-ui-btn.btn {
   color: var(--jps-btn-hover-text, var(--jps-user-button-text));
   background: var(--jps-btn-hover-bg, color-mix(in srgb, var(--jps-user-button-bg) 84%, #000));
   border-color: var(--jps-btn-hover-bg, color-mix(in srgb, var(--jps-user-button-bg) 84%, #000));
 }
 
-.jps-look.jps-look-bootstrap .jps-ui-card:has(.stretched-link):is(:hover, :focus-within) .jps-ui-btn.btn {
-  color: var(--bs-btn-hover-color);
-  background: var(--bs-btn-hover-bg);
-  border-color: var(--bs-btn-hover-border-color);
+/* Pricing tables: only the highlighted plan keeps a filled button */
+.jsprocket.jps-look.jps-look.jps-look .jps-tables-has-highlight .jps-plan:not(.is-highlight) .btn:not(:hover, :focus-visible, :active) {
+  color: var(--jps-plan-heading);
+  background: transparent;
+}
+
+/* ============ Filters (Mosaic, Portfolio, Slider) ============ */
+.jsprocket :is(.jps-mosaic-filters, .jps-portfolio-filters, .jps-slider-filters) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+}
+
+.jsprocket :is(.jps-portfolio-filters, .jps-slider-filters) { margin-bottom: 1.5rem; }
+
+.jsprocket.jps-look.jps-look.jps-look .jps-filter {
+  padding: .5rem 1rem;
+  font: inherit;
+  font-size: .875rem;
+  line-height: 1.5;
+  color: #1d1d1f;
+  background: #fff;
+  border: 1px solid #e5e5e7;
+  border-radius: var(--jps-btn-radius, var(--bs-border-radius, .375rem));
+  transition: background-color .2s, border-color .2s, color .2s;
+}
+
+.jsprocket.jps-look.jps-look.jps-look .jps-filter:is(:hover, :focus-visible) { border-color: var(--jps-user-button-bg); }
+
+.jsprocket.jps-look.jps-look.jps-look .jps-filter[aria-pressed="true"] {
+  color: var(--jps-user-button-text);
+  background: var(--jps-user-button-bg);
+  border-color: var(--jps-user-button-bg);
 }
 
 /* ============ Corners ============ */
@@ -337,10 +402,8 @@
 .jsprocket.jps-look.jps-look.jps-look-own-radius { --jps-radius-sm: calc(var(--jps-radius) * .66); --bs-nav-tabs-border-radius: var(--jps-radius); --bs-nav-pills-border-radius: var(--jps-radius); }
 .jsprocket.jps-look.jps-look.jps-look-own-radius :is(.jps-tabs .nav-tabs, .jps-tabs .nav-pills) { --bs-nav-tabs-border-radius: var(--jps-radius); --bs-nav-pills-border-radius: var(--jps-radius); }
 .jsprocket.jps-look.jps-look.jps-look.jps-look-own-radius .jps-plan .jps-plan-image { border-radius: var(--jps-radius) var(--jps-radius) 0 0; }
-.jsprocket.jps-look.jps-look-own-radius .jps-slider-editorial .jps-slider-media { border-radius: var(--jps-radius); }
-
 /* Buttons and filters */
-.jsprocket.jps-look.jps-look:is(.jps-look-light, .jps-look-dark, .jps-look-own-btn-radius) :is(.jps-filter, .jps-slider-filters button, .jps-ev-btn, .jps-map-location, .jps-consent-load) { border-radius: var(--jps-btn-radius); }
+.jsprocket.jps-look.jps-look:is(.jps-look-light, .jps-look-dark, .jps-look-own-btn-radius) :is(.jps-filter, .jps-ev-btn, .jps-map-location, .jps-consent-load) { border-radius: var(--jps-btn-radius); }
 .jsprocket.jps-look.jps-look.jps-look.jps-look-own-btn-radius :is(.btn-primary, .btn-outline-primary, .btn-light, .jps-slider-more) { border-radius: var(--jps-btn-radius); }
 
 /* ============ Motion ============ */
@@ -351,34 +414,34 @@
 .jps-look-hover-slow { --jps-hover-time: 1.2s; }
 .jps-look-hover-fast { --jps-hover-time: .35s; }
 
-.jsprocket.jps-look.jps-look.jps-look.jps-look-hover :is(.jps-ui-card, .jps-card, .jps-plan, .jps-counter-item, .jps-ev, .jps-quote, .jps-slider-card, .jps-stripe, .jps-tl-card, .jps-gallery-figure, .jps-tile, .jps-strip-overlay):not([data-jps-reveal-target]),
-.jsprocket.jps-look.jps-look.jps-look.jps-look-hover :is(.jps-ui-card, .jps-card, .jps-plan, .jps-counter-item, .jps-ev, .jps-quote, .jps-slider-card, .jps-stripe, .jps-tl-card, .jps-gallery-figure, .jps-tile, .jps-strip-overlay)[data-jps-reveal-target].is-revealed:hover {
+.jsprocket.jps-look.jps-look.jps-look.jps-look-hover :is(.jps-ui-card, .jps-card, .jps-plan, .jps-counter-item, .jps-ev, .jps-quote, .jps-slider-card, .jps-stripe, .jps-tl-card, .jps-gallery-figure, .jps-strip-overlay):not([data-jps-reveal-target]),
+.jsprocket.jps-look.jps-look.jps-look.jps-look-hover :is(.jps-ui-card, .jps-card, .jps-plan, .jps-counter-item, .jps-ev, .jps-quote, .jps-slider-card, .jps-stripe, .jps-tl-card, .jps-gallery-figure, .jps-strip-overlay)[data-jps-reveal-target].is-revealed:hover {
   transition: transform var(--jps-hover-time) var(--jps-hover-ease), box-shadow var(--jps-hover-time) var(--jps-hover-ease);
 }
 
-.jsprocket.jps-look.jps-look.jps-look.jps-look-hover :is(.jps-ui-card, .jps-card, .jps-plan, .jps-counter-item, .jps-ev, .jps-quote, .jps-slider-card, .jps-stripe, .jps-tl-card, .jps-gallery-figure, .jps-tile, .jps-strip-overlay) img {
+.jsprocket.jps-look.jps-look.jps-look.jps-look-hover :is(.jps-ui-card, .jps-card, .jps-plan, .jps-counter-item, .jps-ev, .jps-quote, .jps-slider-card, .jps-stripe, .jps-tl-card, .jps-gallery-figure, .jps-strip-overlay) img {
   transition: transform var(--jps-hover-time) var(--jps-hover-ease), scale var(--jps-hover-time) var(--jps-hover-ease), filter var(--jps-hover-time) var(--jps-hover-ease);
 }
 
 /* No effects of single layouts besides */
 .jsprocket.jps-look.jps-look.jps-look.jps-look-hover .jps-plan.is-highlight,
-.jsprocket.jps-look.jps-look.jps-look.jps-look-hover :is(.jps-ui-card, .jps-card, .jps-plan, .jps-counter-item, .jps-ev, .jps-quote, .jps-slider-card, .jps-stripe, .jps-tl-card, .jps-gallery-figure, .jps-tile, .jps-strip-overlay):is(:hover, :has(:focus-visible)) { transform: none; }
+.jsprocket.jps-look.jps-look.jps-look.jps-look-hover :is(.jps-ui-card, .jps-card, .jps-plan, .jps-counter-item, .jps-ev, .jps-quote, .jps-slider-card, .jps-stripe, .jps-tl-card, .jps-gallery-figure, .jps-strip-overlay):is(:hover, :has(:focus-visible)) { transform: none; }
 
-.jsprocket.jps-look.jps-look.jps-look.jps-look-hover :is(.jps-ui-card, .jps-card, .jps-plan, .jps-counter-item, .jps-ev, .jps-quote, .jps-slider-card, .jps-stripe, .jps-tl-card, .jps-gallery-figure, .jps-tile, .jps-strip-overlay):not(.jps-slider-card):is(:hover, :has(:focus-visible)) img { transform: none; scale: none; }
+.jsprocket.jps-look.jps-look.jps-look.jps-look-hover :is(.jps-ui-card, .jps-card, .jps-plan, .jps-counter-item, .jps-ev, .jps-quote, .jps-slider-card, .jps-stripe, .jps-tl-card, .jps-gallery-figure, .jps-strip-overlay):not(.jps-slider-card):is(:hover, :has(:focus-visible)) img { transform: none; scale: none; }
 
-.jsprocket.jps-look.jps-look.jps-look.jps-look-hover.jps-look-hover-lift :is(.jps-ui-card, .jps-card, .jps-plan, .jps-counter-item, .jps-ev, .jps-quote, .jps-slider-card, .jps-stripe, .jps-tl-card, .jps-gallery-figure, .jps-tile, .jps-strip-overlay):is(:hover, :has(:focus-visible)) { transform: translateY(-8px); }
+.jsprocket.jps-look.jps-look.jps-look.jps-look-hover.jps-look-hover-lift :is(.jps-ui-card, .jps-card, .jps-plan, .jps-counter-item, .jps-ev, .jps-quote, .jps-slider-card, .jps-stripe, .jps-tl-card, .jps-gallery-figure, .jps-strip-overlay):is(:hover, :has(:focus-visible)) { transform: translateY(-8px); }
 
-.jsprocket.jps-look.jps-look.jps-look.jps-look-hover:is(.jps-look-hover-lift, .jps-look-hover-shadow) :is(.jps-ui-card, .jps-card, .jps-plan, .jps-counter-item, .jps-ev, .jps-quote, .jps-slider-card, .jps-stripe, .jps-tl-card, .jps-gallery-figure, .jps-tile, .jps-strip-overlay):is(:hover, :has(:focus-visible)) {
+.jsprocket.jps-look.jps-look.jps-look.jps-look-hover:is(.jps-look-hover-lift, .jps-look-hover-shadow) :is(.jps-ui-card, .jps-card, .jps-plan, .jps-counter-item, .jps-ev, .jps-quote, .jps-slider-card, .jps-stripe, .jps-tl-card, .jps-gallery-figure, .jps-strip-overlay):is(:hover, :has(:focus-visible)) {
   box-shadow: var(--jps-hover-shadow, 0 6px 12px rgb(0 0 0 / .08), 0 16px 32px rgb(0 0 0 / .16));
 }
 
-.jsprocket.jps-look.jps-look.jps-look.jps-look-hover:is(.jps-look-hover-zoom, .jps-look-hover-none, .jps-look-hover-grayscale):not(.jps-look-bootstrap) :is(.jps-ui-card, .jps-card, .jps-plan, .jps-counter-item, .jps-ev, .jps-quote, .jps-slider-card, .jps-stripe, .jps-tl-card, .jps-gallery-figure, .jps-tile, .jps-strip-overlay):is(:hover, :has(:focus-visible)) { box-shadow: var(--jps-card-shadow, none); }
+.jsprocket.jps-look.jps-look.jps-look.jps-look-hover:is(.jps-look-hover-zoom, .jps-look-hover-none, .jps-look-hover-grayscale).jps-look :is(.jps-ui-card, .jps-card, .jps-plan, .jps-counter-item, .jps-ev, .jps-quote, .jps-slider-card, .jps-stripe, .jps-tl-card, .jps-gallery-figure, .jps-strip-overlay):is(:hover, :has(:focus-visible)) { box-shadow: var(--jps-card-shadow, none); }
 
-.jsprocket.jps-look.jps-look.jps-look.jps-look-hover.jps-look-hover-zoom :is(.jps-grid-media, .jps-media, .jps-plan-image, .jps-ev-media, .jps-slider-media, .jps-stripe-media, .jps-gallery-figure, .jps-tile, .jps-strip-overlay) { overflow: hidden; }
-.jsprocket.jps-look.jps-look.jps-look.jps-look-hover.jps-look-hover-zoom :is(.jps-ui-card, .jps-card, .jps-plan, .jps-counter-item, .jps-ev, .jps-quote, .jps-slider-card, .jps-stripe, .jps-tl-card, .jps-gallery-figure, .jps-tile, .jps-strip-overlay):is(:hover, :has(:focus-visible)) img { scale: 1.06; }
+.jsprocket.jps-look.jps-look.jps-look.jps-look-hover.jps-look-hover-zoom :is(.jps-grid-media, .jps-media, .jps-plan-image, .jps-ev-media, .jps-slider-media, .jps-stripe-media, .jps-gallery-figure, .jps-strip-overlay) { overflow: hidden; }
+.jsprocket.jps-look.jps-look.jps-look.jps-look-hover.jps-look-hover-zoom :is(.jps-ui-card, .jps-card, .jps-plan, .jps-counter-item, .jps-ev, .jps-quote, .jps-slider-card, .jps-stripe, .jps-tl-card, .jps-gallery-figure, .jps-strip-overlay):is(:hover, :has(:focus-visible)) img { scale: 1.06; }
 
-.jsprocket.jps-look.jps-look.jps-look.jps-look-hover.jps-look-hover-grayscale :is(.jps-ui-card, .jps-card, .jps-plan, .jps-counter-item, .jps-ev, .jps-quote, .jps-slider-card, .jps-stripe, .jps-tl-card, .jps-gallery-figure, .jps-tile, .jps-strip-overlay) img { filter: grayscale(1); }
-.jsprocket.jps-look.jps-look.jps-look.jps-look-hover.jps-look-hover-grayscale :is(.jps-ui-card, .jps-card, .jps-plan, .jps-counter-item, .jps-ev, .jps-quote, .jps-slider-card, .jps-stripe, .jps-tl-card, .jps-gallery-figure, .jps-tile, .jps-strip-overlay):is(:hover, :has(:focus-visible)) img { filter: none; }
+.jsprocket.jps-look.jps-look.jps-look.jps-look-hover.jps-look-hover-grayscale :is(.jps-ui-card, .jps-card, .jps-plan, .jps-counter-item, .jps-ev, .jps-quote, .jps-slider-card, .jps-stripe, .jps-tl-card, .jps-gallery-figure, .jps-strip-overlay) img { filter: grayscale(1); }
+.jsprocket.jps-look.jps-look.jps-look.jps-look-hover.jps-look-hover-grayscale :is(.jps-ui-card, .jps-card, .jps-plan, .jps-counter-item, .jps-ev, .jps-quote, .jps-slider-card, .jps-stripe, .jps-tl-card, .jps-gallery-figure, .jps-strip-overlay):is(:hover, :has(:focus-visible)) img { filter: none; }
 
 /* Portfolio with the title below: picture and title are one card */
 .jsprocket.jps-look.jps-look.jps-look.jps-look .jps-overlay-below .jps-gallery-figure,
@@ -386,9 +449,13 @@
 
 .jsprocket.jps-look.jps-look.jps-look.jps-look .jps-overlay-below .jps-gallery-item .jps-gallery-figure:is(:hover, :has(:focus-visible)) { transform: none; box-shadow: none; }
 
-.jsprocket.jps-look.jps-look.jps-look:not(.jps-look-bootstrap) .jps-overlay-below .jps-portfolio-link { display: block; border-radius: var(--jps-radius); }
-.jsprocket.jps-look.jps-look.jps-look:not(.jps-look-bootstrap) .jps-overlay-below:not(.jps-gap-none) .jps-portfolio-link { box-shadow: var(--jps-card-shadow, none); }
+.jsprocket.jps-look.jps-look.jps-look.jps-look .jps-overlay-below .jps-portfolio-link { display: block; border-radius: var(--jps-radius); }
+.jsprocket.jps-look.jps-look.jps-look.jps-look .jps-overlay-below:not(.jps-gap-none) .jps-portfolio-link { box-shadow: var(--jps-card-shadow, none); }
 
 .jsprocket.jps-look.jps-look.jps-look.jps-look-hover .jps-overlay-below .jps-portfolio-link { transition: transform var(--jps-hover-time) var(--jps-hover-ease), box-shadow var(--jps-hover-time) var(--jps-hover-ease); }
 .jsprocket.jps-look.jps-look.jps-look.jps-look-hover-lift .jps-overlay-below .jps-portfolio-link:is(:hover, :focus-visible) { position: relative; z-index: 1; transform: translateY(-8px); }
 .jsprocket.jps-look.jps-look.jps-look:is(.jps-look-hover-lift, .jps-look-hover-shadow) .jps-overlay-below .jps-portfolio-link:is(:hover, :focus-visible) { box-shadow: 0 6px 12px rgb(0 0 0 / .08), 0 16px 32px rgb(0 0 0 / .16); }
+
+/* Selected filters, places and the headline label stand on the button colour: the own button text colour applies here, too */
+.jsprocket.jps-look.jps-look-custom .jps-map-location[aria-pressed="true"],
+.jsprocket.jps-look.jps-look-custom .jps-headlines .jps-headlines-label { color: var(--jps-user-button-text); }

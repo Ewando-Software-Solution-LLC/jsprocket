@@ -4,6 +4,11 @@
     <title>COM_JSPROCKET_LAYOUT_STRIPS</title>
     <description>COM_JSPROCKET_LAYOUT_STRIPS_DESC</description>
 
+    <!-- Fields of the general forms this layout does not use: not shown in the backend, saved values are kept -->
+    <unused>
+        <item>tags,tag_ids,date_start,date_end</item>
+    </unused>
+
     <themes>
         <theme name="default">COM_JSPROCKET_THEME_OVERLAY</theme>
         <theme name="cards">COM_JSPROCKET_THEME_CARDS</theme>
@@ -61,7 +66,7 @@
             <option value="0">JNO</option>
             <option value="1">JYES</option>
         </field>
-        <field name="strips_interval" type="number" label="COM_JSPROCKET_INTERVAL_LABEL" default="5" min="2" max="60" filter="integer" showon="strips_autoplay:1" />
+        <field name="strips_interval" type="number" label="COM_JSPROCKET_INTERVAL_LABEL" description="COM_JSPROCKET_INTERVAL_DESC" default="6" min="1" max="120" filter="integer" showon="strips_autoplay:1" />
         <field name="strips_show_text" type="radio" label="COM_JSPROCKET_SHOW_TEXT_LABEL" layout="joomla.form.field.radio.switcher" default="1" filter="integer">
             <option value="0">JHIDE</option>
             <option value="1">JSHOW</option>

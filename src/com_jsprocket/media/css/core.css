@@ -119,7 +119,7 @@
 /* ------------------------------------------------------------------------------------------
  * Display option "Titles: hide" – titles stay available to screen readers
  * ---------------------------------------------------------------------------------------- */
-.jps-no-titles :is(.card-title, .card-subtitle, .jps-subtitle, .jps-grid-title, .jps-strip-title, .jps-tile-title, .jps-slider-title, .jps-slider-content-title, .jps-features-title, .jps-panel-title, .jps-accordion-title):not(.stretched-link) {
+.jps-no-titles :is(.card-title, .card-subtitle, .jps-subtitle, .jps-grid-title, .jps-strip-title, .jps-slider-title, .jps-slider-content-title, .jps-features-title, .jps-panel-title, .jps-accordion-title, .jps-overlap-title, .jps-portfolio-title, .jps-stripe-title):not(.stretched-link) {
   position: absolute !important;
   width: 1px !important;
   height: 1px !important;
@@ -139,22 +139,6 @@
 /* ------------------------------------------------------------------------------------------
  * Helper classes for the "CSS class" option
  * ---------------------------------------------------------------------------------------- */
-
-/* Dark surface, e.g. for white logos */
-.jsprocket.jps-surface-dark {
-  --jps-surface: #1d2238;
-  padding: clamp(1rem, 4cqi, 2.5rem);
-  color: #fff;
-  background: var(--jps-surface);
-  border-radius: var(--jps-radius);
-}
-
-/* Light surface, e.g. for dark logos */
-.jsprocket.jps-surface-light {
-  padding: clamp(1rem, 4cqi, 2.5rem);
-  background: #f3f4f8;
-  border-radius: var(--jps-radius);
-}
 
 /* Logos: never cropped, no card frame, slightly dimmed until hover */
 .jps-logos :is(.card, .jps-card) {
@@ -220,3 +204,12 @@
   --bs-btn-disabled-color: var(--bs-body-color);
   --bs-btn-disabled-border-color: color-mix(in srgb, var(--bs-body-color) 30%, transparent);
 }
+
+/* Another heading level (option "Heading"): the class h3 keeps the size, these rules the distances of the layout */
+.jsprocket :is(.jps-slider-heading, .jps-strip-title, .jps-stripe-title, .jps-plan-title, .accordion-header).h3 { margin: 0; }
+.jsprocket .jps-grid-title.h3 { margin-bottom: .25rem; }
+.jsprocket .jps-ev-title.h3 { margin: 0 0 .35rem; }
+.jsprocket .jps-tl-title.h3 { margin: 0 0 .4rem; }
+.jsprocket .jps-map-card-title.h3 { margin-bottom: .5rem; }
+.jsprocket .jps-video-title.h3 { margin: 0 0 .35rem; }
+.jsprocket .jps-videos-grid .jps-video-title.h3 { font-size: 1.05rem; line-height: 1.15; }

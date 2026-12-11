@@ -333,3 +333,17 @@ a.jps-picker-card:focus-visible {
   flex: 0 1 22rem;
 }
 
+/* Icon of an entry: preview, buttons and the dialog with all icons */
+.jps-iconfield { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+.jps-iconfield-preview { display: grid; place-items: center; width: 3rem; height: 3rem; font-size: 1.5rem; border: 1px solid var(--template-bg-dark-20, #cfd4da); border-radius: .375rem; cursor: pointer; }
+.jps-icons { width: min(48rem, calc(100vw - 2rem)); height: min(40rem, calc(100vh - 2rem)); padding: 1.25rem; color: var(--body-color, #22262a); background: var(--body-bg, #fff); border: 0; border-radius: .5rem; box-shadow: 0 1rem 4rem rgb(0 0 0 / .35); }
+.jps-icons[open] { display: flex; flex-direction: column; gap: 1rem; }
+.jps-icons::backdrop { background: rgb(0 0 0 / .5); }
+.jps-icons-head { display: flex; gap: 1rem; align-items: center; }
+.jps-icons-tabs { flex-wrap: wrap; align-self: flex-start; }
+.jps-icons-status { margin: 0; }
+.jps-icons-status:empty { display: none; }
+.jps-icons-grid { flex: 1; display: grid; grid-template-columns: repeat(auto-fill, minmax(3.5rem, 1fr)); gap: .4rem; align-content: start; overflow-y: auto; padding: .2rem; }
+.jps-icons-item { display: grid; place-items: center; aspect-ratio: 1; padding: 0; font-size: 1.5rem; color: inherit; background: none; border: 1px solid var(--template-bg-dark-10, #dfe3e7); border-radius: .375rem; content-visibility: auto; }
+.jps-icons-item:is(:hover, :focus-visible) { border-color: var(--template-link-color, #2a69b8); outline: 2px solid var(--template-link-color, #2a69b8); outline-offset: -2px; }
+.jps-icons-item.is-selected { color: #fff; background: var(--template-link-color, #2a69b8); }

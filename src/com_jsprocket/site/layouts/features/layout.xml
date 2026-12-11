@@ -4,6 +4,11 @@
     <title>COM_JSPROCKET_LAYOUT_FEATURES</title>
     <description>COM_JSPROCKET_LAYOUT_FEATURES_DESC</description>
 
+    <!-- Fields of the general forms this layout does not use: not shown in the backend, saved values are kept -->
+    <unused>
+        <item>tags,tag_ids,date_start,date_end</item>
+    </unused>
+
     <themes>
         <theme name="slideshow">COM_JSPROCKET_THEME_SLIDESHOW</theme>
         <theme name="showcase">COM_JSPROCKET_THEME_SHOWCASE</theme>
@@ -15,7 +20,7 @@
     </assets>
 
     <params>
-        <field name="features_height" type="list" label="COM_JSPROCKET_FEATURES_HEIGHT_LABEL" description="COM_JSPROCKET_FEATURES_HEIGHT_DESC" default="60vh">
+        <field name="features_height" type="list" label="COM_JSPROCKET_FEATURES_HEIGHT_LABEL" description="COM_JSPROCKET_FEATURES_HEIGHT_DESC" default="60vh" showon=".theme:slideshow">
             <option value="auto">COM_JSPROCKET_HEIGHT_AUTO</option>
             <option value="400px">400 px</option>
             <option value="600px">600 px</option>
@@ -41,7 +46,7 @@
             <option value="0">JNO</option>
             <option value="1">JYES</option>
         </field>
-        <field name="features_interval" type="number" label="COM_JSPROCKET_INTERVAL_LABEL" description="COM_JSPROCKET_INTERVAL_DESC" default="6" min="2" max="60" filter="integer" showon="features_autoplay:1" />
+        <field name="features_interval" type="number" label="COM_JSPROCKET_INTERVAL_LABEL" description="COM_JSPROCKET_INTERVAL_DESC" default="6" min="1" max="120" filter="integer" showon="features_autoplay:1" />
         <field name="features_pause_hover" type="radio" label="COM_JSPROCKET_PAUSE_HOVER_LABEL" layout="joomla.form.field.radio.switcher" default="1" filter="integer" showon="features_autoplay:1">
             <option value="0">JNO</option>
             <option value="1">JYES</option>
@@ -59,15 +64,16 @@
             <option value="center">COM_JSPROCKET_POSITION_CENTER</option>
             <option value="end">COM_JSPROCKET_POSITION_RIGHT</option>
         </field>
-        <field name="features_overlay" type="radio" label="COM_JSPROCKET_FEATURES_OVERLAY_LABEL" description="COM_JSPROCKET_FEATURES_OVERLAY_DESC" layout="joomla.form.field.radio.switcher" default="1" filter="integer">
+        <field name="features_box" type="radio" label="COM_JSPROCKET_FEATURES_BOX_LABEL" description="COM_JSPROCKET_FEATURES_BOX_DESC" layout="joomla.form.field.radio.switcher" default="1" filter="integer" showon=".theme:slideshow">
             <option value="0">JNO</option>
             <option value="1">JYES</option>
         </field>
-        <field name="features_heading" type="list" label="COM_JSPROCKET_HEADING_TAG_LABEL" default="h2" validate="options">
-            <option value="h2">h2</option>
-            <option value="h3">h3</option>
-            <option value="h4">h4</option>
-            <option value="div">div</option>
+        <field name="features_box_bg" type="color" label="COM_JSPROCKET_FEATURES_BOX_BG_LABEL" description="COM_JSPROCKET_FEATURES_BOX_EMPTY_DESC" default="" format="hex" validate="color" showon=".theme:slideshow[AND]features_box:1" />
+        <field name="features_box_opacity" type="number" label="COM_JSPROCKET_FEATURES_BOX_OPACITY_LABEL" description="COM_JSPROCKET_FEATURES_BOX_OPACITY_DESC" default="90" min="0" max="100" step="5" filter="integer" showon=".theme:slideshow[AND]features_box:1" />
+        <field name="features_box_text" type="color" label="COM_JSPROCKET_LOOK_TEXT" description="COM_JSPROCKET_FEATURES_BOX_TEXT_DESC" default="" format="hex" validate="color" showon=".theme:slideshow[AND]features_box:1" />
+        <field name="features_overlay" type="radio" label="COM_JSPROCKET_FEATURES_OVERLAY_LABEL" description="COM_JSPROCKET_FEATURES_OVERLAY_DESC" layout="joomla.form.field.radio.switcher" default="1" filter="integer" showon=".theme:slideshow">
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
         </field>
     </params>
 </layout>

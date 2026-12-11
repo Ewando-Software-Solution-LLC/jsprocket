@@ -5,6 +5,12 @@
     <description>COM_JSPROCKET_LAYOUT_ICONNAV_DESC</description>
     <providers>custom</providers>
 
+    <!-- Fields of the general forms this layout does not use: not shown in the backend, saved values are kept -->
+    <unused>
+        <item>subtitle,image,image_alt,text,link_text,tags,tag_ids,date_start,date_end</item>
+        <params>heading_tag,show_image,show_link,show_title,strip_html,text_length,prepare_content</params>
+    </unused>
+
     <themes>
         <theme name="buttons">COM_JSPROCKET_THEME_ICONNAV_BUTTONS</theme>
         <theme name="bar">COM_JSPROCKET_THEME_ICONNAV_BAR</theme>
@@ -47,6 +53,6 @@
     </params>
 
     <itemfields>
-        <field name="icon" type="text" label="COM_JSPROCKET_ITEM_ICON_LABEL" description="COM_JSPROCKET_ITEM_ICON_DESC" hint="fa-solid fa-envelope" filter="string" />
+        <field name="icon" type="text" class="jps-icon-field" label="COM_JSPROCKET_ITEM_ICON_LABEL" filter="string" />
     </itemfields>
 </layout>

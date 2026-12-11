@@ -40,7 +40,8 @@ $side     = H::option($params->get('stripes_image'), ['left', 'right', 'alternat
 $width    = (int) H::option((string) $params->get('stripes_image_width', '50'), ['40', '50', '60'], '50');
 $arrows   = (bool) $params->get('stripes_arrows', 1);
 $dots     = (bool) $params->get('stripes_dots', 1);
-$autoplay = $params->get('stripes_autoplay', 0) && count($items) > $columns ? max(2, (int) $params->get('stripes_interval', 6)) * 1000 : 0;
+$autoplay = $params->get('stripes_autoplay', 0) && count($items) > $columns ? max(1, (int) $params->get('stripes_interval', 6)) * 1000 : 0;
+[$heading, $headingClass] = H::heading($params, 'h3');
 ?>
 <div class="jps-portfolio jps-portfolio-stripes jps-stripes-design-<?php echo $stripeDesign; ?> jps-stripes-density-<?php echo $stripeDensity; ?> jps-stripes-align-<?php echo $stripeAlign; ?> jps-stripes-cols-<?php echo $columns; ?>"
      <?php echo $modal ? 'data-jps-modal data-modal-style="' . $modalStyle . '"' : ''; ?>
@@ -69,7 +70,7 @@ $autoplay = $params->get('stripes_autoplay', 0) && count($items) > $columns ? ma
                                 <?php if ($item->subtitle !== '') : ?>
                                     <p class="jps-portfolio-meta"><?php echo H::e($item->subtitle); ?></p>
                                 <?php endif; ?>
-                                <h3 class="jps-stripe-title"><a <?php echo $mainLink; ?>><?php echo H::e($item->title); ?></a></h3>
+                                <<?php echo $heading; ?> class="jps-stripe-title<?php echo $headingClass; ?>"><a <?php echo $mainLink; ?>><?php echo H::e($item->title); ?></a></<?php echo $heading; ?>>
                                 <?php if ($item->text !== '') : ?>
                                     <div class="jps-text jps-stripe-text"><?php echo $item->text; ?></div>
                                 <?php endif; ?>

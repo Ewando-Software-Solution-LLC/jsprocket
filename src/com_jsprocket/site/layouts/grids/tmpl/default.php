@@ -28,6 +28,7 @@ $columns  = max(2, min(6, (int) $params->get('grids_columns', 3)));
 $ratio    = H::option($params->get('grids_ratio'), ['1/1', '4/3', '3/2', '16/9', '3/4'], '4/3');
 $hover    = H::option($params->get('grids_hover'), ['zoom', 'lift', 'tilt', 'grayscale', 'none'], 'zoom');
 $showText = (bool) $params->get('grids_show_text', 1);
+[$heading, $headingClass] = H::heading($params, 'h3');
 ?>
 <ul class="jps-grids jps-cols-<?php echo $columns; ?> jps-hover-<?php echo $hover; ?>" style="--jps-ratio: <?php echo $ratio; ?>">
     <?php foreach ($items as $i => $item) :
@@ -43,13 +44,13 @@ $showText = (bool) $params->get('grids_show_text', 1);
                     <?php endif; ?>
                 </div>
                 <figcaption class="jps-grid-caption jps-ui-body card-body">
-                    <h3 class="jps-grid-title">
+                    <<?php echo $heading; ?> class="jps-grid-title<?php echo $headingClass; ?>">
                         <?php if ($item->link !== '') : ?>
                             <a class="stretched-link" <?php echo H::linkAttributes($item); ?>><?php echo H::e($item->title); ?></a>
                         <?php else : ?>
                             <?php echo H::e($item->title); ?>
                         <?php endif; ?>
-                    </h3>
+                    </<?php echo $heading; ?>>
                     <?php if ($item->subtitle !== '') : ?>
                         <p class="jps-subtitle"><?php echo H::e($item->subtitle); ?></p>
                     <?php endif; ?>

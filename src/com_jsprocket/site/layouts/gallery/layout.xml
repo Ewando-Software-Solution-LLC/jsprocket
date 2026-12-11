@@ -7,6 +7,12 @@
     <!-- Content sources offered in the backend (default: custom articles) -->
     <providers>content images</providers>
 
+    <!-- Fields of the general forms this layout does not use: not shown in the backend, saved values are kept -->
+    <unused>
+        <item>link_url,link_text,link_target,tags,tag_ids,date_start,date_end</item>
+        <params>heading_tag,show_link,strip_html</params>
+    </unused>
+
     <themes>
         <theme name="grid">COM_JSPROCKET_THEME_GALLERY_GRID</theme>
         <theme name="masonry">COM_JSPROCKET_THEME_GALLERY_MASONRY</theme>
@@ -25,7 +31,7 @@
             <option value="5">5</option>
             <option value="6">6</option>
         </field>
-        <field name="gallery_ratio" type="list" label="COM_JSPROCKET_MOSAIC_RATIO_LABEL" description="COM_JSPROCKET_GALLERY_RATIO_DESC" default="1/1">
+        <field name="gallery_ratio" type="list" label="COM_JSPROCKET_MOSAIC_RATIO_LABEL" description="COM_JSPROCKET_GALLERY_RATIO_DESC" default="1/1" showon=".theme:grid">
             <option value="1/1">1:1</option>
             <option value="4/3">4:3</option>
             <option value="3/2">3:2</option>

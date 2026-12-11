@@ -76,7 +76,8 @@ abstract class AbstractProvider implements ProviderInterface
      */
     protected function resolveImage(string $value): array
     {
-        if ($value === '') {
+        // Pictures are also link targets (lightbox), so an address with script code is never used
+        if ($value === '' || preg_match('#^(?:javascript|vbscript|data(?!:image/))\s*:#i', (string) preg_replace('/[\x00-\x20]+/', '', $value))) {
             return ['', 0, 0];
         }
 
@@ -99,6 +100,22 @@ abstract class AbstractProvider implements ProviderInterface
         }
 
         return [(string) $image->url, $width, $height];
+    }
+
+    /**
+     * SQL condition: no parent of the category (table alias) is unpublished. Joomla hides the content of a
+     * category whose parent is unpublished, although the category itself still counts as published.
+     */
+    public static function parentsPublished(DatabaseInterface $db, string $alias): string
+    {
+        $query = $db->createQuery()
+            ->select('1')
+            ->from($db->quoteName('#__categories', 'jps_parent'))
+            ->where($db->quoteName('jps_parent.lft') . ' < ' . $db->quoteName($alias . '.lft'))
+            ->where($db->quoteName('jps_parent.rgt') . ' > ' . $db->quoteName($alias . '.rgt'))
+            ->where($db->quoteName('jps_parent.published') . ' <> 1');
+
+        return 'NOT EXISTS (' . $query . ')';
     }
 
     protected function now(): string

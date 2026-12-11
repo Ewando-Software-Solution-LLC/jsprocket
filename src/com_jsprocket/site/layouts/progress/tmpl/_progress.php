@@ -31,9 +31,9 @@ $columns  = $columns >= 1 && $columns <= 6 ? $columns : ($rings ? min(4, \count(
 $size     = H::option($params->get('progress_size'), ['s', 'm', 'l'], 'm');
 $showVal  = (bool) $params->get('progress_value', 1);
 $duration = max(0, min(5000, (int) $params->get('progress_duration', 1600)));
-$classes  = ['jps-progress', $rings ? 'jps-progress-rings' : 'jps-progress-bars', 'jps-size-' . $size];
+$classes  = ['jps-progress', $rings ? 'jps-progress-rings' : 'jps-progress-bars', 'jps-size-' . $size, $params->get('progress_card', 1) ? '' : 'jps-progress-plain'];
 ?>
-<div class="<?php echo implode(' ', $classes); ?>" style="--jps-columns: <?php echo $columns; ?>; --jps-progress-duration: <?php echo $duration; ?>ms"
+<div class="<?php echo implode(' ', array_filter($classes)); ?>" style="--jps-columns: <?php echo $columns; ?>; --jps-progress-duration: <?php echo $duration; ?>ms"
      data-jps-counter data-duration="<?php echo $duration; ?>">
     <?php foreach ($items as $i => $item) :
         $value   = max(0, min(100, (int) $item->get('value', 0)));
@@ -42,6 +42,8 @@ $classes  = ['jps-progress', $rings ? 'jps-progress-rings' : 'jps-progress-bars'
         $color   = preg_match('/^#(?:[0-9a-f]{3}|[0-9a-f]{6})$/i', $color) ? $color : '';
         $labelId = $id . '-progress-' . $i;
         $style   = '--jps-value: ' . $value . ($color !== '' ? '; --jps-progress-color: ' . $color : '');
+        // Rings: a longer text of its own is set smaller, so it stays inside the ring
+        $style  .= $rings && mb_strlen($text) > 6 ? '; --jps-ring-text: ' . round(max(.5, 6 / mb_strlen($text)), 2) : '';
         $number  = $text !== ''
             ? '<span class="jps-progress-number">' . H::e($text) . '</span>'
             : '<span class="jps-progress-number"><span data-jps-count="' . $value . '" data-decimals="0">' . $value . '</span>' . H::e(Text::_('COM_JSPROCKET_PERCENT_SIGN')) . '</span>';

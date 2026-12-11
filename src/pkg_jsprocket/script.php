@@ -138,6 +138,37 @@ return new class () implements ServiceProviderInterface {
                         JPATH_SITE . '/components/com_jsprocket/src/Helper/StyleHelper.php',
                         JPATH_ROOT . '/media/com_jsprocket/css/modern.css',
                         JPATH_ADMINISTRATOR . '/components/com_jsprocket/forms/providers/articles.xml',
+                        // 0.30.9
+                        JPATH_SITE . '/components/com_jsprocket/layouts/mosaic/tmpl/gallery.php',
+                        JPATH_SITE . '/components/com_jsprocket/layouts/mosaic/tmpl/gallery.svg',
+                        // 0.30.3
+                        JPATH_SITE . '/components/com_jsprocket/layouts/slider/tmpl/editorial.php',
+                        JPATH_SITE . '/components/com_jsprocket/layouts/slider/tmpl/editorial.svg',
+                        JPATH_SITE . '/components/com_jsprocket/layouts/tables/tmpl/header.php',
+                        JPATH_SITE . '/components/com_jsprocket/layouts/tables/tmpl/header.svg',
+                        // 0.30.2: themes that looked the same in the new designs (layout.xml: replaces)
+                        JPATH_SITE . '/components/com_jsprocket/layouts/counter/tmpl/default.php',
+                        JPATH_SITE . '/components/com_jsprocket/layouts/counter/tmpl/default.svg',
+                        JPATH_SITE . '/components/com_jsprocket/layouts/counter/tmpl/outline.php',
+                        JPATH_SITE . '/components/com_jsprocket/layouts/counter/tmpl/outline.svg',
+                        JPATH_SITE . '/components/com_jsprocket/layouts/tables/tmpl/minimal.php',
+                        JPATH_SITE . '/components/com_jsprocket/layouts/tables/tmpl/minimal.svg',
+                        JPATH_SITE . '/components/com_jsprocket/layouts/tables/tmpl/outline.php',
+                        JPATH_SITE . '/components/com_jsprocket/layouts/tables/tmpl/outline.svg',
+                        JPATH_SITE . '/components/com_jsprocket/layouts/tables/tmpl/gradient.php',
+                        JPATH_SITE . '/components/com_jsprocket/layouts/tables/tmpl/gradient.svg',
+                        JPATH_SITE . '/components/com_jsprocket/layouts/headlines/tmpl/dark.php',
+                        JPATH_SITE . '/components/com_jsprocket/layouts/headlines/tmpl/dark.svg',
+                        JPATH_SITE . '/components/com_jsprocket/layouts/headlines/tmpl/outline.php',
+                        JPATH_SITE . '/components/com_jsprocket/layouts/headlines/tmpl/outline.svg',
+                        JPATH_SITE . '/components/com_jsprocket/layouts/headlines/tmpl/gradient.php',
+                        JPATH_SITE . '/components/com_jsprocket/layouts/headlines/tmpl/gradient.svg',
+                        JPATH_SITE . '/components/com_jsprocket/layouts/offsetcards/tmpl/dark.php',
+                        JPATH_SITE . '/components/com_jsprocket/layouts/offsetcards/tmpl/dark.svg',
+                        JPATH_SITE . '/components/com_jsprocket/layouts/offsetcards/tmpl/outline.php',
+                        JPATH_SITE . '/components/com_jsprocket/layouts/offsetcards/tmpl/outline.svg',
+                        JPATH_SITE . '/components/com_jsprocket/layouts/slider/tmpl/overlay_dark.php',
+                        JPATH_SITE . '/components/com_jsprocket/layouts/slider/tmpl/overlay_dark.svg',
                     ];
 
                     foreach ($files as $file) {

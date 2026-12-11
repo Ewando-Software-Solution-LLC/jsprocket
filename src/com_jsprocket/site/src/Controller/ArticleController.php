@@ -24,6 +24,7 @@ use Joomla\Component\Content\Site\Helper\RouteHelper;
 use Joomla\Database\DatabaseInterface;
 use Joomla\Database\ParameterType;
 use Joomla\Registry\Registry;
+use JoomlaPlates\Component\JSprocket\Site\Provider\AbstractProvider;
 
 /**
  * Article content for the portfolio modal:
@@ -31,7 +32,7 @@ use Joomla\Registry\Registry;
  *   index.php?option=com_jsprocket&task=article.show&id=<article id>
  *
  * Returns JSON {title, category, date, image, imageAlt, html, url}. Only articles a visitor could also
- * open as a normal page are delivered (published, in time, view access, published category, language).
+ * open as a normal page are delivered (published, in time, view access, published category including its parents, language).
  */
 class ArticleController extends BaseController
 {
@@ -40,7 +41,8 @@ class ArticleController extends BaseController
     public function show(): void
     {
         $app = Factory::getApplication();
-        $id  = $this->input->getInt('id');
+        $id  = $this->input->get('id');
+        $id  = \is_scalar($id) ? (int) $id : 0;
 
         $article = $id > 0 ? $this->loadArticle($id) : null;
 
@@ -130,6 +132,7 @@ class ArticleController extends BaseController
             ->where($db->quoteName('a.id') . ' = :id')
             ->where($db->quoteName('a.state') . ' = 1')
             ->where($db->quoteName('c.published') . ' = 1')
+            ->where(AbstractProvider::parentsPublished($db, 'c'))
             ->whereIn($db->quoteName('a.access'), $levels)
             ->whereIn($db->quoteName('c.access'), $levels)
             ->where('(' . $db->quoteName('a.publish_up') . ' IS NULL OR ' . $db->quoteName('a.publish_up') . ' <= :up)')
@@ -152,6 +155,7 @@ class ArticleController extends BaseController
         $app->setHeader('status', (string) $status, true);
         $app->setHeader('Content-Type', 'application/json; charset=utf-8', true);
         $app->setHeader('X-Robots-Tag', 'noindex', true);
+        $app->setHeader('X-Content-Type-Options', 'nosniff', true);
         $app->sendHeaders();
 
         echo json_encode($data, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);

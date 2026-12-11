@@ -4,6 +4,11 @@
     <title>COM_JSPROCKET_LAYOUT_SLIDERS</title>
     <description>COM_JSPROCKET_LAYOUT_SLIDERS_DESC</description>
 
+    <!-- Fields of the general forms this layout does not use: not shown in the backend, saved values are kept -->
+    <unused>
+        <item>tags,tag_ids,date_start,date_end</item>
+    </unused>
+
     <themes>
         <theme name="default">COM_JSPROCKET_THEME_ACCORDION</theme>
     </themes>

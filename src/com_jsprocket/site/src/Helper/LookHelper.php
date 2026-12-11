@@ -15,12 +15,12 @@ namespace JoomlaPlates\Component\JSprocket\Site\Helper;
 use Joomla\Registry\Registry;
 
 /**
- * The design of a widget: "bootstrap" (template), "light", "dark" or "custom" (own values).
+ * The design of a widget: "light", "dark" or "custom" (own values).
  * Empty custom values come from the template; readable text colours are chosen automatically.
  */
 final class LookHelper
 {
-    public const LOOKS = ['bootstrap', 'light', 'dark', 'custom'];
+    public const LOOKS = ['light', 'dark', 'custom'];
 
     /** Fixed navigations have a few colours of their own and no cards – no design choice */
     private const WITHOUT = ['iconnav', 'floating', 'dotnav'];
@@ -35,7 +35,7 @@ final class LookHelper
         'lists'       => ['look_card_hover'],
         'sliders'     => ['look_card_bg', 'look_card_text', 'look_card_hover'],
         'gallery'     => ['look_card_bg', 'look_card_text'],
-        'video'       => ['look_card_bg', 'look_card_text', 'look_card_hover'],
+        'video'       => ['look_card_hover'],
         'map'         => ['look_card_hover'],
         'offsetcards' => ['look_card_hover'],
         'timeline'    => [],
@@ -72,20 +72,12 @@ final class LookHelper
         return \in_array('look_card_hover', $hidden, true) ? [...$hidden, 'look_hover_speed'] : $hidden;
     }
 
-    /** Design saved in the widget, '' = design of the component options. Old settings: Template → Bootstrap, Modern → Light. */
+    /** Design saved in the widget, '' = design of the component options. */
     public static function saved(Registry $params): string
     {
         $look = (string) $params->get('look', '');
 
-        if (\in_array($look, self::LOOKS, true) || $params->exists('look')) {
-            return \in_array($look, self::LOOKS, true) ? $look : '';
-        }
-
-        return match ((string) $params->get('design', '')) {
-            'template' => 'bootstrap',
-            'modern'   => 'light',
-            default    => '',
-        };
+        return \in_array($look, self::LOOKS, true) ? $look : '';
     }
 
     /** Design of the component options */
@@ -170,7 +162,7 @@ final class LookHelper
     {
         $classes = ['jps-look', 'jps-look-' . $look];
 
-        if ($look !== 'bootstrap' && \in_array($layout, self::STYLED, true)) {
+        if (\in_array($layout, self::STYLED, true)) {
             $classes[] = 'jps-styled';
         }
 
@@ -264,7 +256,7 @@ final class LookHelper
         return is_numeric($value) ? max(0, min(60, (int) $value)) . 'px' : '';
     }
 
-    private static function colour(Registry $params, string $key): string
+    public static function colour(Registry $params, string $key): string
     {
         $value = trim((string) $params->get($key, ''));
 
@@ -295,7 +287,7 @@ final class LookHelper
     }
 
     /** Black or white text – whichever is easier to read on this background */
-    private static function readable(string $background): string
+    public static function readable(string $background): string
     {
         return self::luminance($background) > .179 ? '#111111' : '#ffffff';
     }

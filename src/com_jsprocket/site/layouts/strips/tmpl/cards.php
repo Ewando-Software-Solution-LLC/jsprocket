@@ -27,6 +27,8 @@ if ($items === []) {
     return;
 }
 
+[$heading, $headingClass] = H::heading($params, 'h3');
+
 require $layoutPath . '/tmpl/_open.php';
 ?>
     <?php foreach ($items as $i => $item) :
@@ -38,7 +40,7 @@ require $layoutPath . '/tmpl/_open.php';
                     <div class="jps-media"><?php echo H::image($item, 'card-img-top'); ?></div>
                 <?php endif; ?>
                 <div class="card-body">
-                    <h3 class="card-title h5"><?php echo H::e($item->title); ?></h3>
+                    <<?php echo $heading; ?> class="card-title h5"><?php echo H::e($item->title); ?></<?php echo $heading; ?>>
                     <?php if ($item->subtitle !== '') : ?>
                         <p class="card-subtitle jps-subtitle mb-2"><?php echo H::e($item->subtitle); ?></p>
                     <?php endif; ?>

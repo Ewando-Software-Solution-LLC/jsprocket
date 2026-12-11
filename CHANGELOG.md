@@ -1,5 +1,36 @@
 # Changelog
 
+## 0.32.2 — 2026-12-11
+
+Changes since 0.30.0.
+
+### Security
+
+- Articles in a category whose parent category is unpublished are no longer delivered.
+- Publishing a widget requires the permission “Edit State”, also when saving the form.
+- Stricter handling of external content, e-mail addresses and picture addresses.
+
+### Added
+
+- Every widget now uses one of three designs: Light, Dark or Custom.
+- Common option “Heading” for entry titles: H1 to H6.
+- Icon picker: choose icons from a searchable list instead of typing class names.
+- Slideshow: field behind the text with its own colour and opacity.
+- Progress, Tabs and Timeline: switch for the background.
+
+### Changed
+
+- Clearer Tables with a highlighted plan; Video shows video and text in one card; Mosaic is now for cards, Gallery for pictures.
+- Themes that looked the same were removed. Widgets that used one of them switch to the matching theme.
+- Options are shown only where they have an effect; times are entered in seconds; filters look the same in all layouts.
+- Documentation completely revised, with new pictures for every theme.
+
+### Fixed
+
+- Portfolio: the pop-up opens again for entries that link to another website.
+- Progress rings: long texts fit into the ring. Headlines: the date is hidden on phones.
+- Invalid requests show “page not found” instead of an error.
+
 ## 0.25.1 — 2026-12-08
 
 ### Added

@@ -31,19 +31,20 @@ $style     = H::option($params->get('tabs_style'), ['tabs', 'pills', 'underline'
 $imagePos  = H::option($params->get('tabs_image_position'), ['top', 'left', 'right'], 'right');
 $fade      = (bool) $params->get('tabs_fade', 1);
 $showTitle = (bool) $params->get('tabs_show_title', 1);
-$autoplay  = count($items) > 1 && $params->get('tabs_autoplay', 0) ? max(2, (int) $params->get('tabs_interval', 6)) * 1000 : 0;
+$autoplay  = count($items) > 1 && $params->get('tabs_autoplay', 0) ? max(1, (int) $params->get('tabs_interval', 6)) * 1000 : 0;
 
 $tabTheme  = H::option($theme ?? '', ['default', 'cards', 'segmented', 'outline', 'accent'], 'default');
-$panel     = H::option($params->get('tabs_panel'), ['auto', 'none', 'card', 'tinted'], 'auto');
+$plain     = !$params->get('tabs_card', 1);
 $density   = H::option($params->get('tabs_density'), ['normal', 'compact', 'spacious'], 'normal');
 $align     = H::option($params->get('tabs_align'), ['start', 'center', 'stretch'], 'start');
-$appearance = ' jps-tabs-design-' . $tabTheme . ' jps-tabs-panel-' . $panel
+$appearance = ' jps-tabs-design-' . $tabTheme . ($plain ? ' jps-tabs-plain' : '')
     . ' jps-tabs-density-' . $density . ' jps-tabs-align-' . $align;
 
 // Classic tabs look odd vertically – use pills on the left.
 if ($position === 'left' && $style === 'tabs') {
     $style = 'pills';
 }
+[$heading, $headingClass] = H::heading($params, 'h3');
 ?>
 <div class="jps-tabs jps-tabs-<?php echo $position; ?> jps-tabs-style-<?php echo $style; ?><?php echo $appearance; ?>"<?php echo $autoplay ? ' data-jps-autoplay="' . $autoplay . '"' : ''; ?>>
     <div class="nav nav-<?php echo $style; ?> jps-tabs-nav" role="tablist"<?php echo $position === 'left' ? ' aria-orientation="vertical"' : ''; ?>>
@@ -71,7 +72,7 @@ if ($position === 'left' && $style === 'tabs') {
                     <?php endif; ?>
                     <div class="jps-content">
                         <?php if ($showTitle) : ?>
-                            <h3 class="jps-panel-title"><?php echo H::e($item->title); ?></h3>
+                            <<?php echo $heading; ?> class="jps-panel-title<?php echo $headingClass; ?>"><?php echo H::e($item->title); ?></<?php echo $heading; ?>>
                         <?php endif; ?>
                         <?php if ($item->subtitle !== '') : ?>
                             <p class="jps-subtitle"><?php echo H::e($item->subtitle); ?></p>

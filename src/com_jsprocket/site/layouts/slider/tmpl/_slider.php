@@ -12,7 +12,7 @@ require dirname($layoutPath).'/portfolio/tmpl/_common.php';
 $tags=[];foreach($items as$item)foreach($item->tags as$tag)$tags[$tag['key']]=$tag['title'];
 $columns=max(1,min(4,(int)$params->get('slider_columns',3)));
 $ratio=H::option($params->get('slider_ratio'),['4/3','3/2','16/9','1/1'],'4/3');
-$overlay = in_array($theme, ['overlay_dark', 'overlay_light'], true);
+$overlay = $theme === 'overlay_light';
 $trigger = H::option($params->get('slider_overlay_trigger'), ['always','appear','hover'], 'always');
 $effect = H::option($params->get('slider_overlay_effect'), ['fade','up','down','left','right'], 'up');
 $hover = H::option($params->get('slider_image_hover'), ['none','zoom','dim','zoom_dim'], 'none');
@@ -23,7 +23,7 @@ $zoom = max(100,min(140,(int)$params->get('slider_zoom',108))) / 100;
 $brightness = max(30,min(100,(int)$params->get('slider_brightness',70))) / 100;
 $duration = max(150,min(1500,(int)$params->get('slider_overlay_duration',450)));
 $delay = max(0,min(1000,(int)$params->get('slider_overlay_delay',100)));
-$heading=H::option($params->get('slider_heading'),['h2','h3','h4'],'h3');
+[$heading] = H::heading($params, 'h3');
 ?>
 <div class="jps-slider jps-slider-<?php echo H::e($theme); ?><?php echo $overlay?' jps-slider-is-overlay':''; ?><?php echo $params->get('slider_center',0)?' jps-slider-centered':''; ?>" data-jps-slider
  data-image-hover="<?php echo $hover; ?>" data-card-lift="<?php echo (int)(bool)$params->get('slider_lift',0); ?>"
@@ -31,13 +31,13 @@ $heading=H::option($params->get('slider_heading'),['h2','h3','h4'],'h3');
  data-overlay-position="<?php echo $position; ?>" data-overlay-align="<?php echo $align; ?>"
  data-filter-animation="<?php echo (int)(bool)$params->get('slider_filter_animation',1); ?>" data-filter-speed="<?php echo H::option($params->get('slider_filter_speed'), ['fast','normal','slow'], 'normal'); ?>"
  data-columns="<?php echo $columns; ?>" data-sets="<?php echo (int)$params->get('slider_sets',0); ?>" data-loop="<?php echo (int)$params->get('slider_loop',0); ?>"
- data-autoplay="<?php echo $params->get('slider_autoplay',0)?max(3,(int)$params->get('slider_interval',6))*1000:0; ?>"
+ data-autoplay="<?php echo $params->get('slider_autoplay',0)?max(1, (int) $params->get('slider_interval', 6))*1000:0; ?>"
  <?php echo $modal?'data-jps-modal data-modal-style="'.H::e($modalStyle).'"':''; ?>
  style="--slider-columns:<?php echo $columns; ?>;--slider-ratio:<?php echo $ratio; ?>;--slider-zoom:<?php echo $zoom; ?>;--slider-brightness:<?php echo $brightness; ?>;--slider-panel-opacity:<?php echo $opacity; ?>;--slider-motion:<?php echo $duration; ?>ms;--slider-panel-delay:<?php echo $delay; ?>ms">
  <?php if($params->get('slider_filter',1)&&count($tags)>1): ?>
  <div class="jps-slider-filters" role="group" aria-label="<?php echo H::e(Text::_('COM_JSPROCKET_MOSAIC_FILTER_LABEL')); ?>">
-  <button type="button" data-slider-filter="*" aria-pressed="true"><?php echo Text::_('COM_JSPROCKET_FILTER_ALL'); ?></button>
-  <?php foreach($tags as$key=>$label): ?><button type="button" data-slider-filter="<?php echo H::e($key); ?>" aria-pressed="false"><?php echo H::e($label); ?></button><?php endforeach; ?>
+  <button type="button" class="jps-filter" data-slider-filter="*" aria-pressed="true"><?php echo Text::_('COM_JSPROCKET_FILTER_ALL'); ?></button>
+  <?php foreach($tags as$key=>$label): ?><button type="button" class="jps-filter" data-slider-filter="<?php echo H::e($key); ?>" aria-pressed="false"><?php echo H::e($label); ?></button><?php endforeach; ?>
  </div><?php endif; ?>
  <div class="jps-slider-track" id="<?php echo $id; ?>-track" tabindex="0" role="region" aria-roledescription="carousel" aria-label="<?php echo H::e($widget->title); ?>">
  <?php foreach($items as$i=>$item):$hasLink=trim($item->link)!==''&&!in_array(trim($item->link),['#','/#'],true);$click=$params->get('slider_click','link')!=='none'&&($modal||$hasLink);$main=$entryLink($item,$i);$alias=$modal?'href="#'.H::e($id).'-entry-'.$i.'" data-jps-modal-alias':$main; ?>
@@ -47,7 +47,7 @@ $heading=H::option($params->get('slider_heading'),['h2','h3','h4'],'h3');
    <?php if($params->get('slider_meta',1)&&$item->subtitle!==''): ?><p class="jps-slider-meta"><?php echo H::e($item->subtitle); ?></p><?php endif; ?>
    <<?php echo $heading; ?> class="jps-slider-title"><?php if($click): ?><a <?php echo $main; ?>><?php echo H::e($item->title); ?></a><?php else:echo H::e($item->title);endif; ?></<?php echo $heading; ?>>
    <?php if($params->get('slider_text',1)&&$item->text!==''): ?><div class="jps-slider-text"><?php echo $item->text; ?></div><?php endif; ?>
-   <?php if($params->get('show_link',1)&&$click): ?><a class="jps-slider-more" <?php echo $alias; ?>><?php echo H::e(H::linkText($item)?:Text::_('COM_JSPROCKET_READ_MORE')); ?><span aria-hidden="true"> ↗</span></a><?php endif; ?>
+   <?php if($params->get('show_link',1)&&$click): ?><a class="jps-slider-more" <?php echo $alias; ?>><?php echo H::e(H::linkText($item)?:Text::_('COM_JSPROCKET_READ_MORE')); ?></a><?php endif; ?>
   </div>
   <?php if($click)echo $entryTemplate($item); ?>
  </article><?php endforeach; ?>

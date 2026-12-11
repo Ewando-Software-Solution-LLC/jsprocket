@@ -29,7 +29,7 @@ $e          = static fn (string $value): string => htmlspecialchars($value, ENT_
 $firstOpen  = (bool) $params->get('lists_first_open', 1);
 $alwaysOpen = (bool) $params->get('lists_always_open', 0);
 $imagePos   = in_array($params->get('lists_image_position'), ['top', 'left', 'right'], true) ? $params->get('lists_image_position') : 'left';
-$heading    = in_array($params->get('lists_heading'), ['h2', 'h3', 'h4', 'h5', 'h6'], true) ? $params->get('lists_heading') : 'h3';
+[$heading, $headingClass] = \JoomlaPlates\Component\JSprocket\Site\Helper\ItemHelper::heading($params, 'h3');
 $listDesign = in_array($theme ?? '', ['cards', 'lines', 'accent'], true) ? $theme : 'accordion';
 $accordion  = $id . '-accordion';
 ?>
@@ -41,7 +41,7 @@ $accordion  = $id . '-accordion';
         $linkText = $item->linkText !== '' ? $item->linkText : ($item->source === 'articles' ? Text::_('COM_JSPROCKET_READ_MORE') : '');
         ?>
         <div class="accordion-item jps-item" style="--jps-index: <?php echo (int) $i; ?>">
-            <<?php echo $heading; ?> class="accordion-header" id="<?php echo $headId; ?>">
+            <<?php echo $heading; ?> class="accordion-header<?php echo $headingClass; ?>" id="<?php echo $headId; ?>">
                 <button class="accordion-button<?php echo $open ? '' : ' collapsed'; ?>" type="button"
                         data-bs-toggle="collapse" data-bs-target="#<?php echo $bodyId; ?>"
                         aria-expanded="<?php echo $open ? 'true' : 'false'; ?>" aria-controls="<?php echo $bodyId; ?>">

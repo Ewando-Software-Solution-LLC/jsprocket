@@ -5,10 +5,14 @@
     <description>COM_JSPROCKET_LAYOUT_COUNTER_DESC</description>
     <providers>custom</providers>
 
+    <!-- Fields of the general forms this layout does not use: not shown in the backend, saved values are kept -->
+    <unused>
+        <item>image,image_alt,link_url,link_text,link_target,tags,tag_ids,date_start,date_end</item>
+        <params>heading_tag,show_image,show_link</params>
+    </unused>
+
     <themes>
-        <theme name="default">COM_JSPROCKET_THEME_COUNTER_PLAIN</theme>
-        <theme name="cards">COM_JSPROCKET_THEME_CARDS</theme>
-        <theme name="outline">COM_JSPROCKET_COUNTER_THEME_OUTLINE</theme>
+        <theme name="cards" replaces="default,outline">COM_JSPROCKET_THEME_CARDS</theme>
         <theme name="accent">COM_JSPROCKET_COUNTER_THEME_ACCENT</theme>
         <theme name="split">COM_JSPROCKET_COUNTER_THEME_SPLIT</theme>
         <theme name="gradient">COM_JSPROCKET_COUNTER_THEME_GRADIENT</theme>
@@ -64,6 +68,6 @@
         <field name="number" type="text" label="COM_JSPROCKET_ITEM_NUMBER_LABEL" description="COM_JSPROCKET_ITEM_NUMBER_DESC" hint="1250" filter="string" />
         <field name="prefix" type="text" label="COM_JSPROCKET_ITEM_PREFIX_LABEL" hint="€" filter="string" />
         <field name="suffix" type="text" label="COM_JSPROCKET_ITEM_SUFFIX_LABEL" hint="+" filter="string" />
-        <field name="icon" type="text" label="COM_JSPROCKET_ITEM_ICON_LABEL" description="COM_JSPROCKET_ITEM_ICON_DESC" hint="fa-solid fa-star" filter="string" />
+        <field name="icon" type="text" class="jps-icon-field" label="COM_JSPROCKET_ITEM_ICON_LABEL" filter="string" />
     </itemfields>
 </layout>

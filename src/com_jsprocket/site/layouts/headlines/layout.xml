@@ -4,12 +4,15 @@
     <title>COM_JSPROCKET_LAYOUT_HEADLINES</title>
     <description>COM_JSPROCKET_LAYOUT_HEADLINES_DESC</description>
 
+    <!-- Fields of the general forms this layout does not use: not shown in the backend, saved values are kept -->
+    <unused>
+        <item>subtitle,image,image_alt,text,link_text,tags,tag_ids,date_end</item>
+        <params>heading_tag,show_title,show_image,show_link,strip_html,text_length,prepare_content</params>
+    </unused>
+
     <themes>
         <theme name="default">COM_JSPROCKET_THEME_DEFAULT</theme>
-        <theme name="light">COM_JSPROCKET_HEADLINES_THEME_LIGHT</theme>
-        <theme name="dark">COM_JSPROCKET_HEADLINES_THEME_DARK</theme>
-        <theme name="outline">COM_JSPROCKET_HEADLINES_THEME_OUTLINE</theme>
-        <theme name="gradient">COM_JSPROCKET_HEADLINES_THEME_GRADIENT</theme>
+        <theme name="light" replaces="dark,outline,gradient">COM_JSPROCKET_HEADLINES_THEME_LIGHT</theme>
     </themes>
 
     <assets>
@@ -24,7 +27,7 @@
             <option value="fade">COM_JSPROCKET_ANIMATION_FADE</option>
             <option value="marquee">COM_JSPROCKET_HEADLINES_MODE_MARQUEE</option>
         </field>
-        <field name="headlines_interval" type="number" label="COM_JSPROCKET_INTERVAL_LABEL" default="5" min="2" max="60" filter="integer" showon="headlines_mode!:marquee" />
+        <field name="headlines_interval" type="number" label="COM_JSPROCKET_INTERVAL_LABEL" description="COM_JSPROCKET_INTERVAL_DESC" default="6" min="1" max="120" filter="integer" showon="headlines_mode!:marquee" />
         <field name="headlines_speed" type="list" label="COM_JSPROCKET_HEADLINES_SPEED_LABEL" default="normal" showon="headlines_mode:marquee">
             <option value="slow">COM_JSPROCKET_SPEED_SLOW</option>
             <option value="normal">COM_JSPROCKET_SPEED_NORMAL</option>

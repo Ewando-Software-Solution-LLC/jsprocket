@@ -277,21 +277,16 @@
 }
 .jsprocket.jps-layout-tabs .jps-tabs.jps-tabs-design-accent .nav-link.active { border-bottom-color: var(--jps-accent); }
 
-/* The panel override wins over the selected visual theme. */
-.jsprocket.jps-layout-tabs.jps-styled .jps-tabs.jps-tabs-panel-none .jps-tabs-content {
+/* Without a background behind the content: text colour of the page, not of the design's card */
+.jsprocket.jps-layout-tabs.jps-styled.jps-styled .jps-tabs.jps-tabs-plain { color: inherit; }
+.jsprocket.jps-layout-tabs.jps-styled.jps-styled.jps-styled .jps-tabs.jps-tabs-plain .jps-tabs-content {
   padding: 0;
-  border: 0;
+  color: inherit;
   background: transparent;
+  border-radius: 0;
   box-shadow: none;
 }
-.jsprocket.jps-layout-tabs.jps-styled .jps-tabs.jps-tabs-panel-card .jps-tabs-content {
-  background: var(--jps-card);
-  border: 0;
-}
-.jsprocket.jps-layout-tabs.jps-styled .jps-tabs.jps-tabs-panel-tinted .jps-tabs-content {
-  background: var(--jps-user-surface, var(--jps-surface));
-  border: 0;
-}
+.jsprocket.jps-layout-tabs.jps-styled.jps-styled .jps-tabs.jps-tabs-plain .jps-tabs-content :is(.jps-panel-title, .jps-subtitle, .jps-text, .jps-text :is(h1, h2, h3, h4, h5, h6, p, a)) { color: inherit; }
 
 /* Spacing can be changed without choosing a new palette. Normal leaves old widgets alone. */
 .jsprocket.jps-layout-tabs .jps-tabs.jps-tabs-density-compact { --jps-tabs-pad: 1rem; --jps-tabs-space: .75rem; }
@@ -400,61 +395,6 @@
 }
 .jsprocket.jps-layout-tables.jps-styled .jps-plan .btn:focus-visible { outline: 2px solid var(--jps-accent); outline-offset: 3px; }
 
-/* Four visual designs, all compatible with alignment, optional pictures and any colour scheme. */
-.jsprocket.jps-layout-tables .jps-tables.jps-tables-design-minimal .jps-plan {
-  --jps-plan-bg: var(--jps-user-surface, var(--jps-canvas));
-  border-color: transparent;
-  border-radius: calc(var(--jps-radius) * 2);
-  box-shadow: none;
-}
-.jsprocket.jps-layout-tables .jps-tables.jps-tables-design-header .jps-plan-header {
-  margin: calc(-1 * var(--jps-plan-pad)) calc(-1 * var(--jps-plan-pad)) .25rem;
-  padding: calc(var(--jps-plan-pad) + .25rem) var(--jps-plan-pad) 1.5rem;
-  border-radius: var(--jps-plan-radius) var(--jps-plan-radius) 0 0;
-  background: var(--jps-user-header-bg, var(--jps-surface-strong));
-}
-.jsprocket.jps-layout-tables .jps-tables.jps-tables-design-outline .jps-plan {
-  border-width: 1px;
-  box-shadow: none;
-}
-.jsprocket.jps-layout-tables .jps-tables.jps-tables-design-gradient .jps-plan {
-  /* Legacy gradient selection now uses a solid monochrome surface. */
-  --jps-plan-bg: var(--jps-user-surface, #1d1d1f);
-  --jps-plan-fill: var(--jps-plan-bg);
-  --jps-plan-text: var(--jps-user-text, #f5f5f7);
-  --jps-plan-heading: var(--jps-user-title, #fff);
-  --jps-plan-muted: var(--jps-user-muted, #b5b5ba);
-  --jps-button-bg: var(--jps-user-button-bg, #f5f5f7);
-  --jps-button-text: var(--jps-user-button-text, #1d1d1f);
-}
-
-/* Featured plan controls override the design's defaults. */
-.jsprocket.jps-layout-tables.jps-styled .jps-tables:is(.jps-tables-highlight-tinted, .jps-tables-highlight-filled) .jps-plan.is-highlight {
-  --jps-plan-bg: var(--jps-user-highlight-bg, color-mix(in srgb, var(--jps-ink) 4%, var(--jps-card)));
-  --jps-plan-fill: var(--jps-plan-bg);
-  --jps-plan-text: var(--jps-user-highlight-text, var(--jps-ink));
-  --jps-plan-heading: var(--jps-user-highlight-text, var(--jps-title));
-  --jps-plan-muted: var(--jps-user-highlight-text, var(--jps-muted));
-}
-.jsprocket.jps-layout-tables.jps-styled .jps-tables.jps-tables-highlight-filled .jps-plan.is-highlight {
-  --jps-plan-bg: var(--jps-user-highlight-bg, var(--jps-ink));
-  --jps-plan-text: var(--jps-user-highlight-text, var(--jps-canvas));
-  --jps-plan-heading: var(--jps-user-highlight-text, var(--jps-canvas));
-  --jps-plan-muted: var(--jps-user-highlight-text, var(--jps-canvas));
-  --jps-button-bg: var(--jps-user-button-bg, var(--jps-canvas));
-  --jps-button-text: var(--jps-user-button-text, var(--jps-ink));
-}
-.jsprocket.jps-layout-tables.jps-styled .jps-tables.jps-tables-highlight-filled .jps-plan.is-highlight .jps-plan-header {
-  background: var(--jps-user-header-bg, transparent);
-}
-/* Custom featured colours are also meaningful with the default or border-only highlight. */
-.jsprocket.jps-layout-tables.jps-styled .jps-tables:is(.jps-tables-highlight-auto, .jps-tables-highlight-outline) .jps-plan.is-highlight {
-  --jps-plan-bg: var(--jps-user-highlight-bg, var(--jps-card));
-  --jps-plan-text: var(--jps-user-highlight-text, var(--jps-ink));
-  --jps-plan-heading: var(--jps-user-highlight-text, var(--jps-title));
-  --jps-plan-muted: var(--jps-user-highlight-text, var(--jps-muted));
-}
-
 .jsprocket.jps-layout-tables .jps-tables.jps-tables-density-compact { --jps-plan-pad: 1.25rem; }
 .jsprocket.jps-layout-tables .jps-tables.jps-tables-density-spacious { --jps-plan-pad: clamp(2rem, 4cqi, 3rem); }
 .jsprocket.jps-layout-tables .jps-tables.jps-tables-density-compact .jps-plan { gap: .65rem; }
@@ -466,12 +406,6 @@
 }
 .jsprocket.jps-layout-tables .jps-tables.jps-tables-icons-none .jps-plan-features li::before { display: none; }
 
-/* With an optional image above the header, keep its vertical spacing instead of pulling it over the image. */
-.jsprocket.jps-layout-tables .jps-tables.jps-tables-design-header .jps-plan-image + .jps-plan-header {
-  margin-block-start: 0;
-  border-radius: 0;
-}
-
 /* Quiet neutral defaults, while retaining explicitly chosen custom colours. */
 .jsprocket.jps-layout-tables.jps-styled {
   --jps-palette-canvas:#f5f5f7;
@@ -482,20 +416,33 @@
   --jps-hairline:var(--jps-user-border,color-mix(in srgb,var(--jps-ink) 14%,var(--jps-card)));
 }
 .jsprocket.jps-layout-tables.jps-styled .jps-plan .jps-plan-badge {
-  position:absolute; inset-block-start:.9rem; inset-inline-start:auto; inset-inline-end:1rem; translate:none; min-height:1.75rem;
+  position:absolute; z-index:2; width:max-content; min-height:1.75rem;
   display:inline-flex; align-items:center; justify-content:center;
   padding:.25rem .75rem; border-radius:999px; font-size:.7rem; font-weight:600;
   letter-spacing:.02em; text-transform:none; box-shadow:none; line-height:1.3;
 }
-.jsprocket.jps-layout-tables.jps-styled .jps-plan { padding-block-start:calc(var(--jps-plan-pad) + 1.5rem); border-radius:16px; }
+.jsprocket.jps-layout-tables.jps-styled .jps-plan { border-radius:16px; }
+
+/* Highlighted plan: frame in the button colour and a larger card. Its contents stay in line with the other plans. */
+.jsprocket.jps-layout-tables.jps-styled .jps-plan.is-highlight {
+  z-index: 1;
+  outline: 2px solid var(--jps-user-button-bg);
+  outline-offset: -2px;
+}
+@container jps (min-width: 34rem) {
+  .jsprocket.jps-layout-tables.jps-styled .jps-tables-has-highlight.jps-tables { row-gap: 3rem; padding-block: 2rem; }
+  .jsprocket.jps-layout-tables.jps-styled .jps-plan.is-highlight { margin-block: -1rem; padding-block: calc(var(--jps-plan-pad) + 1rem); }
+}
+/* Room for the badge on the upper edge */
+.jsprocket.jps-layout-tables.jps-styled .jps-tables-slider .jps-tables-viewport { padding-block-start: 1.1rem; }
+.jsprocket.jps-layout-tables.jps-styled .jps-tables-has-highlight .jps-tables-viewport { padding-block-end: 1.5rem; }
+
 .jsprocket.jps-layout-tables.jps-styled .jps-plan-header { min-width:0; }
 .jsprocket.jps-layout-tables.jps-styled .jps-plan .jps-plan-price { margin-block:.25rem; gap:.3rem; }
 .jsprocket.jps-layout-tables.jps-styled .jps-plan .jps-plan-amount { font-variant-numeric:tabular-nums; letter-spacing:-.04em; }
 .jsprocket.jps-layout-tables.jps-styled .jps-plan .jps-plan-features li { margin:0; line-height:1.5; }
 .jsprocket.jps-layout-tables.jps-styled .jps-plan .jps-plan-action { margin-top:auto; }
 .jsprocket.jps-layout-tables.jps-styled .jps-plan .btn { display:flex; align-items:center; justify-content:center; min-height:2.75rem; border-radius:999px; font-weight:500; }
-.jsprocket.jps-layout-tables .jps-tables.jps-tables-design-gradient .jps-plan:not(.is-highlight) .jps-plan-features { border-color:#ffffff30; }
-.jsprocket.jps-layout-tables .jps-tables.jps-tables-design-gradient .jps-plan:not(.is-highlight) .jps-plan-badge { background:#f5f5f7; color:#1d1d1f; }
 
 /* Quotes: shared palette, with independently selectable presentation and visual design. */
 .jsprocket.jps-layout-quotes.jps-styled .jps-quotes {
@@ -562,10 +509,10 @@
   outline-offset: 3px;
 }
 .jsprocket.jps-layout-quotes.jps-styled .jps-quotes .jps-quotes-dots [data-bs-target] {
-  background: var(--jps-muted);
+  background-color: var(--jps-muted);
 }
 .jsprocket.jps-layout-quotes.jps-styled .jps-quotes .jps-quotes-dots .active {
-  background: var(--jps-user-active-bg, var(--jps-accent));
+  background-color: var(--jps-user-active-bg, var(--jps-accent));
 }
 
 /* Cards: simple raised testimonial cards, equally useful in a carousel and a grid. */
@@ -723,10 +670,6 @@
 }
 
 /* Fine border, accent stripe, side-by-side icon, or a quiet diagonal gradient. */
-.jsprocket.jps-layout-counter .jps-counter.jps-counter-outline .jps-counter-item {
-  border-width: 2px;
-  box-shadow: none;
-}
 .jsprocket.jps-layout-counter .jps-counter.jps-counter-accent .jps-counter-item {
   border-block-start: 4px solid var(--jps-accent);
   box-shadow: var(--jps-shadow, none);
@@ -800,7 +743,7 @@
   color: var(--jps-ev-date-ink);
   backdrop-filter: none;
 }
-.jsprocket.jps-layout-events.jps-styled .jps-events .jps-ev-date :is(.jps-ev-month, .jps-ev-weekday) { color: inherit; }
+.jsprocket.jps-layout-events.jps-styled .jps-events .jps-ev-date :is(.jps-ev-month, .jps-ev-weekday) { color: color-mix(in srgb, currentColor 60%, var(--jps-title)); }
 .jsprocket.jps-layout-events.jps-styled .jps-ev-meta { color: var(--jps-ev-meta-ink); }
 .jsprocket.jps-layout-events.jps-styled .jps-ev-meta-icon { flex: none; background: currentColor; }
 .jsprocket.jps-layout-events.jps-styled .jps-ev-meta li { background: var(--jps-ev-soft); }
@@ -841,7 +784,7 @@
 .jsprocket.jps-layout-events.jps-styled :is(.jps-cal-wd, .jps-cal-day.is-out) { background: var(--jps-surface); }
 .jsprocket.jps-layout-events.jps-styled .jps-cal-day[data-open-day]:hover { background: var(--jps-hover-bg); color: var(--jps-hover-text); }
 .jsprocket.jps-layout-events.jps-styled .jps-cal-day.is-today .jps-cal-num {
-  background: var(--jps-ev-date-bg); color: var(--jps-ev-date-ink); outline: 1px solid var(--jps-accent);
+  background: var(--jps-ev-date-bg); color: color-mix(in srgb, var(--jps-ev-date-ink) 60%, var(--jps-title)); outline: 1px solid var(--jps-accent);
 }
 .jsprocket.jps-layout-events.jps-styled .jps-cal-ev { background: var(--jps-active-bg); color: var(--jps-active-text); }
 .jsprocket.jps-layout-events.jps-styled .jps-cal-ev small { color: inherit; }
@@ -963,14 +906,11 @@
 .jsprocket.jps-layout-portfolio.jps-styled .jps-portfolio .btn:active {
   color: var(--bs-btn-active-color); background: var(--bs-btn-active-bg); border-color: var(--bs-btn-active-border-color);
 }
-.jsprocket.jps-layout-portfolio.jps-styled .jps-portfolio :is(.jps-filter, .jps-strips-nav .btn, .jps-play-toggle) {
+.jsprocket.jps-layout-portfolio.jps-styled .jps-portfolio :is(.jps-strips-nav .btn, .jps-play-toggle) {
   color: var(--jps-title); background: var(--jps-user-nav-bg, var(--jps-surface)); border-color: var(--jps-hairline);
 }
-.jsprocket.jps-layout-portfolio.jps-styled .jps-portfolio :is(.jps-filter, .jps-strips-nav .btn, .jps-play-toggle):hover {
+.jsprocket.jps-layout-portfolio.jps-styled .jps-portfolio :is(.jps-strips-nav .btn, .jps-play-toggle):hover {
   color: var(--jps-hover-text); background: var(--jps-hover-bg); border-color: var(--jps-accent);
-}
-.jsprocket.jps-layout-portfolio.jps-styled .jps-portfolio .jps-filter.active {
-  color: var(--jps-active-text); background: var(--jps-active-bg); border-color: var(--jps-accent);
 }
 .jsprocket.jps-layout-portfolio.jps-styled .jps-strips-dots button { background: var(--jps-muted); }
 .jsprocket.jps-layout-portfolio.jps-styled .jps-strips-dots button[aria-current="true"] { background: var(--jps-accent); }
@@ -1121,7 +1061,7 @@
   flex:none;
   width:calc(100% + var(--jps-plan-pad) * 2);
   aspect-ratio:4 / 3;
-  margin:0 calc(-1 * var(--jps-plan-pad)) -1rem;
+  margin:0 calc(-1 * var(--jps-plan-pad)) .25rem;
   overflow:hidden;
   border-radius:16px 16px 0 0;
 }
@@ -1131,7 +1071,6 @@
   object-fit:cover; border-radius:0;
 }
 
-.jsprocket.jps-layout-tables.jps-styled .jps-tables-design-gradient .jps-plan.is-highlight { --jps-button-bg:var(--jps-user-button-bg,var(--jps-plan-heading)); --jps-button-text:var(--jps-user-button-text,var(--jps-plan-bg)); }
 
 .jsprocket.jps-layout-tables.jps-styled .jps-tables-nav :is(.btn, .jps-play-toggle) {
   display: inline-flex;

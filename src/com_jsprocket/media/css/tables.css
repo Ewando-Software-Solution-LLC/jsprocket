@@ -34,12 +34,6 @@
 
 .jps-align-center .jps-plan { text-align: center; }
 
-@container jps (min-width: 34rem) {
-  .jps-plan.is-highlight { transform: scale(1.03); z-index: 1; }
-  .jps-tables:not(.jps-tables-hover-none) .jps-plan.is-highlight:is(:hover, :focus-within) { transform: scale(1.03) translateY(-10px); }
-}
-
-
 @media (prefers-reduced-motion: reduce) {
   .jps-tables .jps-plan { transition: none; }
   .jps-tables .jps-plan:is(:hover, :focus-within) { transform: none; }

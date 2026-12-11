@@ -164,6 +164,15 @@
                 <option value="0">JHIDE</option>
                 <option value="1">JSHOW</option>
             </field>
+            <field name="heading_tag" type="list" label="COM_JSPROCKET_HEADING_TAG_LABEL" description="COM_JSPROCKET_HEADING_TAG_DESC" default="" validate="options">
+                <option value="">COM_JSPROCKET_HEADING_TAG_DEFAULT</option>
+                <option value="h1">H1</option>
+                <option value="h2">H2</option>
+                <option value="h3">H3</option>
+                <option value="h4">H4</option>
+                <option value="h5">H5</option>
+                <option value="h6">H6</option>
+            </field>
             <field
                 name="show_link"
                 type="radio"
@@ -233,7 +242,7 @@
             </field>
         </fieldset>
         <fieldset name="look_css">
-            <field name="look_css" type="textarea" label="COM_JSPROCKET_LOOK_CSS" description="COM_JSPROCKET_LOOK_CSS_DESC" rows="6" class="font-monospace" filter="raw" hint=".jps-ui-btn { text-transform: uppercase; }" />
+            <field name="look_css" type="textarea" label="COM_JSPROCKET_LOOK_CSS" description="COM_JSPROCKET_LOOK_CSS_DESC" rows="6" class="font-monospace" filter="raw" hint=".btn { text-transform: uppercase; }" />
         </fieldset>
         <fieldset name="effects">
             <field

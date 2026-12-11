@@ -41,6 +41,7 @@ $classes[] = 'jps-events-design-' . $design;
 $classes[] = 'jps-events-density-' . $density;
 $classes[] = 'jps-events-date-' . $dateStyle;
 $classes[] = 'jps-events-meta-' . $metaStyle;
+[$heading, $headingClass] = H::heading($params, 'h3');
 ?>
 <div class="<?php echo implode(' ', array_filter($classes)); ?>" style="--jps-columns: <?php echo $columns; ?>"
      data-jps-events="<?php echo H::e($view); ?>"<?php echo $switch ? ' data-jps-events-switch' : ''; ?>
@@ -108,7 +109,7 @@ $classes[] = 'jps-events-meta-' . $metaStyle;
                     <?php if ($label !== '') : ?>
                         <p class="jps-ev-label"><?php echo H::e($label); ?></p>
                     <?php endif; ?>
-                    <h3 class="jps-ev-title"><?php echo H::e($item->title); ?></h3>
+                    <<?php echo $heading; ?> class="jps-ev-title<?php echo $headingClass; ?>"><?php echo H::e($item->title); ?></<?php echo $heading; ?>>
                     <?php if ($item->subtitle !== '') : ?>
                         <p class="jps-subtitle"><?php echo H::e($item->subtitle); ?></p>
                     <?php endif; ?>

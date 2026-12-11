@@ -42,8 +42,7 @@
             name="link_url"
             type="url"
             label="COM_JSPROCKET_ITEM_LINK_URL_LABEL"
-            filter="url"
-            validate="url"
+            filter="\JoomlaPlates\Component\JSprocket\Site\Helper\ItemHelper::filterLink"
             relative="true"
         />
         <field

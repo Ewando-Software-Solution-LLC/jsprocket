@@ -5,6 +5,17 @@
     <description>COM_JSPROCKET_LAYOUT_VIDEO_DESC</description>
     <providers>custom</providers>
 
+    <!-- Fields of the general forms this layout does not use: not shown in the backend, saved values are kept -->
+    <unused>
+        <item>image_alt,link_url,link_text,link_target,tags,tag_ids,date_start,date_end</item>
+        <params>show_link</params>
+    </unused>
+
+    <!-- Other names for general entry fields -->
+    <labels>
+        <image>COM_JSPROCKET_ITEM_PREVIEW_IMAGE_LABEL</image>
+    </labels>
+
     <themes>
         <theme name="default">COM_JSPROCKET_THEME_VIDEO_LARGE</theme>
         <theme name="grid">COM_JSPROCKET_THEME_VIDEO_GRID</theme>
@@ -23,7 +34,7 @@
             <option value="1x1">1:1</option>
             <option value="9x16">COM_JSPROCKET_VIDEO_RATIO_PORTRAIT</option>
         </field>
-        <field name="video_columns" type="list" label="COM_JSPROCKET_MOSAIC_COLUMNS_LABEL" default="3" filter="integer">
+        <field name="video_columns" type="list" label="COM_JSPROCKET_MOSAIC_COLUMNS_LABEL" default="3" filter="integer" showon=".theme:grid">
             <option value="2">2</option>
             <option value="3">3</option>
             <option value="4">4</option>
@@ -43,10 +54,6 @@
         <field name="video_autoplay" type="radio" label="COM_JSPROCKET_VIDEO_AUTOPLAY_LABEL" description="COM_JSPROCKET_VIDEO_AUTOPLAY_DESC" layout="joomla.form.field.radio.switcher" default="0" filter="integer">
             <option value="0">JNO</option>
             <option value="1">JYES</option>
-        </field>
-        <field name="video_frame" type="list" label="COM_JSPROCKET_EMBED_FRAME_LABEL" default="soft" validate="options">
-            <option value="soft">COM_JSPROCKET_EMBED_FRAME_SOFT</option>
-            <option value="plain">COM_JSPROCKET_EMBED_FRAME_PLAIN</option>
         </field>
         <field name="video_caption" type="list" label="COM_JSPROCKET_VIDEO_CAPTION_LABEL" default="below" validate="options">
             <option value="below">COM_JSPROCKET_VIDEO_CAPTION_BELOW</option>

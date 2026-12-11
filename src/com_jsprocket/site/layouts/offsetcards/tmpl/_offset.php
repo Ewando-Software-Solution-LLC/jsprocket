@@ -31,9 +31,9 @@ if ($items === []) {
 $count    = count($items);
 $carousel = $id . '-carousel';
 $autoplay = $count > 1 && (bool) $params->get('offsetcards_autoplay', 0);
-$interval = max(2, (int) $params->get('offsetcards_interval', 6)) * 1000;
+$interval = max(1, (int) $params->get('offsetcards_interval', 6)) * 1000;
 $side     = $params->get('offsetcards_caption') === 'end' ? 'right' : 'left';
-$heading  = H::option($params->get('offsetcards_heading'), ['h2', 'h3', 'h4', 'div'], 'h2');
+[$heading] = H::heading($params, 'h2');
 $classes  = ['jps-offsetcards', 'jps-offsetcards-' . H::option($theme ?? 'light', ['light','dark','outline','editorial'], 'light'), 'carousel', 'slide', 'carousel-fade', 'jps-overlap', 'jps-overlap-' . $side];
 $classes[] = $params->get('offsetcards_kenburns', 0) ? 'jps-kenburns' : '';
 $classes[] = 'jps-speed-' . H::option($params->get('offsetcards_speed'), ['slow', 'normal', 'fast'], 'normal');

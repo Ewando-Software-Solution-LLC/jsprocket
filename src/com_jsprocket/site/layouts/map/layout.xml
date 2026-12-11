@@ -5,6 +5,17 @@
     <description>COM_JSPROCKET_LAYOUT_MAP_DESC</description>
     <providers>custom</providers>
 
+    <!-- Fields of the general forms this layout does not use: not shown in the backend, saved values are kept -->
+    <unused>
+        <item>image_alt,link_url,link_text,link_target,tags,tag_ids,date_start,date_end</item>
+        <params>show_link</params>
+    </unused>
+
+    <!-- Other names for general entry fields -->
+    <labels>
+        <image>COM_JSPROCKET_ITEM_PREVIEW_IMAGE_LABEL</image>
+    </labels>
+
     <themes>
         <theme name="default">COM_JSPROCKET_THEME_MAP_CARD</theme>
     </themes>

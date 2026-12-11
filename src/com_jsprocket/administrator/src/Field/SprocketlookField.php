@@ -18,7 +18,7 @@ use Joomla\CMS\Language\Text;
 use JoomlaPlates\Component\JSprocket\Site\Helper\LookHelper;
 
 /**
- * The one design choice of a widget (Bootstrap, Light, Dark, Custom) as picture cards.
+ * The one design choice of a widget (Light, Dark, Custom) as picture cards.
  */
 class SprocketlookField extends SprocketlayoutField
 {
@@ -26,10 +26,9 @@ class SprocketlookField extends SprocketlayoutField
 
     /** page, card, line, text, button */
     private const COLOURS = [
-        'bootstrap' => ['#ffffff', '#ffffff', '#ced4da', '#6c757d', '#0d6efd'],
-        'light'     => ['#eef1f5', '#ffffff', '#ffffff', '#4b5563', '#2563eb'],
-        'dark'      => ['#f3f3f3', '#141414', '#141414', '#cfcfcf', '#2563eb'],
-        'custom'    => ['#fff4e6', '#fde2f0', '#f7b7d4', '#7a3b8f', '#e8590c'],
+        'light'  => ['#eef1f5', '#ffffff', '#ffffff', '#4b5563', '#2563eb'],
+        'dark'   => ['#f3f3f3', '#141414', '#141414', '#cfcfcf', '#2563eb'],
+        'custom' => ['#fff4e6', '#fde2f0', '#f7b7d4', '#7a3b8f', '#e8590c'],
     ];
 
     protected function getOptions(): array

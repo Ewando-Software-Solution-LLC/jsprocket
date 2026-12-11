@@ -5,7 +5,7 @@
  * @copyright   (C) 2026 Ewando LLC
  * @license     GNU General Public License version 2 or later
  *
- * Layout "counter", shared by the themes "default" and "cards".
+ * Layout "counter", shared by all themes.
  * Entry: title = label, fields number (e.g. 1250 or 4.8), prefix, suffix, icon; text = optional small text.
  * The number is in the HTML (search engines, no JavaScript); media/js/counter.js counts it up once visible.
  */

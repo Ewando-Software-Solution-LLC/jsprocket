@@ -9,6 +9,7 @@
       "name": "com_jsprocket.admin-widgets",
       "type": "script",
       "uri": "com_jsprocket/admin-widgets.js",
+      "version": "0.32.0",
       "dependencies": [
         "core"
       ],
@@ -19,12 +20,14 @@
     {
       "name": "com_jsprocket.admin",
       "type": "style",
-      "uri": "com_jsprocket/admin.css"
+      "uri": "com_jsprocket/admin.css",
+      "version": "0.32.0"
     },
     {
       "name": "com_jsprocket.core",
       "type": "style",
-      "uri": "com_jsprocket/core.css"
+      "uri": "com_jsprocket/core.css",
+      "version": "0.32.0"
     },
     {
       "name": "com_jsprocket.lists",
@@ -38,6 +41,7 @@
       "name": "com_jsprocket.features",
       "type": "style",
       "uri": "com_jsprocket/features.css",
+      "version": "0.32.0",
       "dependencies": [
         "com_jsprocket.core"
       ]
@@ -68,7 +72,7 @@
       "dependencies": [
         "com_jsprocket.core"
       ],
-      "version": "b5071861a89c"
+      "version": "0.32.0"
     },
     {
       "name": "com_jsprocket.mosaic",
@@ -112,7 +116,7 @@
       "dependencies": [
         "com_jsprocket.core"
       ],
-      "version": "9fa85f524ece"
+      "version": "0.30.6"
     },
     {
       "name": "com_jsprocket.tables",
@@ -121,7 +125,7 @@
       "dependencies": [
         "com_jsprocket.core"
       ],
-      "version": "0.30.0"
+      "version": "0.30.5"
     },
     {
       "name": "com_jsprocket.tables",
@@ -217,6 +221,7 @@
       "name": "com_jsprocket.portfolio",
       "type": "style",
       "uri": "com_jsprocket/portfolio.css",
+      "version": "0.32.0",
       "dependencies": [
         "com_jsprocket.core",
         "com_jsprocket.modal"
@@ -250,6 +255,7 @@
       "name": "com_jsprocket.embed",
       "type": "style",
       "uri": "com_jsprocket/embed.css",
+      "version": "0.31.1",
       "dependencies": [
         "com_jsprocket.core"
       ]
@@ -266,6 +272,7 @@
       "name": "com_jsprocket.counter",
       "type": "style",
       "uri": "com_jsprocket/counter.css",
+      "version": "0.31.2",
       "dependencies": [
         "com_jsprocket.core"
       ]
@@ -298,6 +305,7 @@
       "name": "com_jsprocket.timeline",
       "type": "style",
       "uri": "com_jsprocket/timeline.css",
+      "version": "0.31.6",
       "dependencies": [
         "com_jsprocket.core"
       ]
@@ -325,7 +333,7 @@
       "dependencies": [
         "com_jsprocket.core"
       ],
-      "version": "0.30.0"
+      "version": "0.32.0"
     },
     {
       "name": "com_jsprocket.offsetcards",
@@ -334,7 +342,7 @@
       "dependencies": [
         "com_jsprocket.features"
       ],
-      "version": "2bf5ce5e447c"
+      "version": "0.30.2"
     },
     {
       "name": "com_jsprocket.slider",
@@ -343,7 +351,7 @@
       "dependencies": [
         "com_jsprocket.core"
       ],
-      "version": "8a7c49dd871c"
+      "version": "0.32.0"
     },
     {
       "name": "com_jsprocket.slider",
@@ -365,7 +373,7 @@
         "com_jsprocket.core",
         "com_jsprocket.skin"
       ],
-      "version": "0.30.0"
+      "version": "0.32.0"
     }
   ]
 }

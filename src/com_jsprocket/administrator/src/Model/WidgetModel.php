@@ -62,7 +62,20 @@ class WidgetModel extends AdminModel
             $this->formLayout !== ''
         );
 
-        return $form ?: false;
+        if (!$form) {
+            return false;
+        }
+
+        // Without the permission "Edit State" nothing can be published, also not by a forged request
+        if (!$this->canPublish()) {
+            foreach (['state', 'module_published'] as $name) {
+                $form->setFieldAttribute($name, 'disabled', 'true');
+                $form->setFieldAttribute($name, 'required', 'false');
+                $form->setFieldAttribute($name, 'filter', 'unset');
+            }
+        }
+
+        return $form;
     }
 
     /**
@@ -101,6 +114,16 @@ class WidgetModel extends AdminModel
             foreach (LookHelper::hiddenOptions($layout->name) as $option) {
                 $form->removeField($option, 'params');
             }
+        }
+
+        // Portfolio: only the stripes have headings, the titles on the pictures are part of the link
+        if ($layout?->name === 'portfolio') {
+            $form->setFieldAttribute('heading_tag', 'showon', '.theme:stripes', 'params');
+        }
+
+        // General options without any effect in this layout (save() keeps their stored values)
+        foreach ($layout?->getUnused('params') ?? [] as $option) {
+            $form->removeField($option, 'params');
         }
 
         $this->injectItemForm($form, $layout);
@@ -214,6 +237,19 @@ class WidgetModel extends AdminModel
             $data['state'] = 0;
         }
 
+        if (!$this->canPublish()) {
+            unset($data['state']);
+            $module['module_published'] = 0;
+
+            if (!$isNew && ($stored = $this->getItem((int) $data['id']))) {
+                $module['module_published'] = (int) ($stored->module_published ?? 0);
+            }
+
+            if ($isNew || $app->getInput()->getCmd('task') === 'save2copy') {
+                $data['state'] = 0;
+            }
+        }
+
         if ($isNew) {
             $data['module_id'] = 0;
         } else {
@@ -233,7 +269,7 @@ class WidgetModel extends AdminModel
 
             $id = (int) $this->getState($this->getName() . '.id');
 
-            $this->saveItems($id, $items, $isNew);
+            $this->saveItems($id, $items, $isNew, (string) ($data['layout'] ?? ''));
             $this->syncModule($id, $module);
 
             $db->transactionCommit();
@@ -307,6 +343,11 @@ class WidgetModel extends AdminModel
         return $registry->get($name) ?? $registry->getDefault();
     }
 
+    private function canPublish(): bool
+    {
+        return $this->getCurrentUser()->authorise('core.edit.state', 'com_jsprocket');
+    }
+
     public function isModuleInstalled(): bool
     {
         return $this->getModuleSync()->isModuleInstalled();
@@ -327,6 +368,15 @@ class WidgetModel extends AdminModel
 
         if ($itemXml === false) {
             return;
+        }
+
+        $this->hideUnusedFields($itemXml, $layout?->getUnused('item') ?? []);
+
+        foreach ($layout?->getItemLabels() ?? [] as $name => $label) {
+            foreach ($itemXml->xpath('.//field[@name="' . $name . '"]') ?: [] as $field) {
+                $field['label']       = $label;
+                $field['description'] = preg_replace('/_LABEL$/', '_DESC', $label);
+            }
         }
 
         $extraFields = $layout?->getItemFields() ?? [];
@@ -352,6 +402,73 @@ class WidgetModel extends AdminModel
         }
 
         $fieldDom->appendChild($fieldDom->ownerDocument->importNode(dom_import_simplexml($itemXml), true));
+    }
+
+    /**
+     * Entry fields the layout does not use become hidden fields: not visible, but their values survive saving,
+     * copying and switching the layout.
+     *
+     * @param string[] $names
+     */
+    private function hideUnusedFields(\SimpleXMLElement $itemXml, array $names): void
+    {
+        foreach ($names as $name) {
+            foreach ($itemXml->xpath('.//field[@name="' . $name . '"]') ?: [] as $node) {
+                $field = dom_import_simplexml($node);
+
+                // A list of tags does not fit into one hidden field – saveItems() keeps the stored tags
+                if ($name === 'tag_ids') {
+                    $field->parentNode->removeChild($field);
+
+                    continue;
+                }
+
+                // Stored dates are UTC already; the calendar filter would shift them with every save
+                if ($field->getAttribute('type') === 'calendar') {
+                    $field->removeAttribute('filter');
+                }
+
+                $field->setAttribute('type', 'hidden');
+
+                foreach (['validate', 'layout', 'showtime', 'translateformat'] as $attribute) {
+                    $field->removeAttribute($attribute);
+                }
+
+                while ($field->firstChild !== null) {
+                    $field->removeChild($field->firstChild);
+                }
+            }
+        }
+    }
+
+    /**
+     * Was anything typed into this entry? Preset values of the layout's own fields (e.g. 80 %) do not count.
+     *
+     * @param array<string, mixed>  $core
+     * @param array<string, mixed>  $extra
+     * @param array<string, string> $defaults  Layout fields of an entry => preset value
+     */
+    private function hasContent(array $core, array $extra, array $defaults): bool
+    {
+        if (trim(strip_tags((string) ($core['text'] ?? ''))) !== '') {
+            return true;
+        }
+
+        foreach (['title', 'subtitle', 'image', 'link_url', 'date_start'] as $name) {
+            if (trim((string) ($core[$name] ?? '')) !== '') {
+                return true;
+            }
+        }
+
+        foreach ($defaults as $name => $default) {
+            $value = \is_scalar($extra[$name] ?? null) ? trim((string) $extra[$name]) : '';
+
+            if ($value !== '' && $value !== $default) {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     /**
@@ -434,8 +551,14 @@ class WidgetModel extends AdminModel
     /**
      * @param array<int|string, mixed> $rows
      */
-    private function saveItems(int $widgetId, array $rows, bool $isNew): void
+    private function saveItems(int $widgetId, array $rows, bool $isNew, string $layout = ''): void
     {
+        $defaults = [];
+
+        foreach ($this->getLayout($layout)?->getItemFields() ?? [] as $field) {
+            $defaults[(string) $field['name']] = (string) $field['default'];
+        }
+
         $keep     = [];
         $ordering = 0;
 
@@ -460,11 +583,21 @@ class WidgetModel extends AdminModel
             }
 
             // Skip rows that were added but never filled.
-            if (trim((string) ($core['title'] ?? '')) === '' && trim(strip_tags((string) ($core['text'] ?? ''))) === '' && empty($core['image'])) {
+            if (!$this->hasContent($core, $extra, $defaults)) {
                 continue;
             }
 
-            $core['tag_ids']   = implode(',', array_unique(array_filter(array_map('intval', (array) ($core['tag_ids'] ?? [])))));
+            // The tag field is not in the form when the layout does not use tags: take the stored ones (also for copies)
+            if (\array_key_exists('tag_ids', $core) || !\in_array('tag_ids', $this->getLayout($layout)?->getUnused('item') ?? [], true)) {
+                $core['tag_ids'] = implode(',', array_unique(array_filter(array_map('intval', (array) ($core['tag_ids'] ?? [])))));
+            } elseif ((int) ($row['id'] ?? 0) > 0) {
+                $source = $this->getTable('Item');
+
+                if ($source->load((int) $row['id'])) {
+                    $core['tag_ids'] = (string) $source->tag_ids;
+                }
+            }
+
             $core['tags']      = $this->normaliseTags((string) ($core['tags'] ?? ''));
             $core['state']     = (int) ($core['state'] ?? 1);
             $core['widget_id'] = $widgetId;

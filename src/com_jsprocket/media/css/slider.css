@@ -18,9 +18,6 @@
 .jsprocket .jps-slider-text > :last-child { margin-bottom:0; }
 .jsprocket .jps-slider-more { align-self:flex-start; margin-top:auto; padding:.65rem 1rem; border:1px solid var(--sl-line); border-radius:999px; color:var(--sl-ink); background:var(--sl-bg); text-decoration:none; font-size:.875rem; display:inline-flex; align-items:center; gap:.3rem; }
 .jsprocket .jps-slider :is(a,button):focus-visible { outline:2px solid currentColor; outline-offset:3px; }
-.jsprocket .jps-slider-filters { display:flex; flex-wrap:wrap; gap:.4rem; margin-bottom:1.5rem; }
-.jsprocket .jps-slider-filters button { border:1px solid #e5e5e7; border-radius:999px; background:#fff; color:#1d1d1f; padding:.55rem 1rem; font:inherit; font-size:.875rem; }
-.jsprocket .jps-slider-filters button[aria-pressed=true] { background:#1d1d1f; color:#fff; border-color:#1d1d1f; }
 .jsprocket .jps-slider-nav { display:flex; align-items:center; justify-content:center; gap:.75rem; margin-top:1rem; }
 .jsprocket .jps-slider-nav > button { display:grid; place-items:center; width:2.75rem; height:2.75rem; border:1px solid #e5e5e7; border-radius:50%; background:#fff; color:#1d1d1f; font-size:1.5rem; line-height:1; }
 .jsprocket .jps-slider-nav button:disabled { opacity:.35; cursor:default; }
@@ -28,17 +25,12 @@
 .jsprocket .jps-slider-dots { display:flex; flex-wrap:wrap; justify-content:center; gap:.4rem; }
 .jsprocket .jps-slider-dots button { border:0; padding:0; border-radius:999px; width:.5rem; height:.5rem; background:#b5b5ba; position:relative; }
 .jsprocket .jps-slider-dots button::before { content:''; position:absolute; inset:-8px; }
-.jsprocket .jps-slider-dots button[aria-current=true] { width:1.4rem; background:#1d1d1f; }
+.jsprocket .jps-slider-dots button[aria-current=true] { width:1.4rem; background:var(--jps-user-button-bg,#1d1d1f); }
 .jsprocket .jps-slider-centered .jps-slider-card { scroll-snap-align:center; }
 .jsprocket .jps-slider-centered .jps-slider-short { justify-content:center; }
-.jsprocket :is(.jps-slider-overlay_dark,.jps-slider-overlay_light) .jps-slider-card { min-height:24rem; }
-.jsprocket :is(.jps-slider-overlay_dark,.jps-slider-overlay_light) .jps-slider-media { position:absolute; inset:0; aspect-ratio:auto; }
-.jsprocket :is(.jps-slider-overlay_dark,.jps-slider-overlay_light) .jps-slider-body { flex:initial; position:relative; z-index:1; margin:clamp(.75rem,1.2cqi,1rem); margin-top:auto; border-radius:12px; background:var(--sl-bg); }
-.jsprocket .jps-slider-overlay_dark { --sl-bg:var(--jps-user-surface,#1d1d1f); --sl-ink:var(--jps-user-text,#f5f5f7); --sl-muted:var(--jps-user-muted,#b5b5ba); --sl-line:var(--jps-user-border,#424245); }
-.jsprocket .jps-slider-editorial .jps-slider-card { border:0; border-radius:0; background:transparent; }
-.jsprocket .jps-slider-editorial .jps-slider-media { border-radius:12px; }
-.jsprocket .jps-slider-editorial .jps-slider-body { padding-inline:0; }
-.jsprocket .jps-slider-editorial .jps-slider-more { border:0; padding-inline:0; background:transparent; }
+.jsprocket .jps-slider-overlay_light .jps-slider-card { min-height:24rem; }
+.jsprocket .jps-slider-overlay_light .jps-slider-media { position:absolute; inset:0; aspect-ratio:auto; }
+.jsprocket .jps-slider-overlay_light .jps-slider-body { flex:initial; position:relative; z-index:1; margin:clamp(.75rem,1.2cqi,1rem); margin-top:auto; border-radius:12px; background:var(--sl-bg); }
 @media(prefers-reduced-motion:reduce) { .jsprocket .jps-slider-track { scroll-behavior:auto; } }
 
 /* Configurable image effects. Moving the pointer across the text keeps the effect active. */

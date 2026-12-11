@@ -46,7 +46,7 @@
                 <option value="up">COM_JSPROCKET_REVEAL_UP</option>
                 <option value="zoom">COM_JSPROCKET_REVEAL_ZOOM</option>
             </field>
-                        <field name="look_css" showon="look:custom" type="textarea" label="COM_JSPROCKET_LOOK_CSS" description="COM_JSPROCKET_LOOK_CSS_DESC" rows="6" class="font-monospace" filter="raw" hint=".jps-ui-btn { text-transform: uppercase; }" />
+                        <field name="look_css" showon="look:custom" type="textarea" label="COM_JSPROCKET_LOOK_CSS" description="COM_JSPROCKET_LOOK_CSS_DESC" rows="6" class="font-monospace" filter="raw" hint=".btn { text-transform: uppercase; }" />
             </fieldset>
     <fieldset name="effects" label="COM_JSPROCKET_FIELDSET_EFFECTS" description="COM_JSPROCKET_FIELDSET_EFFECTS_DESC">
         <field

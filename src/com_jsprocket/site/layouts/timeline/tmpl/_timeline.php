@@ -30,9 +30,9 @@ if ($items === []) {
 }
 
 $align    = H::option($params->get('timeline_align'), ['alternate', 'start'], 'alternate');
-$cards    = H::option($params->get('timeline_cards'), ['shadow', 'filled', 'none'], 'shadow');
+$cards    = $params->get('timeline_card', 1) ? 'shadow' : 'none';
 $size     = H::option($params->get('timeline_date_size'), ['s', 'm', 'l'], 'm');
-$heading  = H::option($params->get('timeline_heading'), ['h2', 'h3', 'h4', 'h5', 'div'], 'h3');
+[$heading, $headingClass] = H::heading($params, 'h3');
 $color    = trim((string) $params->get('timeline_color', ''));
 $color    = preg_match('/^#(?:[0-9a-f]{3}|[0-9a-f]{6})$/i', $color) ? $color : '';
 $markers  = \in_array($theme, ['classic', 'line', 'pills', 'circles'], true);
@@ -83,7 +83,7 @@ $date = static function (array $d): string {
                     <?php echo $dateHtml; ?>
                 <?php endif; ?>
                 <?php if ($item->title !== '') : ?>
-                    <<?php echo $heading; ?> class="jps-tl-title"><?php echo H::e($item->title); ?></<?php echo $heading; ?>>
+                    <<?php echo $heading; ?> class="jps-tl-title<?php echo $headingClass; ?>"><?php echo H::e($item->title); ?></<?php echo $heading; ?>>
                 <?php endif; ?>
                 <?php if ($item->subtitle !== '') : ?>
                     <p class="jps-subtitle jps-tl-subtitle"><?php echo H::e($item->subtitle); ?></p>

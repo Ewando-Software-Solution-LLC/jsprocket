@@ -5,6 +5,12 @@
     <description>COM_JSPROCKET_LAYOUT_FLOATING_DESC</description>
     <providers>custom</providers>
 
+    <!-- Fields of the general forms this layout does not use: not shown in the backend, saved values are kept -->
+    <unused>
+        <item>subtitle,image,image_alt,text,link_text,tags,tag_ids,date_start,date_end</item>
+        <params>heading_tag,show_image,show_link,show_title,strip_html,text_length,prepare_content</params>
+    </unused>
+
     <themes>
         <theme name="slide">COM_JSPROCKET_THEME_FLOATING_SLIDE</theme>
         <theme name="expand">COM_JSPROCKET_THEME_FLOATING_EXPAND</theme>
@@ -37,7 +43,7 @@
     </params>
 
     <itemfields>
-        <field name="icon" type="text" label="COM_JSPROCKET_ITEM_ICON_LABEL" description="COM_JSPROCKET_ITEM_ICON_DESC" hint="fa-solid fa-envelope" filter="string" />
+        <field name="icon" type="text" class="jps-icon-field" label="COM_JSPROCKET_ITEM_ICON_LABEL" filter="string" />
         <field name="color" type="color" label="COM_JSPROCKET_ITEM_FB_COLOR_LABEL" description="COM_JSPROCKET_ITEM_FB_COLOR_DESC" format="hex" default="" filter="string" />
     </itemfields>
 </layout>

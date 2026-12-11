@@ -33,13 +33,12 @@ $controls = (bool) $params->get('video_controls', 1);
 $mute     = (bool) $params->get('video_mute', 0);
 $loop     = (bool) $params->get('video_loop', 0);
 $autoplay = (bool) $params->get('video_autoplay', 0);
-$frame    = H::option($params->get('video_frame'), ['soft', 'plain'], 'soft');
 $caption  = H::option($params->get('video_caption'), ['below', 'above', 'none'], 'below');
 $columns  = max(2, min(4, (int) $params->get('video_columns', 3)));
-$heading  = 'h3';
+[$heading, $headingClass] = H::heading($params, 'h3');
 $style    = '--jps-ratio: ' . $ratios[$ratioKey];
 
-$classes = ['jps-videos', $grid ? 'jps-videos-grid' : 'jps-videos-default', 'jps-video-frame-' . $frame];
+$classes = ['jps-videos', $grid ? 'jps-videos-grid' : 'jps-videos-default'];
 ?>
 <div class="<?php echo implode(' ', $classes); ?>"<?php echo $grid ? ' style="--jps-columns: ' . $columns . '"' : ''; ?>>
     <?php foreach ($items as $item) :
@@ -51,7 +50,7 @@ $classes = ['jps-videos', $grid ? 'jps-videos-grid' : 'jps-videos-default', 'jps
         <?php if ($caption !== 'none' && ($item->title !== '' || $item->text !== '')) : ?>
             <div class="jps-video-caption">
                 <?php if ($item->title !== '') : ?>
-                    <<?php echo $heading; ?> class="jps-video-title"><?php echo H::e($item->title); ?></<?php echo $heading; ?>>
+                    <<?php echo $heading; ?> class="jps-video-title<?php echo $headingClass; ?>"><?php echo H::e($item->title); ?></<?php echo $heading; ?>>
                 <?php endif; ?>
                 <?php if ($item->subtitle !== '') : ?>
                     <p class="jps-subtitle"><?php echo H::e($item->subtitle); ?></p>
@@ -63,7 +62,7 @@ $classes = ['jps-videos', $grid ? 'jps-videos-grid' : 'jps-videos-default', 'jps
         <?php endif; ?>
         <?php $captionHtml = (string) ob_get_clean(); ?>
 
-        <div class="jps-video jps-item<?php echo $ratioKey === '9x16' ? ' is-portrait' : ''; ?>">
+        <div class="jps-video jps-card jps-item<?php echo $ratioKey === '9x16' ? ' is-portrait' : ''; ?>">
             <?php echo $caption === 'above' ? $captionHtml : ''; ?>
 
             <?php if ($source === 'file') : ?>

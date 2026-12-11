@@ -2,11 +2,11 @@
 
 **23 content layouts for Joomla 5 and 6 in one extension** – sliders, tabs, accordions, galleries, tickers, pricing tables, timelines, counters, side navigations and more. Build a widget once and show it in any module position or anywhere in an article with a shortcode.
 
-![JSprocket – Features layout](docs/img/shots/features-2.webp)
+![JSprocket – Features layout](docs/img/shots/features-slideshow-light.webp)
 
 ## Features
 
-- **23 layouts** with several designs each: Slideshow, Tabs, Accordion, Mosaic, Strips, Grids, Headlines, Tables, Cards, Quotes, Gallery, Portfolio, Video, Map, Counter, Progress, Events, Timeline, Icon Nav, Floating Buttons, Dot Nav, Offset Cards and Slider.
+- **23 layouts** in several designs (Light, Dark or your own colours): Slideshow, Tabs, Accordion, Mosaic, Strips, Grids, Headlines, Tables, Cards, Quotes, Gallery, Portfolio, Video, Map, Counter, Progress, Events, Timeline, Icon Nav, Floating Buttons, Dot Nav, Offset Cards and Slider.
 - **Content sources:** your own entries (typed in the widget) or every picture of an image folder.
 - **One widget, two places:** JSprocket creates and updates its module for you, or you paste `{jsprocket id="12"}` into an article.
 - **Fits your template:** plain CSS and small JavaScript modules on top of Bootstrap 5. No jQuery, no UIkit. Works with Cassiopeia, Astroid, Helix, YOOtheme Pro and others.
@@ -42,7 +42,7 @@ This creates `dist/pkg_jsprocket.zip`, containing the component, module and cont
 
 When publishing a GitHub release, upload the current ZIP from `dist/` and its versioned copy from `dist/backup/`. Always attach `pkg_jsprocket.zip` to the latest release so the stable download link above keeps working as versions change. The package manifest inside the ZIP still contains the actual version number.
 
-This repository includes a release workflow: pushing a version tag such as `v0.25.1` builds the Free package and publishes both ZIP filenames through GitHub Actions. Update `RELEASE_NOTES.md` and the package version before tagging a new release. The tag must match the package version. Check the finished release and update the public Joomla XML with the SHA-512 of the ZIP actually published by the workflow.
+This repository includes a release workflow: pushing a version tag such as `v0.32.2` builds the Free package and publishes both ZIP filenames through GitHub Actions. Update `RELEASE_NOTES.md` and the package version before tagging a new release. The tag must match the package version. Check the finished release and update the public Joomla XML with the SHA-512 of the ZIP actually published by the workflow.
 
 ## Repository layout
 

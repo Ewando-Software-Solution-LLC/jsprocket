@@ -21,7 +21,7 @@ $appearance = ' jps-strips-design-' . $stripDesign . ' jps-strips-density-' . $s
     . ' jps-strips-align-' . $stripAlign . ' jps-strips-hover-' . $stripHover;
 $perView  = max(1, min(6, (int) $params->get('strips_per_view', 3)));
 $ratio    = H::option($params->get('strips_ratio'), ['1/1', '4/3', '3/2', '16/9', '3/4', '2/3'], '4/3');
-$autoplay = $params->get('strips_autoplay', 0) && count($items) > $perView ? max(2, (int) $params->get('strips_interval', 5)) * 1000 : 0;
+$autoplay = $params->get('strips_autoplay', 0) && count($items) > $perView ? max(1, (int) $params->get('strips_interval', 6)) * 1000 : 0;
 $showText = (bool) $params->get('strips_show_text', 1);
 ?>
 <div class="jps-strips<?php echo $appearance; ?>" data-jps-strips

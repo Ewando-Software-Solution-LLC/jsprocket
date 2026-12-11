@@ -32,11 +32,12 @@ if ($items === []) {
 $showTags = (bool) $params->get('mosaic_show_tags', 1);
 
 require $layoutPath . '/tmpl/_open.php';
+[$heading, $headingClass] = H::heading($params, 'h3');
 ?>
     <?php foreach ($items as $i => $item) :
         $hasLink = $item->link !== '' && !in_array(trim($item->link), ['#', '/#'], true);
         $linkText = $hasLink ? H::linkText($item) : '';
-        $size     = H::option($item->get('mosaic_size', ''), ['', 'wide', 'tall', 'big'], '');
+        $size     = H::option($item->get('mosaic_size', ''), ['', 'wide'], '');
         ?>
         <article class="jps-mosaic-item jps-item<?php echo $size !== '' ? ' jps-size-' . $size : ''; ?>"
                  data-tags="<?php echo H::e($item->tagKeys()); ?>"
@@ -52,13 +53,13 @@ require $layoutPath . '/tmpl/_open.php';
                 <?php endif; ?>
                 <div class="card-body">
                     <?php if ($item->title !== '') : ?>
-                        <h3 class="card-title h5">
+                        <<?php echo $heading; ?> class="card-title h5">
                             <?php if ($hasLink) : ?>
                                 <a class="stretched-link" <?php echo H::linkAttributes($item); ?>><?php echo H::e($item->title); ?></a>
                             <?php else : ?>
                                 <?php echo H::e($item->title); ?>
                             <?php endif; ?>
-                        </h3>
+                        </<?php echo $heading; ?>>
                     <?php endif; ?>
                     <?php if ($item->subtitle !== '') : ?>
                         <p class="card-subtitle jps-subtitle mb-2"><?php echo H::e($item->subtitle); ?></p>
@@ -75,7 +76,7 @@ require $layoutPath . '/tmpl/_open.php';
                             <?php endforeach; ?>
                         <?php endif; ?>
                         <?php if ($linkText !== '') : ?>
-                            <span class="jps-more-link" aria-hidden="true"><?php echo H::e($linkText); ?> →</span>
+                            <span class="jps-more-link" aria-hidden="true"><?php echo H::e($linkText); ?></span>
                         <?php endif; ?>
                     </div>
                 <?php endif; ?>

@@ -7,6 +7,12 @@
     <title>COM_JSPROCKET_LAYOUT_QUOTES</title>
     <description>COM_JSPROCKET_LAYOUT_QUOTES_DESC</description>
 
+    <!-- Fields of the general forms this layout does not use: not shown in the backend, saved values are kept -->
+    <unused>
+        <item>link_text,tags,tag_ids,date_start,date_end</item>
+        <params>heading_tag,show_link,show_title</params>
+    </unused>
+
     <themes>
         <theme name="carousel">COM_JSPROCKET_THEME_CAROUSEL</theme>
         <theme name="grid">COM_JSPROCKET_THEME_GRID</theme>
@@ -22,7 +28,7 @@
     </assets>
 
     <params>
-        <field name="quotes_view" type="list" label="COM_JSPROCKET_QUOTES_VIEW_LABEL" description="COM_JSPROCKET_QUOTES_VIEW_DESC" default="carousel" validate="options">
+        <field name="quotes_view" type="list" label="COM_JSPROCKET_QUOTES_VIEW_LABEL" description="COM_JSPROCKET_QUOTES_VIEW_DESC" default="carousel" validate="options" showon=".theme!:carousel,grid">
             <option value="carousel">COM_JSPROCKET_THEME_CAROUSEL</option>
             <option value="grid">COM_JSPROCKET_THEME_GRID</option>
         </field>
@@ -31,16 +37,16 @@
             <option value="2">2</option>
             <option value="3">3</option>
         </field>
-        <field name="quotes_autoplay" type="radio" label="COM_JSPROCKET_AUTOPLAY_LABEL" layout="joomla.form.field.radio.switcher" default="1" filter="integer">
+        <field name="quotes_autoplay" type="radio" label="COM_JSPROCKET_AUTOPLAY_LABEL" layout="joomla.form.field.radio.switcher" default="1" filter="integer" showon=".theme!:grid[AND]quotes_view:carousel[OR].theme:carousel">
             <option value="0">JNO</option>
             <option value="1">JYES</option>
         </field>
-        <field name="quotes_interval" type="number" label="COM_JSPROCKET_INTERVAL_LABEL" default="7" min="2" max="60" filter="integer" showon="quotes_autoplay:1" />
-        <field name="quotes_arrows" type="radio" label="COM_JSPROCKET_ARROWS_LABEL" layout="joomla.form.field.radio.switcher" default="1" filter="integer">
+        <field name="quotes_interval" type="number" label="COM_JSPROCKET_INTERVAL_LABEL" description="COM_JSPROCKET_INTERVAL_DESC" default="6" min="1" max="120" filter="integer" showon=".theme!:grid[AND]quotes_view:carousel[OR].theme:carousel[AND]quotes_autoplay:1" />
+        <field name="quotes_arrows" type="radio" label="COM_JSPROCKET_ARROWS_LABEL" layout="joomla.form.field.radio.switcher" default="1" filter="integer" showon=".theme!:grid[AND]quotes_view:carousel[OR].theme:carousel">
             <option value="0">JHIDE</option>
             <option value="1">JSHOW</option>
         </field>
-        <field name="quotes_indicators" type="radio" label="COM_JSPROCKET_INDICATORS_LABEL" layout="joomla.form.field.radio.switcher" default="1" filter="integer">
+        <field name="quotes_indicators" type="radio" label="COM_JSPROCKET_INDICATORS_LABEL" layout="joomla.form.field.radio.switcher" default="1" filter="integer" showon=".theme!:grid[AND]quotes_view:carousel[OR].theme:carousel">
             <option value="0">JHIDE</option>
             <option value="1">JSHOW</option>
         </field>
