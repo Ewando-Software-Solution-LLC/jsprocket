@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.32.3 — 2026-12-11
+
+### Changed
+
+- Ready for future Joomla versions: request data is read the way Joomla 6 recommends.
+- Layout and design previews in the backend are embedded as plain SVG.
+- Every PHP file carries the GPL licence header. The package passes the official JED Checker without findings.
+
 ## 0.32.2 — 2026-12-11
 
 Changes since 0.30.0.

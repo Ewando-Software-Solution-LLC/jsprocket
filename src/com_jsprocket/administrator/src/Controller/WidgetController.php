@@ -32,7 +32,7 @@ class WidgetController extends FormController
      */
     public function add(): bool
     {
-        $layout = $this->input->getCmd('jps_layout', '');
+        $layout = $this->app->getInput()->getCmd('jps_layout', '');
 
         if ($layout !== '') {
             $this->app->setUserState($this->option . '.add.layout', $layout);

@@ -41,7 +41,7 @@ class ArticleController extends BaseController
     public function show(): void
     {
         $app = Factory::getApplication();
-        $id  = $this->input->get('id');
+        $id  = $app->getInput()->get('id');
         $id  = \is_scalar($id) ? (int) $id : 0;
 
         $article = $id > 0 ? $this->loadArticle($id) : null;

@@ -84,6 +84,6 @@ class SprocketlookField extends SprocketlayoutField
                 . '<rect x="' . ($x + 12) . '" y="140" width="56" height="24" rx="6" fill="' . $button . '"/>';
         }
 
-        return 'data:image/svg+xml;base64,' . base64_encode($svg . '</svg>');
+        return 'data:image/svg+xml,' . rawurlencode($svg . '</svg>');
     }
 }

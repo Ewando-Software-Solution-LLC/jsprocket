@@ -140,7 +140,7 @@ final class LayoutDefinition
 
         foreach ($candidates as $file) {
             if (is_file($file) && filesize($file) < 200000) {
-                return 'data:image/svg+xml;base64,' . base64_encode((string) file_get_contents($file));
+                return 'data:image/svg+xml,' . rawurlencode((string) file_get_contents($file));
             }
         }
 

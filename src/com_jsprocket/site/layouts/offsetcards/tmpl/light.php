@@ -1,5 +1,13 @@
 <?php
-/** JSprocket Offset Cards. (C) 2026 Ewando LLC; GPL v2 or later. */
+
+/**
+ * @package     JSprocket
+ * @copyright   (C) 2026 Ewando LLC
+ * @license     GNU General Public License version 2 or later
+ *
+ * Offset Cards theme "light".
+ */
+
 \defined('_JEXEC') or die;
 extract($displayData);
 require $layoutPath . '/tmpl/_offset.php';

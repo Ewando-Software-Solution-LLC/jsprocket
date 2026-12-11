@@ -1,5 +1,13 @@
 <?php
-/** JSprocket Slider. (C) 2026 Ewando LLC; GPL version 2 or later. */
+
+/**
+ * @package     JSprocket
+ * @copyright   (C) 2026 Ewando LLC
+ * @license     GNU General Public License version 2 or later
+ *
+ * Slider: shared markup for all slider themes.
+ */
+
 \defined('_JEXEC') or die;
 use Joomla\CMS\Language\Text;
 use JoomlaPlates\Component\JSprocket\Site\Helper\ItemHelper as H;

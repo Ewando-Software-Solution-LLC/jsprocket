@@ -30,9 +30,9 @@ class DisplayController extends BaseController
 
     public function display($cachable = false, $urlparams = []): static
     {
-        $view   = $this->input->get('view', $this->default_view);
-        $layout = $this->input->get('layout', 'default');
-        $id     = $this->input->getInt('id');
+        $view   = $this->app->getInput()->get('view', $this->default_view);
+        $layout = $this->app->getInput()->get('layout', 'default');
+        $id     = $this->app->getInput()->getInt('id');
 
         // Direct access to the edit form is only allowed through the controller (checkout).
         if ($view === 'widget' && $layout === 'edit' && !$this->checkEditId('com_jsprocket.edit.widget', $id)) {

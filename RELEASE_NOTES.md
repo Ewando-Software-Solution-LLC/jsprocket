@@ -1,31 +1,10 @@
-Security, design and usability release for Joomla 5 and 6. Updating is recommended.
-
-### Security
-
-- Articles in a category whose parent category is unpublished are no longer delivered.
-- Publishing a widget requires the permission “Edit State”, also when saving the form.
-- Stricter handling of external content, e-mail addresses and picture addresses.
-
-### Added
-
-- Every widget now uses one of three designs: Light, Dark or Custom.
-- Common option “Heading” for entry titles: H1 to H6.
-- Icon picker: choose icons from a searchable list instead of typing class names.
-- Slideshow: field behind the text with its own colour and opacity.
-- Progress, Tabs and Timeline: switch for the background.
+Maintenance release for Joomla 5 and 6, prepared for the Joomla Extensions Directory. No visible changes.
 
 ### Changed
 
-- Clearer Tables with a highlighted plan; Video shows video and text in one card; Mosaic is now for cards, Gallery for pictures.
-- Themes that looked the same were removed. Widgets that used one of them switch to the matching theme.
-- Options are shown only where they have an effect; times are entered in seconds; filters look the same in all layouts.
-- Documentation completely revised, with new pictures for every theme.
-
-### Fixed
-
-- Portfolio: the pop-up opens again for entries that link to another website.
-- Progress rings: long texts fit into the ring. Headlines: the date is hidden on phones.
-- Invalid requests show “page not found” instead of an error.
+- Ready for future Joomla versions: request data is read the way Joomla 6 recommends.
+- Layout and design previews in the backend are embedded as plain SVG.
+- Every PHP file carries the GPL licence header. The package passes the official JED Checker without findings.
 
 ### Installation
 
