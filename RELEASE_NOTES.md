@@ -1,14 +1,9 @@
-Feature release for Joomla 5 and 6.
-
-### Added
-
-- Portfolio: new theme “Slider”. Projects slide in rows, with filter and pop-up like the grid.
-- Portfolio Grid and Slider: “Text position” – below the picture as a card, or on the picture (always visible or when hovering). The designs Light, Dark and Custom show on the cards below the picture.
+Maintenance release for Joomla 5 and 6.
 
 ### Changed
 
-- Filter buttons follow the design Dark (Portfolio, Mosaic, Slider).
-- Clearer option names and help texts for the portfolio text position.
+- The changelog shown in Joomla’s update manager now comes from GitHub and is always current.
+- Update information for the JSprocket Pro add-on is published in the `updates/` folder of this repository.
 
 ### Installation
 

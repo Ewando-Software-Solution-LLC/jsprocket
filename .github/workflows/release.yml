@@ -57,6 +57,7 @@ jobs:
           set -euo pipefail
           version="${RELEASE_TAG#v}"
           python3 tools/update-xml.py dist/pkg_jsprocket.zip dist/updates/pkg_jsprocket.xml --repo "$GITHUB_REPOSITORY"
+          python3 tools/changelog-xml.py CHANGELOG.md dist/updates/changelog-pkg_jsprocket.xml pkg_jsprocket
           python3 - "$version" <<'PY'
           import sys
           import xml.etree.ElementTree as ET
@@ -64,6 +65,8 @@ jobs:
           assert update.findtext('element') == 'pkg_jsprocket'
           assert update.findtext('version') == sys.argv[1]
           assert len(update.findtext('sha512') or '') == 128
+          changelog = ET.parse('dist/updates/changelog-pkg_jsprocket.xml').getroot()
+          assert changelog.find('changelog').findtext('version') == sys.argv[1], 'CHANGELOG.md has no entry for this version'
           PY
       - name: Publish release, both ZIP filenames and the update XML
         env:
@@ -75,5 +78,5 @@ jobs:
           version="${RELEASE_TAG#v}"
           gh release create "$RELEASE_TAG" \
             "dist/backup/pkg_jsprocket-$version.zip" "dist/pkg_jsprocket.zip" \
-            "dist/updates/pkg_jsprocket.xml" \
+            "dist/updates/pkg_jsprocket.xml" "dist/updates/changelog-pkg_jsprocket.xml" \
             --verify-tag --latest --title "JSprocket $version" --notes-file RELEASE_NOTES.md

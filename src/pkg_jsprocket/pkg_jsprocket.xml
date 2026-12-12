@@ -2,7 +2,7 @@
 <extension type="package" method="upgrade">
     <name>PKG_JSPROCKET</name>
     <packagename>jsprocket</packagename>
-    <version>0.33.0</version>
+    <version>0.33.1</version>
     <creationDate>2026-11</creationDate>
     <author>Ewando LLC</author>
     <authorEmail>hello@jsprocket.com</authorEmail>
@@ -31,6 +31,7 @@
         <language tag="de-DE">de-DE/pkg_jsprocket.sys.ini</language>
     </languages>
     <!-- Joomla update system (System → Update → Extensions). Public metadata on jsprocket.com. -->
+    <changelogurl>https://github.com/Ewando-Software-Solution-LLC/jsprocket/releases/latest/download/changelog-pkg_jsprocket.xml</changelogurl>
     <updateservers>
         <server type="extension" priority="1" name="JSprocket">https://github.com/Ewando-Software-Solution-LLC/jsprocket/releases/latest/download/pkg_jsprocket.xml</server>
     </updateservers>

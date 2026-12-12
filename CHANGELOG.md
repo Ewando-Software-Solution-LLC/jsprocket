@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.33.1 — 2026-12-12
+
+### Changed
+
+- The changelog shown in Joomla’s update manager now comes from GitHub and is always current.
+- Update information for the JSprocket Pro add-on is published in the `updates/` folder of this repository.
+
 ## 0.33.0 — 2026-12-12
 
 ### Added

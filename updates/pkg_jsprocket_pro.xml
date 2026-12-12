@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<updates>
+  <update>
+    <name>JSprocket Pro</name>
+    <description>JSprocket Pro 0.17.4</description>
+    <element>pkg_jsprocket_pro</element>
+    <type>package</type>
+    <client>site</client>
+    <version>0.17.4</version>
+    <infourl title="JSprocket Pro changelog">https://jsprocket.com/index.php/changelog</infourl>
+    <downloads>
+      <downloadurl type="full" format="zip">https://jsprocket.com/index.php?option=com_osmembership&amp;task=download_update_package&amp;document_id=1</downloadurl>
+    </downloads>
+    <sha512>7c99bc36bd5ebc0322abb7bb7f4056c03be4d3be209e4fb6bb57f5c5f9cf221caa265578006c73e54323bb7e8ea3096b7c5b872ede4ea4717c2701cbfc20a1fd</sha512>
+    <changelogurl>https://raw.githubusercontent.com/Ewando-Software-Solution-LLC/jsprocket/main/updates/changelog-pkg_jsprocket_pro.xml</changelogurl>
+    <tags>
+      <tag>stable</tag>
+    </tags>
+    <maintainer>Ewando LLC</maintainer>
+    <maintainerurl>https://jsprocket.com</maintainerurl>
+    <targetplatform name="joomla" version="(5|6)\..*"/>
+    <php_minimum>8.2</php_minimum>
+  </update>
+</updates>

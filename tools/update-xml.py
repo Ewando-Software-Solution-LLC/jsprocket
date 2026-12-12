@@ -38,7 +38,7 @@ TEMPLATE = """<?xml version="1.0" encoding="utf-8"?>
       <downloadurl type="full" format="zip">https://github.com/{repo}/releases/download/v{version}/pkg_jsprocket-{version}.zip</downloadurl>
     </downloads>
     <sha512>{sha512}</sha512>
-    <changelogurl>https://jsprocket.com/updates/changelog-pkg_jsprocket.xml</changelogurl>
+    <changelogurl>https://github.com/{repo}/releases/latest/download/changelog-pkg_jsprocket.xml</changelogurl>
     <tags>
       <tag>stable</tag>
     </tags>

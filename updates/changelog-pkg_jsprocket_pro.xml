@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<changelogs>
+  <changelog>
+    <element>pkg_jsprocket_pro</element>
+    <type>package</type>
+    <version>0.17.4</version>
+    <change>
+      <item>Update information and changelog now come from the JSprocket repository on GitHub.</item>
+    </change>
+  </changelog>
+  <changelog>
+    <element>pkg_jsprocket_pro</element>
+    <type>package</type>
+    <version>0.17.3</version>
+    <change>
+      <item>Feed source: code cleaned up for the Joomla Extensions Directory checks (current Joomla HTTP classes).</item>
+    </change>
+  </changelog>
+  <changelog>
+    <element>pkg_jsprocket_pro</element>
+    <type>package</type>
+    <version>0.17.2</version>
+    <security>
+      <item>Feed source: plugin commands in feed texts are no longer run, only simple HTML is kept, redirects into the internal network are blocked, feeds have a size limit and a 5-minute pause after an error.</item>
+    </security>
+    <note>
+      <item>Requires JSprocket 0.32.2 or newer.</item>
+    </note>
+  </changelog>
+  <changelog>
+    <element>pkg_jsprocket_pro</element>
+    <type>package</type>
+    <version>0.17.1</version>
+    <change>
+      <item>Publisher details updated to Ewando LLC, jsprocket.com and hello@jsprocket.com throughout the Pro package.</item>
+    </change>
+  </changelog>
+  <changelog>
+    <element>pkg_jsprocket_pro</element>
+    <type>package</type>
+    <version>0.17.0</version>
+    <addition>
+      <item>New content source: Joomla categories – title, description, image, link and number of articles.</item>
+    </addition>
+    <change>
+      <item>New source plugins are enabled on update; plugins you switched off stay off.</item>
+    </change>
+  </changelog>
+  <changelog>
+    <element>pkg_jsprocket_pro</element>
+    <type>package</type>
+    <version>0.16.0</version>
+    <fix>
+      <item>Tags source: images of contacts are found.</item>
+    </fix>
+    <addition>
+      <item>Updates with a download key from your jsprocket.com account.</item>
+    </addition>
+  </changelog>
+  <changelog>
+    <element>pkg_jsprocket_pro</element>
+    <type>package</type>
+    <version>0.15.0</version>
+    <addition>
+      <item>Content sources: Joomla articles with custom fields, contacts, tagged content, RSS, Atom and JSON feeds.</item>
+    </addition>
+    <note>
+      <item>Requires JSprocket 0.14.0 or newer.</item>
+    </note>
+  </changelog>
+</changelogs>
