@@ -1,6 +1,6 @@
 # Overview
 
-<p class="lead">Build sliders, galleries, FAQs and more with 23 layouts in one Joomla extension. This guide covers Free and the Pro content sources.</p><p class="muted">Documentation reference: JSprocket 0.32.2.</p><p class="actions"><a class="md-button" href="https://jsprocket.com/docs/jsprocket-documentation.pdf">Download as PDF</a></p>
+<p class="lead">Build sliders, galleries, FAQs and more with 23 layouts in one Joomla extension. This guide covers Free and the Pro content sources.</p><p class="muted">Documentation reference: JSprocket 0.33.0.</p><p class="actions"><a class="md-button" href="https://jsprocket.com/docs/jsprocket-documentation.pdf">Download as PDF</a></p>
 
 <a id="guide"></a>
 

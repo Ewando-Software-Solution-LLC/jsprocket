@@ -381,6 +381,13 @@
   transition: background-color .2s, border-color .2s, color .2s;
 }
 
+/* Design "Dark": filters in the colours of the dark cards (hover and selected state follow below) */
+.jsprocket.jps-look.jps-look.jps-look.jps-look-dark .jps-filter {
+  color: var(--jps-card-text);
+  background: var(--jps-card-bg);
+  border-color: var(--jps-card-border);
+}
+
 .jsprocket.jps-look.jps-look.jps-look .jps-filter:is(:hover, :focus-visible) { border-color: var(--jps-user-button-bg); }
 
 .jsprocket.jps-look.jps-look.jps-look .jps-filter[aria-pressed="true"] {

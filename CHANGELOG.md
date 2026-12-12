@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.33.0 — 2026-12-12
+
+### Added
+
+- Portfolio: new theme “Slider”. Projects slide in rows, with filter and pop-up like the grid.
+- Portfolio Grid and Slider: “Text position” – below the picture as a card, or on the picture (always visible or when hovering). The designs Light, Dark and Custom show on the cards below the picture.
+
+### Changed
+
+- Filter buttons follow the design Dark (Portfolio, Mosaic, Slider).
+- Clearer option names and help texts for the portfolio text position.
+
 ## 0.32.3 — 2026-12-11
 
 ### Changed

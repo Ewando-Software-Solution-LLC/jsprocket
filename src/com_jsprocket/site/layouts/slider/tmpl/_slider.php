@@ -17,7 +17,9 @@ $params=clone $params;
 $params->set('portfolio_click',$params->get('slider_click','link')==='modal'?'modal':'link');
 $params->set('portfolio_modal_style',$params->get('slider_modal_style','split'));
 require dirname($layoutPath).'/portfolio/tmpl/_common.php';
-$tags=[];foreach($items as$item)foreach($item->tags as$tag)$tags[$tag['key']]=$tag['title'];
+// Filter: by default the tags of the entries; the portfolio theme "slider" can filter by category or tags (see _common.php)
+$byPortfolio=$filters!==[];
+$tags=[];if($byPortfolio)$tags=$filters;else foreach($items as$item)foreach($item->tags as$tag)$tags[$tag['key']]=$tag['title'];
 $columns=max(1,min(4,(int)$params->get('slider_columns',3)));
 $ratio=H::option($params->get('slider_ratio'),['4/3','3/2','16/9','1/1'],'4/3');
 $overlay = $theme === 'overlay_light';
@@ -49,7 +51,7 @@ $delay = max(0,min(1000,(int)$params->get('slider_overlay_delay',100)));
  </div><?php endif; ?>
  <div class="jps-slider-track" id="<?php echo $id; ?>-track" tabindex="0" role="region" aria-roledescription="carousel" aria-label="<?php echo H::e($widget->title); ?>">
  <?php foreach($items as$i=>$item):$hasLink=trim($item->link)!==''&&!in_array(trim($item->link),['#','/#'],true);$click=$params->get('slider_click','link')!=='none'&&($modal||$hasLink);$main=$entryLink($item,$i);$alias=$modal?'href="#'.H::e($id).'-entry-'.$i.'" data-jps-modal-alias':$main; ?>
- <article class="jps-slider-card" <?php echo $overlay&&$trigger==='hover'?'tabindex="0" aria-label="'.H::e($item->title).'"':''; ?> data-slider-item data-jps-modal-entry data-tags="<?php echo H::e($item->tagKeys()); ?>">
+ <article class="jps-slider-card" <?php echo $overlay&&$trigger==='hover'?'tabindex="0" aria-label="'.H::e($item->title).'"':''; ?> data-slider-item data-jps-modal-entry data-tags="<?php echo H::e($byPortfolio?implode(' ',array_keys($filterKeys($item))):$item->tagKeys()); ?>">
   <?php if($item->image!==''): ?><div class="jps-slider-media"><?php if($click): ?><a <?php echo $alias; ?> tabindex="-1" aria-hidden="true"><?php echo H::image($item); ?></a><?php else:echo H::image($item);endif; ?></div><?php endif; ?>
   <div class="jps-slider-body">
    <?php if($params->get('slider_meta',1)&&$item->subtitle!==''): ?><p class="jps-slider-meta"><?php echo H::e($item->subtitle); ?></p><?php endif; ?>

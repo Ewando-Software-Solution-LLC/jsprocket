@@ -11,6 +11,7 @@
 
     <themes>
         <theme name="grid">COM_JSPROCKET_THEME_PORTFOLIO_GRID</theme>
+        <theme name="slider">COM_JSPROCKET_THEME_PORTFOLIO_SLIDER</theme>
         <theme name="stripes">COM_JSPROCKET_THEME_PORTFOLIO_STRIPES</theme>
     </themes>
 
@@ -18,8 +19,11 @@
         <style>com_jsprocket.gallery</style>
         <style>com_jsprocket.strips</style>
         <style>com_jsprocket.portfolio</style>
+        <style>com_jsprocket.slider</style>
+        <style>com_jsprocket.modal</style>
         <script>com_jsprocket.gallery</script>
         <script>com_jsprocket.strips</script>
+        <script>com_jsprocket.slider</script>
         <script>com_jsprocket.modal</script>
     </assets>
 
@@ -72,13 +76,96 @@
             <option value="grayscale">COM_JSPROCKET_HOVER_GRAYSCALE</option>
             <option value="none">JNONE</option>
         </field>
-        <field name="portfolio_filter" type="list" label="COM_JSPROCKET_PORTFOLIO_FILTER_LABEL" description="COM_JSPROCKET_PORTFOLIO_FILTER_DESC" default="none" showon=".theme:grid">
+        <field name="portfolio_filter" type="list" label="COM_JSPROCKET_PORTFOLIO_FILTER_LABEL" description="COM_JSPROCKET_PORTFOLIO_FILTER_DESC" default="none" showon=".theme:grid,slider">
             <option value="none">JNONE</option>
             <option value="category">JCATEGORY</option>
             <option value="tags">COM_JSPROCKET_PORTFOLIO_FILTER_TAGS</option>
         </field>
         <field name="portfolio_per_view" type="number" label="COM_JSPROCKET_GALLERY_PER_VIEW_LABEL" description="COM_JSPROCKET_PORTFOLIO_PER_VIEW_DESC" default="0" min="0" filter="integer" showon=".theme:grid" />
         <field name="portfolio_step" type="number" label="COM_JSPROCKET_GALLERY_STEP_LABEL" description="COM_JSPROCKET_GALLERY_STEP_DESC" default="0" min="0" filter="integer" showon=".theme:grid[AND]portfolio_per_view!:0" />
+
+        <!-- Theme "slider" (markup of the layout "slider") -->
+        <field name="portfolio_slider_spacer" type="spacer" label="COM_JSPROCKET_PORTFOLIO_SLIDER_HEADING" showon=".theme:slider" />
+        <field name="portfolio_slider_text" type="list" label="COM_JSPROCKET_PORTFOLIO_OVERLAY_LABEL" description="COM_JSPROCKET_PORTFOLIO_OVERLAY_DESC" default="below" validate="options" showon=".theme:slider">
+            <option value="below">COM_JSPROCKET_PORTFOLIO_OVERLAY_BELOW</option>
+            <option value="always">COM_JSPROCKET_PORTFOLIO_OVERLAY_BOTTOM</option>
+            <option value="hover">COM_JSPROCKET_PORTFOLIO_OVERLAY_FADE</option>
+        </field>
+        <field name="slider_columns" type="list" label="COM_JSPROCKET_MOSAIC_COLUMNS_LABEL" default="3" validate="options" showon=".theme:slider">
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+        </field>
+        <field name="slider_ratio" type="list" label="COM_JSPROCKET_MOSAIC_RATIO_LABEL" default="4/3" validate="options" showon=".theme:slider">
+            <option value="4/3">4:3</option>
+            <option value="3/2">3:2</option>
+            <option value="16/9">16:9</option>
+            <option value="1/1">1:1</option>
+        </field>
+        <field name="slider_overlay_position" type="list" label="COM_JSPROCKET_SLIDER_OVERLAY_POSITION" default="bottom" validate="options" showon=".theme:slider[AND]portfolio_slider_text:always,hover">
+            <option value="bottom">COM_JSPROCKET_SLIDER_POSITION_BOTTOM</option>
+            <option value="center">COM_JSPROCKET_SLIDER_POSITION_CENTER</option>
+            <option value="cover">COM_JSPROCKET_SLIDER_POSITION_COVER</option>
+        </field>
+        <field name="slider_overlay_align" type="list" label="COM_JSPROCKET_SLIDER_OVERLAY_ALIGN" default="left" validate="options" showon=".theme:slider[AND]portfolio_slider_text:always,hover">
+            <option value="left">COM_JSPROCKET_SLIDER_ALIGN_LEFT</option>
+            <option value="center">COM_JSPROCKET_SLIDER_ALIGN_CENTER</option>
+        </field>
+        <field name="slider_overlay_effect" type="list" label="COM_JSPROCKET_SLIDER_OVERLAY_EFFECT" default="up" validate="options" showon=".theme:slider[AND]portfolio_slider_text:hover">
+            <option value="fade">COM_JSPROCKET_SLIDER_EFFECT_FADE</option>
+            <option value="up">COM_JSPROCKET_SLIDER_EFFECT_UP</option>
+            <option value="down">COM_JSPROCKET_SLIDER_EFFECT_DOWN</option>
+            <option value="left">COM_JSPROCKET_SLIDER_EFFECT_LEFT</option>
+            <option value="right">COM_JSPROCKET_SLIDER_EFFECT_RIGHT</option>
+        </field>
+        <field name="slider_meta" type="radio" label="COM_JSPROCKET_SLIDER_META" default="1" filter="integer" layout="joomla.form.field.radio.switcher" showon=".theme:slider">
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
+        </field>
+        <field name="slider_text" type="radio" label="COM_JSPROCKET_SHOW_TEXT_LABEL" default="1" filter="integer" layout="joomla.form.field.radio.switcher" showon=".theme:slider">
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
+        </field>
+        <field name="slider_image_hover" type="list" label="COM_JSPROCKET_SLIDER_IMAGE_HOVER" default="zoom" validate="options" showon=".theme:slider">
+            <option value="none">JNONE</option>
+            <option value="zoom">COM_JSPROCKET_SLIDER_HOVER_ZOOM</option>
+            <option value="dim">COM_JSPROCKET_SLIDER_HOVER_DIM</option>
+            <option value="zoom_dim">COM_JSPROCKET_SLIDER_HOVER_ZOOM_DIM</option>
+        </field>
+        <field name="slider_lift" type="radio" label="COM_JSPROCKET_SLIDER_LIFT" default="0" filter="integer" layout="joomla.form.field.radio.switcher" showon=".theme:slider">
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
+        </field>
+        <field name="slider_filter_animation" type="radio" label="COM_JSPROCKET_SLIDER_FILTER_ANIMATION" default="1" filter="integer" layout="joomla.form.field.radio.switcher" showon=".theme:slider[AND]portfolio_filter!:none">
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
+        </field>
+        <field name="slider_center" type="radio" label="COM_JSPROCKET_SLIDER_CENTER" default="0" filter="integer" layout="joomla.form.field.radio.switcher" showon=".theme:slider">
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
+        </field>
+        <field name="slider_sets" type="radio" label="COM_JSPROCKET_SLIDER_SETS" default="0" filter="integer" layout="joomla.form.field.radio.switcher" showon=".theme:slider">
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
+        </field>
+        <field name="slider_loop" type="radio" label="COM_JSPROCKET_SLIDER_LOOP" default="0" filter="integer" layout="joomla.form.field.radio.switcher" showon=".theme:slider">
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
+        </field>
+        <field name="slider_arrows" type="radio" label="COM_JSPROCKET_ARROWS_LABEL" default="1" filter="integer" layout="joomla.form.field.radio.switcher" showon=".theme:slider">
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
+        </field>
+        <field name="slider_dots" type="radio" label="COM_JSPROCKET_INDICATORS_LABEL" default="1" filter="integer" layout="joomla.form.field.radio.switcher" showon=".theme:slider">
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
+        </field>
+        <field name="slider_autoplay" type="radio" label="COM_JSPROCKET_AUTOPLAY_LABEL" default="0" filter="integer" layout="joomla.form.field.radio.switcher" showon=".theme:slider">
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
+        </field>
+        <field name="slider_interval" type="number" label="COM_JSPROCKET_INTERVAL_LABEL" description="COM_JSPROCKET_INTERVAL_DESC" default="6" min="1" max="120" filter="integer" showon=".theme:slider[AND]slider_autoplay:1" />
 
         <!-- Theme "stripes" -->
         <field name="portfolio_stripes_spacer" type="spacer" label="COM_JSPROCKET_PORTFOLIO_STRIPES_HEADING" showon=".theme:stripes" />

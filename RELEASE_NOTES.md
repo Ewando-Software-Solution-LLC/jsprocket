@@ -1,10 +1,14 @@
-Maintenance release for Joomla 5 and 6, prepared for the Joomla Extensions Directory. No visible changes.
+Feature release for Joomla 5 and 6.
+
+### Added
+
+- Portfolio: new theme “Slider”. Projects slide in rows, with filter and pop-up like the grid.
+- Portfolio Grid and Slider: “Text position” – below the picture as a card, or on the picture (always visible or when hovering). The designs Light, Dark and Custom show on the cards below the picture.
 
 ### Changed
 
-- Ready for future Joomla versions: request data is read the way Joomla 6 recommends.
-- Layout and design previews in the backend are embedded as plain SVG.
-- Every PHP file carries the GPL licence header. The package passes the official JED Checker without findings.
+- Filter buttons follow the design Dark (Portfolio, Mosaic, Slider).
+- Clearer option names and help texts for the portfolio text position.
 
 ### Installation
 

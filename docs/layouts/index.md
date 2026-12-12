@@ -15,7 +15,7 @@
 - **[Cards](sliders.md)** — An expanding image accordion: panels open on hover, click or keyboard input.
 - **[Quotes](quotes.md)** — Testimonials and quotes. Text = quote, title = name, subtitle = role or company, image = photo.
 - **[Gallery](gallery.md)** — Image gallery as a grid or in original proportions, with lightbox and “load more”. Pictures from own entries or a folder.
-- **[Portfolio](portfolio.md)** — Project grids and image-and-text stripes with full-content article or own-entry pop-ups.
+- **[Portfolio](portfolio.md)** — Project grids, sliders and image-and-text stripes – text on or below the picture – with full-content article or own-entry pop-ups.
 - **[Video (privacy-friendly)](video.md)** — YouTube, Vimeo or your own video file – external videos only after a click.
 - **[Map / directions](map.md)** — Google Maps or OpenStreetMap with address card – loaded only after a click.
 - **[Counter](counter.md)** — Large numbers that count up while scrolling.
